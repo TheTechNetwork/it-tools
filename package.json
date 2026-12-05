@@ -117,7 +117,7 @@
     "@cloudflare/workers-types": "5.20261129.1",
     "@eslint/eslintrc": "3.3.7",
     "@intlify/unplugin-vue-i18n": "11.2.9",
-    "@playwright/test": "1.65.0",
+    "@playwright/test": "1.65.2",
     "@rushstack/eslint-patch": "1.16.1",
     "@tsconfig/node24": "24.0.6",
     "@types/jsdom": "30.0.0",
