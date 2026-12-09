@@ -225,8 +225,8 @@ importers:
         specifier: 3.1.1
         version: 3.1.1
       '@unabandoned/randexp':
-        specifier: 0.5.9
-        version: 0.5.9
+        specifier: 0.5.10
+        version: 0.5.10
       '@unabandoned/xml-js':
         specifier: 1.6.15
         version: 1.6.15
@@ -2567,9 +2567,9 @@ packages:
     engines: {node: '>=22.12'}
     hasBin: true
 
-  '@unabandoned/randexp@0.5.9':
-    resolution: {integrity: sha512-8wnCcIw8VisxIYVnlo/Y8DGFCuWsQYOUffq2TGBzKmfhJP9zQCo7d8cgR52uqMMCVfbcWZki+936/ieBwBrOkw==}
-    engines: {node: '>=14'}
+  '@unabandoned/randexp@0.5.10':
+    resolution: {integrity: sha512-TgMFEgyerZfdcOJZ+uqruRp+KLLK7oSNw5Dgrb+9CwwiJaO3gqB1uhSvjMOQ4N3jt0CJgtwz0M+teksrEloPIA==}
+    engines: {node: '>=20'}
 
   '@unabandoned/readable-stream@4.8.6':
     resolution: {integrity: sha512-bbEHxON4y79pGLIY0/FfcE+hz6LjVQVtDbH1DoVz6oQ0RYjKqZg3PnUchH5q3n7R0hBbQfhfPzfwNhuchIWqNw==}
@@ -7973,7 +7973,7 @@ snapshots:
       dijkstrajs: 1.0.3
       pngjs: 7.0.0
 
-  '@unabandoned/randexp@0.5.9':
+  '@unabandoned/randexp@0.5.10':
     dependencies:
       ret: '@unabandoned/ret@0.5.4'
 
