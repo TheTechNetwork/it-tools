@@ -56,7 +56,7 @@
     "@tiptap/vue-3": "3.32.0",
     "@unabandoned/composerize-ts": "0.9.8",
     "@unabandoned/json-to-ts": "3.1.1",
-    "@unabandoned/randexp": "0.5.9",
+    "@unabandoned/randexp": "0.5.10",
     "@unabandoned/xml-js": "1.6.15",
     "@unhead/vue": "3.4.3",
     "@vicons/material": "0.13.0",
