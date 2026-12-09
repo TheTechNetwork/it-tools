@@ -258,8 +258,8 @@ importers:
         specifier: 1.4.0
         version: 1.4.0
       cronstrue:
-        specifier: 3.32.0
-        version: 3.32.0
+        specifier: 3.64.0
+        version: 3.64.0
       date-fns:
         specifier: 4.4.0
         version: 4.4.0
@@ -3200,8 +3200,8 @@ packages:
   cron-validator@1.4.0:
     resolution: {integrity: sha512-wGcJ9FCy65iaU6egSH8b5dZYJF7GU/3Jh06wzaT9lsa5dbqExjljmu+0cJ8cpKn+vUyZa/EM4WAxeLR6SypJXw==}
 
-  cronstrue@3.32.0:
-    resolution: {integrity: sha512-OHTec7+5nosN4UsitwgBDQ0bofGZF3H4pLqgqa93NR3nExNlhtVHcO2JY3jRognrFH8Bl9oAooT0hyCjSyOU+Q==}
+  cronstrue@3.64.0:
+    resolution: {integrity: sha512-b2X8I645qhrPWt2xiolkUPOMpdaQjl68V+GOwONKf5ufVMHD7mEdW3OerB+qHz8LrJ+vMDx84maxW3bKExduEw==}
     hasBin: true
 
   cross-spawn@7.0.6:
@@ -8713,7 +8713,7 @@ snapshots:
 
   cron-validator@1.4.0: {}
 
-  cronstrue@3.32.0: {}
+  cronstrue@3.64.0: {}
 
   cross-spawn@7.0.6:
     dependencies:
