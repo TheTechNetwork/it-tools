@@ -74,7 +74,7 @@ const b64ValidationWatch = [decodeUrlSafe];
     />
 
     <c-input-text
-      v-model:value="textOutput"
+      :value="textOutput"
       :label="t('tools.base64-string-converter.decoded.label')"
       :placeholder="t('tools.base64-string-converter.decoded.placeholder')"
       multiline

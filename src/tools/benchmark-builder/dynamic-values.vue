@@ -33,14 +33,16 @@ function onInputEnter(index: number) {
 <template>
   <div>
     <div v-for="(value, index) of values" :key="index" mb-2 flex flex-nowrap gap-2>
-      <NInputNumber
-        :ref="refs.set"
-        v-model:value="values[index]"
-        :show-button="false"
-        :placeholder="t('tools.benchmark-builder.measurePlaceholder')"
-        autofocus
-        @keydown.enter="onInputEnter(index)"
-      />
+      <!-- NInputNumber declares no keydown event: listen on a layout-neutral wrapper instead -->
+      <div contents @keydown.enter="onInputEnter(index)">
+        <NInputNumber
+          :ref="refs.set"
+          v-model:value="values[index]"
+          :show-button="false"
+          :placeholder="t('tools.benchmark-builder.measurePlaceholder')"
+          autofocus
+        />
+      </div>
       <c-tooltip :tooltip="t('tools.benchmark-builder.deleteValue')">
         <c-button circle variant="text" @click="values.splice(index, 1)">
           <n-icon :component="Trash" depth="3" size="18" />

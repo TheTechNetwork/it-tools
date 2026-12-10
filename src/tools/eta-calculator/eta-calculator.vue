@@ -41,7 +41,7 @@ const endAt = computed(() =>
     <n-divider />
     <div flex gap-2>
       <n-form-item :label="t('tools.eta-calculator.amountToConsume')" flex-1>
-        <n-input-number v-model:value="unitCount" :min="1" />
+        <n-input-number :value="unitCount" :min="1" @update:value="(v) => (unitCount = v ?? unitCount)" />
       </n-form-item>
       <n-form-item :label="t('tools.eta-calculator.consumptionStartedAt')" flex-1>
         <n-date-picker v-model:value="startedAt" type="datetime" />
@@ -50,10 +50,10 @@ const endAt = computed(() =>
 
     <p>{{ t('tools.eta-calculator.amountConsumedByTimeSpan') }}</p>
     <div flex flex-col items-baseline gap-y-2 md:flex-row>
-      <n-input-number v-model:value="unitPerTimeSpan" :min="1" />
+      <n-input-number :value="unitPerTimeSpan" :min="1" @update:value="(v) => (unitPerTimeSpan = v ?? unitPerTimeSpan)" />
       <div flex items-baseline gap-2>
         <span ml-2>{{ t('tools.eta-calculator.in') }}</span>
-        <n-input-number v-model:value="timeSpan" min-w-130px :min="1" />
+        <n-input-number :value="timeSpan" min-w-130px :min="1" @update:value="(v) => (timeSpan = v ?? timeSpan)" />
         <c-select
           v-model:value="timeSpanUnitMultiplier"
           min-w-130px

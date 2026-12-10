@@ -1,3 +1,4 @@
+<!-- @fallthroughAttributes true -->
 <script setup lang="ts">
 const props = withDefaults(defineProps<{ tooltip?: string; position?: 'top' | 'bottom' | 'left' | 'right' }>(), {
   tooltip: undefined,

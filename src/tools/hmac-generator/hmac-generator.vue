@@ -56,7 +56,7 @@ const { copy } = useCopy({ source: hmac });
         ]"
       />
     </div>
-    <input-copyable v-model:value="hmac" type="textarea" :placeholder="t('tools.hmac-generator.hmacPlaceholder')" :label="t('tools.hmac-generator.hmacLabel')" />
+    <input-copyable :value="hmac" type="textarea" :placeholder="t('tools.hmac-generator.hmacPlaceholder')" :label="t('tools.hmac-generator.hmacLabel')" />
     <div flex justify-center>
       <c-button @click="copy()">
         {{ t('tools.hmac-generator.copyHmac') }}

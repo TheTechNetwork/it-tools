@@ -24,7 +24,7 @@ function swap() {
   <c-card>
     <div flex flex-col gap-3>
       <n-form-item :label="t('tools.data-storage-converter.valueToConvert')" :show-feedback="false">
-        <n-input-number v-model:value="inputValue" w-full :min="0" />
+        <n-input-number :value="inputValue" w-full :min="0" @update:value="(v) => (inputValue = v ?? inputValue)" />
       </n-form-item>
 
       <div flex flex-wrap items-end gap-3>

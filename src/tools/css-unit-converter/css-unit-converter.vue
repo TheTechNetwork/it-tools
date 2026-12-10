@@ -36,7 +36,7 @@ function swap() {
   <c-card>
     <div flex flex-col gap-3>
       <n-form-item :label="t('tools.css-unit-converter.valueToConvert')" :show-feedback="false">
-        <n-input-number v-model:value="inputValue" w-full />
+        <n-input-number :value="inputValue" w-full @update:value="(v) => (inputValue = v ?? inputValue)" />
       </n-form-item>
 
       <div flex flex-wrap items-end gap-3>
@@ -62,7 +62,7 @@ function swap() {
       </div>
 
       <n-form-item :label="t('tools.css-unit-converter.baseFontSize')" :show-feedback="false">
-        <n-input-number v-model:value="baseFontSize" w-full :min="1" />
+        <n-input-number :value="baseFontSize" w-full :min="1" @update:value="(v) => (baseFontSize = v ?? baseFontSize)" />
       </n-form-item>
 
       <c-input-text
