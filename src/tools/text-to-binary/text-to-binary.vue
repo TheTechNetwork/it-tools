@@ -24,7 +24,7 @@ const { copy: copyText } = useCopy({ source: textFromBinary });
 <template>
   <c-card :title="t('tools.text-to-binary.textToBinaryTitle')">
     <c-input-text v-model:value="inputText" multiline placeholder="e.g. 'Hello world'" :label="t('tools.text-to-binary.textInputLabel')" autosize autofocus raw-text test-id="text-to-binary-input" />
-    <c-input-text v-model:value="binaryFromText" :label="t('tools.text-to-binary.binaryOutputLabel')" multiline raw-text readonly mt-2 :placeholder="t('tools.text-to-binary.binaryOutputPlaceholder')" test-id="text-to-binary-output" />
+    <c-input-text :value="binaryFromText" :label="t('tools.text-to-binary.binaryOutputLabel')" multiline raw-text readonly mt-2 :placeholder="t('tools.text-to-binary.binaryOutputPlaceholder')" test-id="text-to-binary-output" />
     <div mt-2 flex justify-center>
       <c-button :disabled="!binaryFromText" @click="copyBinary()">
         {{ t('tools.text-to-binary.copyBinary') }}
@@ -34,7 +34,7 @@ const { copy: copyText } = useCopy({ source: textFromBinary });
 
   <c-card :title="t('tools.text-to-binary.binaryToTextTitle')">
     <c-input-text v-model:value="inputBinary" multiline placeholder="e.g. '01001000 01100101 01101100 01101100 01101111'" :label="t('tools.text-to-binary.binaryInputLabel')" autosize raw-text :validation-rules="inputBinaryValidationRules" test-id="binary-to-text-input" />
-    <c-input-text v-model:value="textFromBinary" :label="t('tools.text-to-binary.textOutputLabel')" multiline raw-text readonly mt-2 :placeholder="t('tools.text-to-binary.textOutputPlaceholder')" test-id="binary-to-text-output" />
+    <c-input-text :value="textFromBinary" :label="t('tools.text-to-binary.textOutputLabel')" multiline raw-text readonly mt-2 :placeholder="t('tools.text-to-binary.textOutputPlaceholder')" test-id="binary-to-text-output" />
     <div mt-2 flex justify-center>
       <c-button :disabled="!textFromBinary" @click="copyText()">
         {{ t('tools.text-to-binary.copyText') }}

@@ -3,6 +3,9 @@ import type { HeaderConfiguration } from './c-table.types';
 import _ from 'lodash';
 
 const props = withDefaults(defineProps<{ data?: Record<string, unknown>[]; headers?: HeaderConfiguration; hideHeaders?: boolean; description?: string }>(), { data: () => [], headers: undefined, hideHeaders: false, description: 'Data table' });
+// One scoped slot per column key, to customize how that column's cells render.
+defineSlots<Record<string, (props: { row: Record<string, unknown>; headers: { key: string; label: string }[]; value: unknown }) => any>>();
+
 const { data, headers: rawHeaders, hideHeaders } = toRefs(props);
 
 const headers = computed(() => {
@@ -55,7 +58,7 @@ const headers = computed(() => {
           }"
         >
           <td v-for="header in headers" :key="header.key" class="px-6 py-4">
-            <slot :name="header.key" :row="row" :headers="headers" :value="row[header.key]">
+            <slot :name="header.key" v-bind="{ row, headers, value: row[header.key] }">
               {{ row[header.key] }}
             </slot>
           </td>

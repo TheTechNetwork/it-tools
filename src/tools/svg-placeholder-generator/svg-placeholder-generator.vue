@@ -34,7 +34,7 @@ const { download } = useDownloadFileFromBase64({ source: base64 });
     <n-form label-placement="left" label-width="100">
       <div flex gap-3>
         <n-form-item :label="t('tools.svg-placeholder-generator.width')" flex-1>
-          <n-input-number v-model:value="width" :placeholder="t('tools.svg-placeholder-generator.widthPlaceholder')" min="1" />
+          <n-input-number :value="width" :placeholder="t('tools.svg-placeholder-generator.widthPlaceholder')" min="1" @update:value="(v) => (width = v ?? width)" />
         </n-form-item>
         <n-form-item :label="t('tools.svg-placeholder-generator.background')" flex-1>
           <n-color-picker v-model:value="bgColor" :modes="['hex']" />
@@ -42,7 +42,7 @@ const { download } = useDownloadFileFromBase64({ source: base64 });
       </div>
       <div flex gap-3>
         <n-form-item :label="t('tools.svg-placeholder-generator.height')" flex-1>
-          <n-input-number v-model:value="height" :placeholder="t('tools.svg-placeholder-generator.heightPlaceholder')" min="1" />
+          <n-input-number :value="height" :placeholder="t('tools.svg-placeholder-generator.heightPlaceholder')" min="1" @update:value="(v) => (height = v ?? height)" />
         </n-form-item>
         <n-form-item :label="t('tools.svg-placeholder-generator.textColor')" flex-1>
           <n-color-picker v-model:value="fgColor" :modes="['hex']" />
@@ -50,7 +50,7 @@ const { download } = useDownloadFileFromBase64({ source: base64 });
       </div>
       <div flex gap-3>
         <n-form-item :label="t('tools.svg-placeholder-generator.fontSize')" flex-1>
-          <n-input-number v-model:value="fontSize" :placeholder="t('tools.svg-placeholder-generator.fontSizePlaceholder')" min="1" />
+          <n-input-number :value="fontSize" :placeholder="t('tools.svg-placeholder-generator.fontSizePlaceholder')" min="1" @update:value="(v) => (fontSize = v ?? fontSize)" />
         </n-form-item>
 
         <c-input-text

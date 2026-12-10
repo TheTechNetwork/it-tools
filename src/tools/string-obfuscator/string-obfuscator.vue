@@ -20,12 +20,12 @@ const { copy } = useCopy({ source: obfuscatedString });
     <div mt-4 flex gap-10px>
       <div>
         <div>{{ t('tools.string-obfuscator.keepFirst') }}</div>
-        <n-input-number v-model:value="keepFirst" min="0" />
+        <n-input-number :value="keepFirst" min="0" @update:value="(v) => (keepFirst = v ?? keepFirst)" />
       </div>
 
       <div>
         <div>{{ t('tools.string-obfuscator.keepLast') }}</div>
-        <n-input-number v-model:value="keepLast" min="0" />
+        <n-input-number :value="keepLast" min="0" @update:value="(v) => (keepLast = v ?? keepLast)" />
       </div>
 
       <div>

@@ -46,7 +46,7 @@ const { copy: copyArabic } = useCopy({ source: () => String(outputNumeral), text
     <c-card :title="t('tools.roman-numeral-converter.arabicToRoman.title')">
       <div flex items-center justify-between>
         <n-form-item v-bind="validationNumeral as any">
-          <n-input-number v-model:value="inputNumeral" :min="1" style="width: 200px" :show-button="false" />
+          <n-input-number :value="inputNumeral" :min="1" style="width: 200px" :show-button="false" @update:value="(v) => (inputNumeral = v ?? inputNumeral)" />
         </n-form-item>
         <div class="result">
           {{ outputRoman }}

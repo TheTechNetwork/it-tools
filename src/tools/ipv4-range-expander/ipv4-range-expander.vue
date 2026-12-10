@@ -78,30 +78,32 @@ function onSwitchStartEndClicked() {
       />
     </div>
 
-    <n-table v-if="showResult" data-test-id="result">
-      <thead>
-        <tr>
-          <th scope="col">
+    <div v-if="showResult" data-test-id="result">
+      <n-table>
+        <thead>
+          <tr>
+            <th scope="col">
 &nbsp;
-          </th>
-          <th scope="col">
-            {{ t('tools.ipv4-range-expander.oldValue') }}
-          </th>
-          <th scope="col">
-            {{ t('tools.ipv4-range-expander.newValue') }}
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        <ResultRow
-          v-for="{ label, getOldValue, getNewValue } in calculatedValues"
-          :key="label"
-          :label="label"
-          :old-value="getOldValue(result)"
-          :new-value="getNewValue(result)"
-        />
-      </tbody>
-    </n-table>
+            </th>
+            <th scope="col">
+              {{ t('tools.ipv4-range-expander.oldValue') }}
+            </th>
+            <th scope="col">
+              {{ t('tools.ipv4-range-expander.newValue') }}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <ResultRow
+            v-for="{ label, getOldValue, getNewValue } in calculatedValues"
+            :key="label"
+            :label="label"
+            :old-value="getOldValue(result)"
+            :new-value="getNewValue(result)"
+          />
+        </tbody>
+      </n-table>
+    </div>
     <n-alert
       v-else-if="startIpValidation.isValid && endIpValidation.isValid"
       :title="t('tools.ipv4-range-expander.invalidCombinationTitle')"

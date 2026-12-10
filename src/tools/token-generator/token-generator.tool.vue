@@ -56,7 +56,7 @@ const { copy } = useCopy({ source: token, text: t('tools.token-generator.copied'
       </n-form-item>
 
       <c-input-text
-        v-model:value="token"
+        :value="token"
         multiline
         :placeholder="t('tools.token-generator.tokenPlaceholder')"
         readonly

@@ -30,7 +30,7 @@ const compareMatch = computed(() => compareStringWithHash({ string: compareStrin
       mb-2
     />
     <n-form-item :label="t('tools.bcrypt.hash.saltCount')" label-placement="left" label-width="120">
-      <n-input-number v-model:value="saltCount" :placeholder="t('tools.bcrypt.hash.saltCountPlaceholder')" :max="100" :min="0" w-full />
+      <n-input-number :value="saltCount" :placeholder="t('tools.bcrypt.hash.saltCountPlaceholder')" :max="100" :min="0" w-full @update:value="(v) => (saltCount = v ?? saltCount)" />
     </n-form-item>
 
     <c-input-text :value="hashed" readonly text-center />
