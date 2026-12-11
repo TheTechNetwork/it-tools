@@ -760,6 +760,13 @@ Jobs:
    nginx falls back to its stock config - no headers, no SPA fallback), and
    Podman ignores `HEALTHCHECK` in the published images (OCI manifests), so the
    README passes `--health-cmd` explicitly.
+   Two Dockerfile rules this job enforces: `FROM` lines use **fully qualified**
+   image names (`docker.io/library/node:...`, not `node:...`) - Podman has no
+   default registry for short names on Ubuntu and refuses to build; and the
+   shared `build-stage` is `FROM --platform=$BUILDPLATFORM` - its output is
+   arch-independent static files, so multi-arch release/nightly builds compile
+   the app once natively instead of under QEMU for arm64 (which used to exceed
+   the 30-minute job timeout).
 6. **dependency-review**: On PRs, `actions/dependency-review-action` fails the
    build when a PR introduces a dependency with a known HIGH/CRITICAL
    vulnerability (comments a summary on failure). Complements Renovate, which
