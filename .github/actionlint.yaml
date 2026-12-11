@@ -1,0 +1,8 @@
+# actionlint configuration (read automatically by actionlint.yml).
+self-hosted-runner:
+  # Despite the key name, these are GitHub-hosted runner labels that are newer
+  # than the built-in label list of the latest actionlint release, so it
+  # rejects them as "unknown". The runners exist and the jobs run on them; drop
+  # an entry once actionlint knows the label natively.
+  labels:
+    - ubuntu-26.04
