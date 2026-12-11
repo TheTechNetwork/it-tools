@@ -95,7 +95,7 @@
     "pinia": "4.1.0",
     "qrcode": "npm:@unabandoned/qrcode@1.6.2",
     "smol-toml": "1.9.1",
-    "sql-formatter": "15.9.0",
+    "sql-formatter": "15.10.0",
     "tesseract.js": "7.0.0",
     "turndown": "7.2.5",
     "ua-parser-js": "2.0.11",
