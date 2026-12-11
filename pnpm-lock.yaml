@@ -193,10 +193,10 @@ importers:
         version: 0.1.5
       '@awasm/noble':
         specifier: 0.1.4
-        version: 0.1.4(@awasm/compiler@0.1.5)(@noble/ciphers@2.4.0)(@noble/hashes@2.5.0)
+        version: 0.1.4(@awasm/compiler@0.1.5)(@noble/ciphers@2.5.0)(@noble/hashes@2.5.0)
       '@noble/ciphers':
-        specifier: 2.4.0
-        version: 2.4.0
+        specifier: 2.5.0
+        version: 2.5.0
       '@noble/hashes':
         specifier: 2.5.0
         version: 2.5.0
@@ -1783,8 +1783,8 @@ packages:
     resolution: {integrity: sha512-UyNspnx0rXclATMOBXiWgy1xtWUSUDm4UOO6+YO8xzyVKaZRpvK+SlJSCtRoSI9J/mEqklJiPYtroN1B+hgLXg==}
     engines: {node: '>= 10'}
 
-  '@noble/ciphers@2.4.0':
-    resolution: {integrity: sha512-AnjFn0Jv92laAkvMrghlFZq4qQCIN/4DxFV/eooqtC2YTjB7kBeLMS2T9KJX4Dn+ZVXLOwK0lSgqDtx9gvxtiw==}
+  '@noble/ciphers@2.5.0':
+    resolution: {integrity: sha512-8GB6VZwFrAex77/Mu3UBHhoTKxod8lc0yXxoGyhhyp9uXDLBVE4LoIQCJyOcQInmU7s7GcT0jqa3Vm7aTu7Xww==}
     engines: {node: '>= 20.19.0'}
 
   '@noble/hashes@2.5.0':
@@ -6249,10 +6249,10 @@ snapshots:
       '@scure/base': 2.4.0
       micro-packed: 0.11.1
 
-  '@awasm/noble@0.1.4(@awasm/compiler@0.1.5)(@noble/ciphers@2.4.0)(@noble/hashes@2.5.0)':
+  '@awasm/noble@0.1.4(@awasm/compiler@0.1.5)(@noble/ciphers@2.5.0)(@noble/hashes@2.5.0)':
     optionalDependencies:
       '@awasm/compiler': 0.1.5
-      '@noble/ciphers': 2.4.0
+      '@noble/ciphers': 2.5.0
       '@noble/hashes': 2.5.0
 
   '@babel/code-frame@7.29.17':
@@ -7474,7 +7474,7 @@ snapshots:
       '@napi-rs/canvas-win32-x64-msvc': 1.1.1
     optional: true
 
-  '@noble/ciphers@2.4.0': {}
+  '@noble/ciphers@2.5.0': {}
 
   '@noble/hashes@2.5.0': {}
 
