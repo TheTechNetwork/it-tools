@@ -767,6 +767,12 @@ Jobs:
    arch-independent static files, so multi-arch release/nightly builds compile
    the app once natively instead of under QEMU for arm64 (which used to exceed
    the 30-minute job timeout).
+   The nginx variants also need an **IPv6 listener**: rootless Podman 5
+   (pasta networking, e.g. Ubuntu 26.04 / Fedora) forwards a host connection
+   to `localhost` - tried as `::1` first - into the container over IPv6, so an
+   IPv4-only nginx resets it. nginx's stock `10-listen-on-ipv6` script skips our
+   templated config, so `docker/25-listen-on-ipv6.sh` (run after envsubst) adds
+   `listen [::]:<port>` when the container has IPv6.
 6. **dependency-review**: On PRs, `actions/dependency-review-action` fails the
    build when a PR introduces a dependency with a known HIGH/CRITICAL
    vulnerability (comments a summary on failure). Complements Renovate, which
@@ -777,7 +783,9 @@ Jobs:
 - ESLint cache
 - Vitest cache
 - TypeScript build info
-- Playwright browsers (per browser project)
+- Playwright browsers (per browser project, keyed by the runner's OS release
+  from `/etc/os-release` - never a hard-coded Ubuntu version, or a runner-image
+  bump restores browser builds linked against the old release's libraries)
 - Docker layer cache (`type=gha`) for the docker-image job. The nginx stages'
   `apk upgrade` layer is deliberately **not** reused across runs: every image
   build (ci, releases, nightly) passes a per-run `APK_UPGRADE_CACHE_BUST`

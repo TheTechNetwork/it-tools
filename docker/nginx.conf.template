@@ -1,6 +1,9 @@
 # Shared by the standard and rootless nginx image variants. The listen port is
 # templated (${NGINX_PORT}) and substituted by the nginx entrypoint's envsubst:
 # 80 for the standard image, 8080 for the rootless (non-root can't bind <1024).
+# The IPv6 listener is added at startup by docker/25-listen-on-ipv6.sh, only
+# when the container has IPv6 (a hard-coded `listen [::]` would fail to bind
+# where it is disabled).
 server {
     listen ${NGINX_PORT};
     server_name localhost;
