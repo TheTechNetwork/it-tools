@@ -306,6 +306,8 @@ pnpm mcp:build
 claude mcp add it-tools -- node "$(pwd)/dist-mcp/it-tools-mcp.mjs"
 ```
 
+A remote variant (a rate-limited Cloudflare Worker) is built and tested in the repository but not deployed.
+
 See [docs/mcp.md](docs/mcp.md) for how it works, its limits, and how to expose another tool.
 
 ## Contributors

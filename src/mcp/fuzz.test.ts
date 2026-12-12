@@ -79,8 +79,10 @@ function expectCleanPrototype() {
 
 const size = 20_000;
 const hostileStrings: string[] = [
-  ...['a', ' ', '\n', '-', '_', '1', '.', '%', '[', '{', '&', '<', 'M', '\u0000', 'é'].map(char => char.repeat(size)),
-  ...['aA', 'a ', 'a-', 'a.', '- ', '? ', '😀', '%E0', '&amp;', 'a:\n'].map(chunk => chunk.repeat(size / chunk.length)),
+  // Unclosed quotes and brackets are what made parsers go quadratic or worse
+  // (see docs/mcp.md, "Worst-case cost").
+  ...['a', ' ', '\n', '-', '_', '1', '.', '%', '[', '{', '(', '"', '\'', '`', ',', '&', '<', 'M', '\u0000', 'é'].map(char => char.repeat(size)),
+  ...['aA', 'a ', 'a-', 'a.', '- ', '? ', '😀', '%E0', '&amp;', 'a:\n', '(a', '[a,', '{a:', '<a>', 'a,'].map(chunk => chunk.repeat(size / chunk.length)),
   '[['.repeat(2000) + ']]'.repeat(2000),
   `${'{"a":'.repeat(2000)}1${'}'.repeat(2000)}`,
   `"${'\\'.repeat(size - 2)}"`,

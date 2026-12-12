@@ -722,8 +722,10 @@ suite (see below) — so a green Renovate PR really means green.
 Jobs:
 1. **checks**: Lint (ESLint with caching, over `src`, `scripts` and the root
    config files), type check (vue-tsc), unit tests with coverage (Vitest +
-   @vitest/coverage-v8), then a build + stdio smoke test of the MCP server
-   bundle (`pnpm mcp:build && pnpm mcp:smoke`). Coverage is scoped to the logic layer (`.vue` files
+   @vitest/coverage-v8), then a build + smoke test of both MCP server bundles:
+   the stdio one (`pnpm mcp:build && pnpm mcp:smoke`) and the remote Worker one,
+   run in workerd via `wrangler dev` (`pnpm mcp:build:worker && pnpm
+   mcp:smoke:worker`). Coverage is scoped to the logic layer (`.vue` files
    are excluded - they are covered by e2e) and enforced by a no-regression
    threshold that auto-ratchets upward. Coverage is added to the job summary
    and uploaded as an artifact. Runs once on the primary Node version, on PRs
@@ -1105,14 +1107,24 @@ const value = useVModel(props, 'value', emit);
 
 ### MCP server
 
-`src/mcp/` holds a local, stdio-only [MCP](https://modelcontextprotocol.io)
-server that exposes a subset of the tools to AI clients (`pnpm mcp:build` →
-`dist-mcp/it-tools-mcp.mjs`, `pnpm mcp:smoke` to check it; the **checks** CI job
-runs both). `docs/mcp.md` is the reference. The rules that matter when touching it:
+`src/mcp/` holds an [MCP](https://modelcontextprotocol.io) server that exposes a
+subset of the tools to AI clients. `docs/mcp.md` is the reference. It has two
+front ends over the same catalog:
+
+- **Local (stdio)** - `main.ts`; `pnpm mcp:build` -> `dist-mcp/it-tools-mcp.mjs`,
+  `pnpm mcp:smoke` to check it.
+- **Remote (Streamable HTTP)** - `http.ts` + `worker.ts`, a **separate
+  Cloudflare Worker** (`wrangler.mcp.toml`, not the web app's `wrangler.toml`);
+  `pnpm mcp:build:worker` -> `dist-mcp/it-tools-mcp-worker.mjs`,
+  `pnpm mcp:smoke:worker` runs it in workerd. **Built and tested, not deployed**:
+  `pnpm cf:mcp:deploy` is manual and needs the maintainer's go-ahead.
+
+The **checks** CI job builds and smoke-tests both. The rules that matter when
+touching it:
 
 - **Protocol = official SDK**: `@modelcontextprotocol/sdk` (dev dependency,
   bundled, never shipped to the web app) handles lifecycle, framing and the
-  stdio transport. `server.ts` only declares the tools (`createToolHandlers`)
+  transports. `server.ts` only declares the tools (`createToolHandlers`)
   and registers them (`createMcpServer`). Tool inputs are validated by the
   small in-repo `schema.ts`, not zod.
 - **Two meta tools**: `tools/list` only returns `search_tools` and `run_tool`;
@@ -1123,13 +1135,22 @@ runs both). `docs/mcp.md` is the reference. The rules that matter when touching 
   `src/mcp/catalog.ts`, with at least one real call in `src/mcp/catalog.test.ts`
   (enforced by a test). `run` calls the existing service function.
 - **Only pure, bounded computations**: no network/DOM/files, numeric inputs
-  carry a `minimum`/`maximum`, strings are capped (100k), output is capped (1M).
-  Keep out anything whose cost the caller controls (regex tester, math
-  evaluator, bcrypt, RSA keygen) - `docs/mcp.md` lists the exclusions and why.
-- **Local only**: there is no hosted endpoint. A network-facing transport needs
-  the gaps listed in `docs/mcp.md` ("Security notes") closed first.
-- `src/mcp/fuzz.test.ts` fuzzes the protocol handler and every tool's text
-  inputs; it must stay green when adding tools.
+  carry a `minimum`/`maximum`, strings are capped (100k local, 20k remote),
+  output is capped (1M). Keep out anything whose cost the caller controls
+  (regex tester, math evaluator, bcrypt, RSA keygen, SQL formatter) -
+  `docs/mcp.md` lists the exclusions and why. Before exposing a tool that
+  parses text, time it on hostile input (unclosed quotes/brackets, deep
+  nesting): `format_sql` was removed after 1,000 open parentheses took 27 s.
+- **Remote limits live in `http.ts` and `wrangler.mcp.toml`**: platform CPU
+  limit per request, per-client rate limit (fails closed without the binding),
+  body size cap, no batches, POST only. Do not loosen one without re-measuring;
+  `http.test.ts` and the worker smoke test cover them.
+- **Must run on Workers**: no runtime WebAssembly compilation, no `eval`/`new
+  Function`, no Node-only APIs beyond what `nodejs_compat` offers. The worker
+  smoke test and `MCP_ENDPOINT=... vitest run src/mcp/catalog.test.ts` (against
+  `pnpm cf:mcp:dev`) are how to check a new tool there.
+- `src/mcp/fuzz.test.ts` fuzzes the call handler and every tool's text inputs;
+  it must stay green when adding tools.
 
 ### Performance
 

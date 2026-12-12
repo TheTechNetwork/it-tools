@@ -43,7 +43,6 @@ import { mcpTools as randomPortGenerator } from '@/tools/random-port-generator/r
 import { mcpTools as romanNumeralConverter } from '@/tools/roman-numeral-converter/roman-numeral-converter.mcp';
 import { mcpTools as safelinkDecoder } from '@/tools/safelink-decoder/safelink-decoder.mcp';
 import { mcpTools as slugifyString } from '@/tools/slugify-string/slugify-string.mcp';
-import { mcpTools as sqlPrettify } from '@/tools/sql-prettify/sql-prettify.mcp';
 import { mcpTools as stringEscape } from '@/tools/string-escape/string-escape.mcp';
 import { mcpTools as temperatureConverter } from '@/tools/temperature-converter/temperature-converter.mcp';
 import { mcpTools as textLineTools } from '@/tools/text-line-tools/text-line-tools.mcp';
@@ -111,7 +110,6 @@ export const mcpCatalog: McpTool[] = [
   romanNumeralConverter,
   safelinkDecoder,
   slugifyString,
-  sqlPrettify,
   stringEscape,
   temperatureConverter,
   textLineTools,

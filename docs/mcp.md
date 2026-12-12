@@ -6,7 +6,9 @@ A call runs the same service function as the matching page of the web app, so th
 server doubles as a way to exercise the tools' logic without a browser.
 
 **Status: local only.** The server speaks MCP over stdio and is started by the
-client on your own machine. There is no hosted endpoint.
+client on your own machine. A remote endpoint (a Cloudflare Worker with a CPU
+budget and rate limiting) is built and tested in this repository but **not
+deployed**; see [Remote endpoint](#remote-endpoint-built-not-deployed).
 
 ## Run it
 
@@ -73,7 +75,7 @@ Every call is bounded, so a client cannot make the server do unbounded work:
 
 | Limit | Value | Where |
 | --- | --- | --- |
-| Any string argument | 100,000 characters (a tool may set a lower `maxLength`) | `MAX_STRING_LENGTH` in `schema.ts` |
+| Any string argument | 100,000 characters locally, 20,000 on the remote endpoint (a tool may set a lower `maxLength`) | `MAX_STRING_LENGTH` in `schema.ts`, `REMOTE_MAX_STRING_LENGTH` in `http.ts` |
 | Numeric arguments | each declares a `minimum` and `maximum` (required by the type) | `mcp.types.ts` |
 | Tool output | 1,000,000 characters, else the call fails | `MAX_OUTPUT_LENGTH` in `server.ts` |
 | Tool error message | truncated to 500 characters | `MAX_ERROR_LENGTH` in `server.ts` |
@@ -96,11 +98,20 @@ the first two in CI):
 - **Tool fuzzing**: every free-text argument of every catalog tool is fed
   pathological strings at the size limit (deep nesting, YAML alias bombs,
   repeated delimiters, NUL bytes, astral characters, prototype-pollution
-  payloads). At full size the slowest call seen was about 1.3 seconds
-  (`format_sql`, which is why its input is capped at 20,000 characters), the
-  next slowest under half a second; `Object.prototype` stays clean. The run
-  also found a library error message that echoed 32 kB of input back, which is
-  why error messages are truncated.
+  payloads); `Object.prototype` stays clean. The run also found a library error
+  message that echoed 32 kB of input back, which is why error messages are
+  truncated.
+- **Worst-case cost**: a wider set of hostile inputs (unclosed quotes and
+  brackets, nested lists and maps, repeated keywords) was timed against every
+  tool. Two results changed the catalog:
+  - `sql-formatter` is super-linear in bracket nesting: 1,000 open parentheses
+    took 27 seconds. No input cap makes that safe, so `format_sql` was
+    **removed** from the catalog.
+  - The YAML parser is quadratic on unclosed quotes: 100,000 `"` characters
+    took 8 seconds. The two YAML inputs are capped at 20,000 characters.
+
+  With that, the slowest call at the remote limit (20,000 characters) is about
+  0.26 seconds (YAML), and at the local limit (100,000) about 0.8 seconds.
 - **Dependencies**: the bundle contains only what the exposed services import
   (parsers and formatters such as `yaml`, `smol-toml`, `json5`, `sql-formatter`,
   `xml-js`, `ua-parser-js`, plus `uuid`, `jose`, `netmask`, `cronstrue`,
@@ -113,18 +124,74 @@ the first two in CI):
 Deliberately **not** in the catalog, because a caller could make them expensive
 or because they need a browser: the regex tester (catastrophic backtracking),
 the math evaluator (expression evaluation), bcrypt and RSA key generation (CPU
-cost by design), Markdown/HTML rendering, anything that fetches data, and the
+cost by design), the SQL formatter (parser cost grows with nesting, see above), Markdown/HTML rendering, anything that fetches data, and the
 file, image, camera and OCR tools.
 
-Known gaps that are acceptable for a local process but must be closed before any
-network-facing deployment:
+The local stdio server has no authentication, rate limiting or CPU budget,
+because its only client is the process that started it, and the SDK's stdio
+transport puts no limit on the size of one message (malformed lines are dropped
+without a reply). The remote endpoint below closes each of those for network
+use.
 
-- A tool call runs synchronously and cannot be interrupted. The limits above
-  bound it in practice; a remote endpoint additionally needs a hard CPU budget.
-- The SDK's stdio transport puts no limit on the size of one message (malformed
-  lines are dropped without a reply).
-- There is no authentication or rate limiting, because the only client is the
-  local process that started the server.
+## Remote endpoint (built, not deployed)
+
+`src/mcp/http.ts` serves the same catalog over MCP's Streamable HTTP transport,
+and `src/mcp/worker.ts` wraps it as a Cloudflare Worker (`wrangler.mcp.toml`).
+It is a **separate Worker** from the one that serves the web app, so its CPU
+limit, rate limit, bundle and failures are its own; its route
+(`tools.thetech.network/mcp`) takes precedence over the web app's custom domain
+for that one path.
+
+```sh
+pnpm mcp:build:worker   # writes dist-mcp/it-tools-mcp-worker.mjs
+pnpm mcp:smoke:worker   # runs it in the Workers runtime (workerd) and checks calls + limits
+pnpm cf:mcp:dev         # local endpoint at http://localhost:8787/mcp
+pnpm cf:mcp:deploy      # deploys it - only on the maintainer's go-ahead
+```
+
+The endpoint is public and stateless: no sessions, no cookies, no credentials,
+no logging, nothing stored. What bounds a caller:
+
+| Protection | Value | Where |
+| --- | --- | --- |
+| CPU per request | 1,000 ms, enforced by the platform (the request is killed, error 1102) | `limits.cpu_ms` in `wrangler.mcp.toml` |
+| Requests per client | 60 per minute per IPv4 address or IPv6 /64, then `429` with `Retry-After` | `ratelimits` in `wrangler.mcp.toml`, `rateLimitKey` in `http.ts` |
+| No rate limiter available | `503` (fails closed: binding missing or erroring) | `http.ts` |
+| Request body | 256 kB, then `413` (checked while reading, not only from `Content-Length`) | `DEFAULT_MAX_BODY_BYTES` in `http.ts` |
+| String arguments | 20,000 characters | `REMOTE_MAX_STRING_LENGTH` in `http.ts` |
+| Messages per request | one; JSON-RPC batches are refused with `400` | `http.ts` |
+| Methods | `POST` only (`OPTIONS` for CORS); `GET`/`DELETE` answer `405` | `http.ts` |
+
+A tool call is synchronous and cannot be interrupted from inside the Worker, so
+the CPU limit is the backstop behind the input limits: the slowest call measured
+at the remote limits is about a quarter of the budget.
+
+How it was checked: `src/mcp/http.test.ts` covers every row above except the CPU
+limit and drives the endpoint with the SDK's own HTTP client;
+`scripts/mcp-worker-smoke.mjs` (CI) runs the built Worker in workerd with the
+production config and confirms tool calls, the size and batch limits and a real
+`429` from the rate-limit binding. The whole catalog test suite also passes
+against the Worker: `MCP_ENDPOINT=http://localhost:8787/mcp pnpm exec vitest run
+src/mcp/catalog.test.ts` (raise the rate limit in a local copy of the config
+first). That run is what found that the default build of the hashing library
+compiles WebAssembly at runtime, which Workers forbid; the Worker bundle uses
+its pure-JS build instead (`vite.mcp.config.ts`).
+
+Before going live:
+
+- **Workers Paid plan.** `limits.cpu_ms` needs it; the Free plan has a fixed
+  10 ms CPU budget, which is too little for the larger inputs.
+- **The CPU limit is not enforced by local tooling**, so it has not been seen
+  to trigger. After the first deploy, send a slow call with the limit
+  temporarily lowered and confirm error 1102.
+- **Rate limits are approximate and per Cloudflare location** (that is how the
+  binding works). For a strict or global cap, add a WAF rate limiting rule on
+  the route as well.
+- **No authentication, by design**: the tools are pure functions and hold no
+  data. Do not add a tool that reads anything private without adding auth
+  first.
+- The deploy itself is manual (`pnpm cf:mcp:deploy`); nothing in CI or Workers
+  Builds deploys this Worker.
 
 ## Add a tool to the catalog
 

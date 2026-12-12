@@ -1,18 +1,19 @@
 import type { McpPropertySchema, McpToolArguments, McpToolInput } from './mcp.types';
 
-// Hard ceilings, whatever an individual tool declares. They bound the work a
-// single call can trigger; see docs/mcp.md ("Limits").
+// Hard ceiling, whatever an individual tool declares. It bounds the work a
+// single call can trigger; see docs/mcp.md ("Limits"). A server may lower it
+// (the remote endpoint does) but never raise it.
 export const MAX_STRING_LENGTH = 100_000;
 
 export class McpInputError extends Error {}
 
-export function toJsonSchema(input: McpToolInput) {
+export function toJsonSchema(input: McpToolInput, maxStringLength = MAX_STRING_LENGTH) {
   return {
     type: 'object' as const,
     properties: Object.fromEntries(
       Object.entries(input.properties).map(([name, schema]) => [
         name,
-        schema.type === 'string' ? { maxLength: MAX_STRING_LENGTH, ...schema } : schema,
+        schema.type === 'string' ? { ...schema, maxLength: Math.min(schema.maxLength ?? maxStringLength, maxStringLength) } : schema,
       ]),
     ),
     required: [...(input.required ?? [])],
@@ -20,12 +21,12 @@ export function toJsonSchema(input: McpToolInput) {
   };
 }
 
-function validateProperty(name: string, schema: McpPropertySchema, value: unknown): string | number | boolean {
+function validateProperty(name: string, schema: McpPropertySchema, value: unknown, maxStringLength: number): string | number | boolean {
   if (schema.type === 'string') {
     if (typeof value !== 'string') {
       throw new McpInputError(`"${name}" must be a string.`);
     }
-    const maxLength = Math.min(schema.maxLength ?? MAX_STRING_LENGTH, MAX_STRING_LENGTH);
+    const maxLength = Math.min(schema.maxLength ?? maxStringLength, maxStringLength);
     if (value.length > maxLength) {
       throw new McpInputError(`"${name}" must be at most ${maxLength} characters long.`);
     }
@@ -56,7 +57,7 @@ function validateProperty(name: string, schema: McpPropertySchema, value: unknow
 
 // Returns a fresh, prototype-free object holding only declared properties,
 // with defaults applied. Throws McpInputError on anything else.
-export function validateArguments(input: McpToolInput, rawArguments: unknown): McpToolArguments {
+export function validateArguments(input: McpToolInput, rawArguments: unknown, maxStringLength = MAX_STRING_LENGTH): McpToolArguments {
   if (typeof rawArguments !== 'object' || rawArguments === null || Array.isArray(rawArguments)) {
     throw new McpInputError('Arguments must be an object.');
   }
@@ -70,7 +71,7 @@ export function validateArguments(input: McpToolInput, rawArguments: unknown): M
       throw new McpInputError(`Unknown argument "${name}". Expected: ${[...declared.keys()].join(', ') || 'none'}.`);
     }
     if (value !== undefined && value !== null) {
-      validated[name] = validateProperty(name, schema, value);
+      validated[name] = validateProperty(name, schema, value, maxStringLength);
     }
   }
 

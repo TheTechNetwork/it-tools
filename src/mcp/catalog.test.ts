@@ -1,22 +1,48 @@
+import process from 'node:process';
 import { describe, expect, it } from 'vitest';
 import { mcpCatalog } from './catalog';
 import { createToolHandlers } from './server';
 
 const handlers = createToolHandlers({ tools: mcpCatalog });
 
-function run(name: string, args: Record<string, unknown>) {
-  const { content, isError } = handlers.callTool({ name: 'run_tool', arguments: { name, arguments: args } })!;
-  return { text: content[0].text as string, isError: isError === true };
+// Set MCP_ENDPOINT (e.g. http://localhost:8787/mcp from `pnpm cf:mcp:dev`) to
+// run the same cases against a live remote endpoint instead of in-process.
+// That is how the catalog is checked on the Workers runtime; see docs/mcp.md.
+const endpoint = process.env.MCP_ENDPOINT;
+
+interface CallResult { content: { text: string }[]; isError?: boolean }
+
+async function callRunTool(name: string, args: Record<string, unknown>): Promise<CallResult> {
+  const params = { name: 'run_tool', arguments: { name, arguments: args } };
+  if (!endpoint) {
+    return handlers.callTool(params)!;
+  }
+
+  const response = await fetch(endpoint, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'accept': 'application/json, text/event-stream' },
+    body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params }),
+  });
+  const body = await response.text();
+  if (!response.ok) {
+    throw new Error(`${endpoint} answered ${response.status}: ${body.slice(0, 300)}`);
+  }
+  return JSON.parse(body).result;
 }
 
-function ok(name: string, args: Record<string, unknown>) {
-  const { text, isError } = run(name, args);
+async function run(name: string, args: Record<string, unknown>) {
+  const { content, isError } = await callRunTool(name, args);
+  return { text: content[0].text, isError: isError === true };
+}
+
+async function ok(name: string, args: Record<string, unknown>) {
+  const { text, isError } = await run(name, args);
   expect(isError, text).toBe(false);
   return text;
 }
 
 // One real call per exposed tool: [tool, arguments, expected text or a check on it].
-const calls: [string, Record<string, unknown>, string | ((text: string) => void)][] = [
+const calls: [string, Record<string, unknown>, string | ((text: string) => void | Promise<void>)][] = [
   ['base64_encode', { text: 'héllo wörld' }, 'aMOpbGxvIHfDtnJsZA=='],
   ['base64_encode', { text: '<<<????????>>>', urlSafe: true }, 'PDw8Pz8_Pz8_Pz8-Pj4'],
   ['base64_decode', { base64: 'aMOpbGxvIHfDtnJsZA==' }, 'héllo wörld'],
@@ -170,17 +196,15 @@ const calls: [string, Record<string, unknown>, string | ((text: string) => void)
   ['convert_temperature', { value: 100, from: 'celsius', to: 'fahrenheit' }, '212'],
   ['convert_temperature', { value: 0, from: 'kelvin', to: 'celsius' }, '-273.15'],
   ['convert_temperature', { value: 32, from: 'fahrenheit', to: 'kelvin' }, '273.15'],
-  ['format_sql', { sql: 'select a,b from t where x=1 order by a' }, 'SELECT\n  a,\n  b\nFROM\n  t\nWHERE\n  x = 1\nORDER BY\n  a'],
-  ['format_sql', { sql: 'SELECT 1', keywordCase: 'lower', dialect: 'postgresql' }, 'select\n  1'],
   ['generate_bip39_mnemonic', { entropy: '00000000000000000000000000000000' }, text => expect(JSON.parse(text).mnemonic).toBe('abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about')],
-  ['generate_bip39_mnemonic', {}, (text) => {
+  ['generate_bip39_mnemonic', {}, async (text) => {
     const { entropy, mnemonic } = JSON.parse(text);
     expect(entropy).toMatch(/^[0-9a-f]{32}$/);
     expect(mnemonic.split(' ')).toHaveLength(12);
-    expect(ok('bip39_mnemonic_to_entropy', { mnemonic })).toBe(entropy);
+    expect(await ok('bip39_mnemonic_to_entropy', { mnemonic })).toBe(entropy);
   }],
   ['bip39_mnemonic_to_entropy', { mnemonic: 'abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about' }, '00000000000000000000000000000000'],
-  ['generate_totp', { secret: 'JBSWY3DPEHPK3PXP' }, text => expect(ok('verify_totp', { secret: 'JBSWY3DPEHPK3PXP', code: text, window: 1 })).toBe('valid')],
+  ['generate_totp', { secret: 'JBSWY3DPEHPK3PXP' }, async text => expect(await ok('verify_totp', { secret: 'JBSWY3DPEHPK3PXP', code: text, window: 1 })).toBe('valid')],
   ['verify_totp', { secret: 'JBSWY3DPEHPK3PXP', code: 'abcdef' }, 'invalid'],
 ];
 
@@ -209,13 +233,13 @@ describe('mcp catalog', () => {
     expect(mcpCatalog.map(tool => tool.name).filter(name => !called.has(name))).toEqual([]);
   });
 
-  it.each(calls)('%s %j', (name, args, expected) => {
-    const text = ok(name, args);
+  it.each(calls)('%s %j', async (name, args, expected) => {
+    const text = await ok(name, args);
     if (typeof expected === 'string') {
       expect(text).toBe(expected);
     }
     else {
-      expected(text);
+      await expected(text);
     }
   });
 
@@ -274,8 +298,8 @@ describe('mcp catalog', () => {
     ['generate_bip39_mnemonic', { entropy: 'zz' }],
     ['bip39_mnemonic_to_entropy', { mnemonic: 'abandon abandon' }],
     ['generate_totp', { secret: 'not base32!' }],
-  ])('%s %j fails cleanly', (name, args) => {
-    const { text, isError } = run(name, args);
+  ])('%s %j fails cleanly', async (name, args) => {
+    const { text, isError } = await run(name, args);
     expect(isError).toBe(true);
     expect(text).toMatch(new RegExp(`^${name} failed: .+`));
     expect(text).not.toMatch(/\n\s+at /);
