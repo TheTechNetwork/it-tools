@@ -807,6 +807,14 @@ any `.github/workflows/**` file changes.
 Checks that pull request titles follow Conventional Commits, keeping the
 changelog input clean.
 
+#### 3b. **pr-labeler.yml** - PR Labels
+
+Labels PRs from their changed files (area, `tool:<name>`, size, dependency
+changes) and Conventional-Commit title. Runs on `pull_request`, same-repo
+branches only (forks get a read-only token and are skipped); it checks out the
+base commit and never runs PR code. It used `pull_request_target` until every
+run started failing at startup from 2026-12-02.
+
 #### 4. **stale.yml** - Stale Issue Management
 
 Marks and closes inactive issues on a schedule (`actions/stale`).
