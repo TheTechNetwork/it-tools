@@ -61,6 +61,34 @@ describe('base64 utils', () => {
     });
   });
 
+  describe('base64Codec', () => {
+    it('round-trips utf-8 text', () => {
+      for (const text of ['', 'a', 'lorem ipsum', 'héllo wörld', '日本語', '😀 emoji']) {
+        expect(base64Codec.decode(base64Codec.encode(text))).to.eql(text);
+      }
+      expect(base64Codec.encode('😀')).to.eql('8J+YgA==');
+    });
+
+    it('decodes leniently: url-safe alphabet, whitespace and missing padding', () => {
+      expect(base64Codec.decode('PDw8Pz8_Pz8_Pz8-Pj4')).to.eql('<<<????????>>>');
+      expect(base64Codec.decode('PDw8 Pz8/\nPz8/Pz8+Pj4=')).to.eql('<<<????????>>>');
+      expect(base64Codec.decode('YQ')).to.eql('a');
+    });
+
+    it('converts between bytes and base64', () => {
+      const bytes = new Uint8Array([0, 1, 254, 255, 62, 63]);
+      expect(base64Codec.fromBytes(bytes)).to.eql('AAH+/z4/');
+      expect([...base64Codec.toBytes('AAH-_z4_')]).to.eql([...bytes]);
+      // larger than one 0x8000 chunk
+      const big = new Uint8Array(0x8000 * 2 + 3).map((_, i) => i % 256);
+      expect([...base64Codec.toBytes(base64Codec.fromBytes(big))]).to.eql([...big]);
+    });
+
+    it('throws on a dangling single character', () => {
+      expect(() => base64Codec.toBytes('a')).to.throw();
+    });
+  });
+
   describe('isValidBase64', () => {
     it('should return true for correct base64 string', () => {
       expect(isValidBase64('')).to.eql(true);
