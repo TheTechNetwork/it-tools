@@ -236,6 +236,9 @@ export default defineConfig({
         'src/config.ts',
         'src/themes.ts',
         'src/plugins/**',
+        // Process entry point of the stdio MCP server (wires stdin/stdout);
+        // exercised by the mcp:smoke script against the built bundle.
+        'src/mcp/main.ts',
         // Tool definitions (defineTool metadata) and barrel/registry index
         // files: declarations with no branches or logic to unit-test.
         'src/**/index.ts',
@@ -260,10 +263,10 @@ export default defineConfig({
       // get locked in as the new floor. Commit the bumped values.
       thresholds: {
         autoUpdate: true,
-        lines: 98.23,
-        statements: 98.25,
-        functions: 99.17,
-        branches: 97.3,
+        lines: 98.46,
+        statements: 98.47,
+        functions: 99.31,
+        branches: 97.53,
       },
     },
   },

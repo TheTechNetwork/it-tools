@@ -1,0 +1,283 @@
+import { describe, expect, it } from 'vitest';
+import { mcpCatalog } from './catalog';
+import { createMcpServer } from './server';
+
+const server = createMcpServer({ tools: mcpCatalog, version: '0.0.0' });
+
+function run(name: string, args: Record<string, unknown>) {
+  const response = server.handleMessage({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'run_tool', arguments: { name, arguments: args } } }) as any;
+  const { content, isError } = response.result;
+  return { text: content[0].text as string, isError: isError === true };
+}
+
+function ok(name: string, args: Record<string, unknown>) {
+  const { text, isError } = run(name, args);
+  expect(isError, text).toBe(false);
+  return text;
+}
+
+// One real call per exposed tool: [tool, arguments, expected text or a check on it].
+const calls: [string, Record<string, unknown>, string | ((text: string) => void)][] = [
+  ['base64_encode', { text: 'héllo wörld' }, 'aMOpbGxvIHfDtnJsZA=='],
+  ['base64_encode', { text: '<<<????????>>>', urlSafe: true }, 'PDw8Pz8_Pz8_Pz8-Pj4'],
+  ['base64_decode', { base64: 'aMOpbGxvIHfDtnJsZA==' }, 'héllo wörld'],
+  ['base64_decode', { base64: 'PDw8Pz8_Pz8_Pz8-Pj4', urlSafe: true }, '<<<????????>>>'],
+  ['convert_case', { text: 'hello big world', to: 'camel' }, 'helloBigWorld'],
+  ['convert_case', { text: 'helloBigWorld', to: 'constant' }, 'HELLO_BIG_WORLD'],
+  ['compute_hmac', { message: 'what do ya want for nothing?', secret: 'Jefe' }, '5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843'],
+  ['compute_hmac', { message: 'what do ya want for nothing?', secret: 'Jefe', algorithm: 'MD5', encoding: 'base64' }, 'dQx4PmqwtQPqqG4xCl23OA=='],
+  ['escape_html', { text: '<a href="x">&</a>' }, '&lt;a href=&quot;x&quot;&gt;&amp;&lt;/a&gt;'],
+  ['unescape_html', { text: '&lt;b&gt; &amp;amp; &nbsp;' }, '<b> &amp; &nbsp;'],
+  ['ipv4_subnet_info', { cidr: '192.168.1.17/24' }, text => expect(JSON.parse(text)).toEqual({
+    network: '192.168.1.0',
+    prefixLength: 24,
+    netmask: '255.255.255.0',
+    netmaskBinary: '11111111.11111111.11111111.00000000',
+    wildcardMask: '0.0.0.255',
+    size: 256,
+    firstAddress: '192.168.1.1',
+    lastAddress: '192.168.1.254',
+    broadcastAddress: '192.168.1.255',
+    ipClass: 'C',
+  })],
+  ['minify_json', { json: '{ "a": [1, 2],\n "b": null }' }, '{"a":[1,2],"b":null}'],
+  ['sort_json_keys', { json: '{"b":1,"a":{"d":1,"c":2}}', indent: 0 }, '{"a":{"c":2,"d":1},"b":1}'],
+  ['sort_json_keys', { json: '{"a":1,"b":2}', order: 'desc', indent: 0 }, '{"b":2,"a":1}'],
+  ['json_to_yaml', { json: '{"a":{"b":[1,"two"]}}' }, 'a:\n  b:\n    - 1\n    - two\n'],
+  ['yaml_to_json', { yaml: 'a:\n  b:\n    - 1\n    - two\n' }, text => expect(JSON.parse(text)).toEqual({ a: { b: [1, 'two'] } })],
+  ['decode_jwt', { jwt: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c' }, (text) => {
+    const { header, payload } = JSON.parse(text);
+    expect(header.find((claim: any) => claim.claim === 'alg')).toMatchObject({ value: 'HS256', friendlyValue: 'HMAC using SHA-256' });
+    expect(payload.find((claim: any) => claim.claim === 'name').value).toBe('John Doe');
+  }],
+  ['number_to_words', { number: '-1250.5' }, text => expect(text).toMatch(/^minus one thousand two hundred fifty point five$/i)],
+  ['number_to_roman', { number: 1994 }, 'MCMXCIV'],
+  ['roman_to_number', { roman: 'MCMXCIV' }, '1994'],
+  ['slugify', { text: 'Déjà Vu! Again' }, 'deja-vu-again'],
+  ['slugify', { text: 'Hello World', separator: '_', lowercase: false }, 'Hello_World'],
+  ['text_to_nato', { text: 'ab1' }, 'Alpha Bravo 1'],
+  ['generate_token', { length: 40, symbols: false }, text => expect(text).toMatch(/^[A-Z0-9]{40}$/i)],
+  ['generate_token', { length: 12, uppercase: false, lowercase: false }, text => expect(text).toMatch(/^\d{12}$/)],
+  ['url_encode', { text: 'a b&c=d/é' }, 'a%20b%26c%3Dd%2F%C3%A9'],
+  ['url_decode', { text: 'a%20b%26c%3Dd%2F%C3%A9' }, 'a b&c=d/é'],
+  ['parse_url', { url: 'https://me:pw@example.com:8443/a/b?x=1&y=two#top' }, text => expect(JSON.parse(text)).toEqual({
+    protocol: 'https:',
+    username: 'me',
+    password: 'pw',
+    hostname: 'example.com',
+    port: '8443',
+    path: '/a/b',
+    search: '?x=1&y=two',
+    searchParams: [{ key: 'x', value: '1' }, { key: 'y', value: 'two' }],
+    hash: '#top',
+  })],
+  ['generate_uuid', {}, text => expect(JSON.parse(text)).toEqual([expect.stringMatching(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/)])],
+  ['generate_uuid', { version: 'v7', count: 3 }, text => expect(new Set(JSON.parse(text)).size).toBe(3)],
+  ['generate_uuid', { version: 'v5', namespace: '6ba7b810-9dad-11d1-80b4-00c04fd430c8', name: 'www.example.com' }, text => expect(JSON.parse(text)).toEqual(['2ed6657d-e927-568b-95e1-2665a8aea6a2'])],
+  ['generate_basic_auth_header', { username: 'Aladdin', password: 'open sesame' }, 'Authorization: Basic QWxhZGRpbjpvcGVuIHNlc2FtZQ=='],
+  ['compute_chmod', { owner: 'rwx', group: 'r-x', public: 'r' }, text => expect(JSON.parse(text)).toEqual({ octal: '754', symbolic: 'rwxr-xr--' })],
+  ['compute_chmod', {}, text => expect(JSON.parse(text)).toEqual({ octal: '000', symbolic: '---------' })],
+  ['check_color_contrast', { foreground: '#000', background: 'white' }, text => expect(JSON.parse(text)).toMatchObject({ ratio: 21, normalAa: true, normalAaa: true })],
+  ['check_color_contrast', { foreground: '#777', background: '#888' }, text => expect(JSON.parse(text)).toMatchObject({ normalAa: false, largeAa: false })],
+  ['describe_cron', { expression: '*/5 9-17 * * 1-5' }, 'Every 5 minutes, between 09:00 and 17:59, Monday through Friday'],
+  ['describe_cron', { expression: '0 12 * JAN MON', use24HourTime: false }, text => expect(text).toMatch(/12:00 PM.*Monday.*January/)],
+  ['convert_css_unit', { value: 24, from: 'px', to: 'rem' }, '1.5'],
+  ['convert_css_unit', { value: 2, from: 'em', to: 'px', baseFontSize: 10 }, '20'],
+  ['csv_to_json', { csv: 'a,b\n1,"x,y"\n' }, text => expect(JSON.parse(text)).toEqual([{ a: '1', b: 'x,y' }])],
+  ['csv_to_json', { csv: 'a;b\n1;2', delimiter: 'semicolon', header: false }, text => expect(JSON.parse(text)).toEqual([['a', 'b'], ['1', '2']])],
+  ['convert_data_size', { value: 1, from: 'gibibyte', to: 'megabyte' }, '1073.741824'],
+  ['convert_duration', { value: 93784, from: 'second', to: 'minute' }, text => expect(JSON.parse(text)).toEqual({ value: 93784 / 60, humanized: '1 day, 2 hours, 3 minutes, 4 seconds' })],
+  ['normalize_emails', { emails: 'John.Doe+spam@Gmail.com\nnot-an-email' }, 'johndoe@gmail.com\nUnable to parse email: not-an-email'],
+  ['convert_number_base', { value: '255', fromBase: 10, toBase: 16 }, 'ff'],
+  ['convert_number_base', { value: 'ff', fromBase: 16, toBase: 2 }, '11111111'],
+  ['convert_ipv4', { ip: '192.168.1.1' }, text => expect(JSON.parse(text)).toEqual({
+    decimal: 3232235777,
+    hexadecimal: 'C0A80101',
+    binary: '11000000101010000000000100000001',
+    ipv6: '0000:0000:0000:0000:0000:ffff:c0a8:0101',
+    ipv6Short: '::ffff:c0a8:0101',
+  })],
+  ['ipv4_range_to_cidr', { startIp: '192.168.1.1', endIp: '192.168.6.255' }, text => expect(JSON.parse(text)).toEqual({
+    newStart: '192.168.0.0',
+    newEnd: '192.168.7.255',
+    newCidr: '192.168.0.0/21',
+    newSize: 2048,
+    oldSize: 1535,
+  })],
+  ['json_to_toml', { json: '{"a":{"b":[1,2]},"c":"x"}' }, 'c = "x"\n\n[a]\nb = [ 1, 2 ]'],
+  ['toml_to_json', { toml: '[a]\nb = [1, 2]\n' }, text => expect(JSON.parse(text)).toEqual({ a: { b: [1, 2] } })],
+  ['toml_to_yaml', { toml: '[a]\nb = [1, 2]\n' }, 'a:\n  b:\n    - 1\n    - 2\n'],
+  ['yaml_to_toml', { yaml: 'a:\n  b: [1, 2]\n' }, '[a]\nb = [ 1, 2 ]'],
+  ['json_to_xml', { json: '{"a":{"_attributes":{"id":"1"},"b":"x"}}' }, '<a id="1"><b>x</b></a>'],
+  ['xml_to_json', { xml: '<a id="1"><b>x</b></a>' }, text => expect(JSON.parse(text)).toEqual({ a: { _attributes: { id: '1' }, b: { _text: 'x' } } })],
+  ['format_xml', { xml: '<a><b>x</b><c/></a>' }, '<a>\n  <b>x</b>\n  <c/>\n</a>'],
+  ['format_xml', { xml: '<a><b>x</b></a>', indent: 4, collapseContent: false }, '<a>\n    <b>\n        x\n    </b>\n</a>'],
+  ['json_to_csv', { json: '[{"a":1,"b":"x,y"},{"a":2,"c":null}]' }, 'a,b,c\n1,"x,y",\n2,,null'],
+  ['query_jsonpath', { json: '{"items":[{"n":"a","p":5},{"n":"b","p":15}]}', path: '$.items[?(@.p < 10)].n' }, text => expect(JSON.parse(text)).toEqual(['a'])],
+  ['generate_numeronym', { word: 'internationalization' }, 'i18n'],
+  ['decode_safelink', { url: 'https://aus01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fexample.com%2Fa%3Fb%3D1&data=x' }, 'https://example.com/a?b=1'],
+  ['docker_run_to_compose', { command: 'docker run -p 80:80 -v /data:/data --name web nginx' }, (text) => {
+    const { yaml, messages } = JSON.parse(text);
+    expect(yaml).toContain('image: nginx');
+    expect(yaml).toContain('container_name: web');
+    expect(yaml).toContain('- 80:80');
+    expect(messages).toEqual([]);
+  }],
+  ['convert_list', { list: 'b\na\n b \n' }, 'b, a, b'],
+  ['convert_list', { list: 'b\na\nb', removeDuplicates: true, sort: 'asc', itemPrefix: '"', itemSuffix: '"', listPrefix: '[', listSuffix: ']' }, '["a", "b"]'],
+  ['generate_lorem_ipsum', { paragraphs: 2, sentencesPerParagraph: 1, wordsPerSentence: 3 }, text => expect(text).toMatch(/^Lorem ipsum dolor sit amet, consectetur adipiscing elit\.\n\n(?:\w+ ){2}\w+\.$/)],
+  ['generate_lorem_ipsum', { startWithLoremIpsum: false, asHtml: true }, text => expect(text).toMatch(/^<p>(?:[A-Z][a-z ]+\. ?){3}<\/p>$/)],
+  ['generate_mac_address', { count: 2, prefix: '64:16:7F', separator: 'hyphen' }, text => expect(text).toMatch(/^64-16-7F(?:-[0-9a-f]{2}){3}\n64-16-7F(?:-[0-9a-f]{2}){3}$/)],
+  ['generate_mac_address', {}, text => expect(text).toMatch(/^[0-9a-f]{2}(?::[0-9a-f]{2}){5}$/)],
+  ['percentage_of', { percentage: 15, value: 80 }, '12'],
+  ['percentage_ratio', { value: 12, total: 80 }, '15'],
+  ['percentage_change', { from: 80, to: 100 }, '25'],
+  ['escape_string', { text: 'a "b"\n\tc\\' }, 'a \\"b\\"\\n\\tc\\\\'],
+  ['unescape_string', { text: 'a \\"b\\"\\n\\u0041' }, 'a "b"\nA'],
+  ['text_to_binary', { text: 'Hi' }, '01001000 01101001'],
+  ['binary_to_text', { text: '01001000 01101001' }, 'Hi'],
+  ['text_to_unicode', { text: 'Aé' }, '&#65;&#233;'],
+  ['unicode_to_text', { text: '&#65;&#233;' }, 'Aé'],
+  ['lookup_http_status', { query: '404' }, text => expect(JSON.parse(text)).toEqual([expect.objectContaining({ code: 404, name: 'Not Found', category: '4xx client error' })])],
+  ['lookup_http_status', { query: 'too many requests' }, text => expect(JSON.parse(text)[0]).toMatchObject({ code: 429 })],
+  ['mime_type_to_extensions', { mimeType: 'image/jpeg' }, text => expect(JSON.parse(text)).toEqual(['jpg', 'jpeg', 'jpe'])],
+  ['extension_to_mime_type', { extension: 'png' }, 'image/png'],
+  ['generate_ulid', { count: 2 }, text => expect(text).toMatch(/^[0-9A-HJKMNP-TV-Z]{26}\n[0-9A-HJKMNP-TV-Z]{26}$/)],
+  ['json_to_typescript', { json: '{"a":1,"b":{"c":"x"}}', rootName: 'Thing' }, 'export interface Thing {\n  a: number;\n  b: B;\n}\n\nexport interface B {\n  c: string;\n}'],
+  ['generate_markdown_toc', { markdown: '# A\n## B c\n```\n# no\n```\n### D' }, '- [A](#a)\n  - [B c](#b-c)\n    - [D](#d)'],
+  ['generate_markdown_toc', { markdown: '# A\n## B\n### C', minLevel: 2, bullet: 'numbered' }, text => expect(text).toMatch(/^1\. \[B\]\(#b\)\n\s+1\. \[C\]\(#c\)$/)],
+  ['transform_lines', { text: ' b \na\n\na', trim: true, removeEmpty: true, unique: true, sort: 'asc', number: true }, '1. a\n2. b'],
+  ['inspect_unicode', { text: 'A\u200B' }, text => expect(JSON.parse(text)).toMatchObject([
+    { char: 'A', unicode: 'U+0041', decimal: 65, htmlEntity: '&#65;', utf8: '0x41' },
+    { codePoint: 8203, unicode: 'U+200B' },
+  ])],
+  ['parse_user_agent', { userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36' }, text => expect(JSON.parse(text)).toMatchObject({
+    browser: { name: 'Chrome', major: '120' },
+    engine: { name: 'Blink' },
+    os: { name: 'Windows', version: '10' },
+    cpu: { architecture: 'amd64' },
+  })],
+  ['generate_ipv6_ula', { macAddress: '20:37:06:12:34:56' }, (text) => {
+    const { ula, firstRoutableBlock, lastRoutableBlock } = JSON.parse(text);
+    expect(ula).toMatch(/^fd[0-9a-f]{2}:[0-9a-f]{4}:[0-9a-f]{4}::\/48$/);
+    expect(firstRoutableBlock).toBe(ula.replace('::/48', ':0::/64'));
+    expect(lastRoutableBlock).toBe(ula.replace('::/48', ':ffff::/64'));
+  }],
+  ['estimate_password_strength', { password: 'correct horse' }, text => expect(JSON.parse(text)).toMatchObject({ charsetLength: 58, passwordLength: 13, crackDurationFormatted: '2,665 millennia, 3 centuries' })],
+  ['generate_random_port', {}, (text) => {
+    expect(Number(text)).toBeGreaterThanOrEqual(1024);
+    expect(Number(text)).toBeLessThanOrEqual(65535);
+  }],
+  ['convert_temperature', { value: 100, from: 'celsius', to: 'fahrenheit' }, '212'],
+  ['convert_temperature', { value: 0, from: 'kelvin', to: 'celsius' }, '-273.15'],
+  ['convert_temperature', { value: 32, from: 'fahrenheit', to: 'kelvin' }, '273.15'],
+  ['format_sql', { sql: 'select a,b from t where x=1 order by a' }, 'SELECT\n  a,\n  b\nFROM\n  t\nWHERE\n  x = 1\nORDER BY\n  a'],
+  ['format_sql', { sql: 'SELECT 1', keywordCase: 'lower', dialect: 'postgresql' }, 'select\n  1'],
+  ['generate_bip39_mnemonic', { entropy: '00000000000000000000000000000000' }, text => expect(JSON.parse(text).mnemonic).toBe('abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about')],
+  ['generate_bip39_mnemonic', {}, (text) => {
+    const { entropy, mnemonic } = JSON.parse(text);
+    expect(entropy).toMatch(/^[0-9a-f]{32}$/);
+    expect(mnemonic.split(' ')).toHaveLength(12);
+    expect(ok('bip39_mnemonic_to_entropy', { mnemonic })).toBe(entropy);
+  }],
+  ['bip39_mnemonic_to_entropy', { mnemonic: 'abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about' }, '00000000000000000000000000000000'],
+  ['generate_totp', { secret: 'JBSWY3DPEHPK3PXP' }, text => expect(ok('verify_totp', { secret: 'JBSWY3DPEHPK3PXP', code: text, window: 1 })).toBe('valid')],
+  ['verify_totp', { secret: 'JBSWY3DPEHPK3PXP', code: 'abcdef' }, 'invalid'],
+];
+
+describe('mcp catalog', () => {
+  it('follows the naming and documentation conventions', () => {
+    const names = mcpCatalog.map(tool => tool.name);
+
+    expect(new Set(names).size).toBe(names.length);
+    for (const tool of mcpCatalog) {
+      expect(tool.name).toMatch(/^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$/);
+      expect(tool.name.length).toBeLessThanOrEqual(64);
+      expect(['search_tools', 'run_tool']).not.toContain(tool.name);
+      expect(tool.title.length).toBeGreaterThan(3);
+      expect(tool.description.length).toBeGreaterThan(30);
+      for (const required of tool.input.required ?? []) {
+        expect(Object.keys(tool.input.properties), tool.name).toContain(required);
+      }
+      for (const [property, schema] of Object.entries(tool.input.properties)) {
+        expect(schema.description.length, `${tool.name}.${property}`).toBeGreaterThan(3);
+      }
+    }
+  });
+
+  it('has a real call for every exposed tool', () => {
+    const called = new Set(calls.map(([name]) => name));
+    expect(mcpCatalog.map(tool => tool.name).filter(name => !called.has(name))).toEqual([]);
+  });
+
+  it.each(calls)('%s %j', (name, args, expected) => {
+    const text = ok(name, args);
+    if (typeof expected === 'string') {
+      expect(text).toBe(expected);
+    }
+    else {
+      expected(text);
+    }
+  });
+
+  it.each([
+    ['base64_decode', { base64: 'not base64!' }],
+    ['url_decode', { text: '%E0%A4%A' }],
+    ['parse_url', { url: 'not a url' }],
+    ['minify_json', { json: '{' }],
+    ['sort_json_keys', { json: '[1,' }],
+    ['json_to_yaml', { json: '{"a":' }],
+    ['yaml_to_json', { yaml: 'a: [1' }],
+    ['decode_jwt', { jwt: 'a.b' }],
+    ['number_to_words', { number: 'twelve' }],
+    ['number_to_roman', { number: 4000 }],
+    ['roman_to_number', { roman: 'IIII' }],
+    ['ipv4_subnet_info', { cidr: '999.1.1.1/24' }],
+    ['generate_token', { uppercase: false, lowercase: false, numbers: false }],
+    ['generate_uuid', { version: 'v5', name: 'x' }],
+    ['generate_uuid', { count: 101 }],
+    ['convert_case', { text: 'x', to: 'sideways' }],
+    ['compute_hmac', { message: 'a', secret: 'b', algorithm: 'constructor' }],
+    ['compute_chmod', { owner: 'abc' }],
+    ['check_color_contrast', { foreground: 'nope', background: 'white' }],
+    ['describe_cron', { expression: '@daily' }],
+    ['convert_css_unit', { value: 1, from: 'px', to: 'furlong' }],
+    ['convert_number_base', { value: 'zz', fromBase: 10, toBase: 2 }],
+    ['convert_number_base', { value: '1', fromBase: 1, toBase: 2 }],
+    ['convert_ipv4', { ip: '999.1.1.1' }],
+    ['ipv4_range_to_cidr', { startIp: '10.0.0.9', endIp: '10.0.0.1' }],
+    ['json_to_toml', { json: '[1' }],
+    ['toml_to_json', { toml: '= bad' }],
+    ['toml_to_yaml', { toml: '= bad' }],
+    ['yaml_to_toml', { yaml: 'a: [1' }],
+    ['json_to_xml', { json: '{' }],
+    ['xml_to_json', { xml: '<a><b></a>' }],
+    ['format_xml', { xml: '<a><b></a>' }],
+    ['format_xml', { xml: '' }],
+    ['json_to_csv', { json: '{"a":1}' }],
+    ['query_jsonpath', { json: '{}', path: '$[' }],
+    ['decode_safelink', { url: 'https://example.com' }],
+    ['generate_mac_address', { prefix: 'zz' }],
+    ['generate_lorem_ipsum', { paragraphs: 21 }],
+    ['percentage_ratio', { value: 1, total: 0 }],
+    ['percentage_change', { from: 0, to: 5 }],
+    ['binary_to_text', { text: '0101' }],
+    ['lookup_http_status', { query: 'qqqqqqqzzzz' }],
+    ['mime_type_to_extensions', { mimeType: 'x/y' }],
+    ['extension_to_mime_type', { extension: '.png' }],
+    ['generate_ulid', { count: 101 }],
+    ['json_to_typescript', { json: '3' }],
+    ['generate_markdown_toc', { markdown: 'no headings' }],
+    ['inspect_unicode', { text: 'x'.repeat(501) }],
+    ['generate_ipv6_ula', { macAddress: 'x' }],
+    ['convert_temperature', { value: 1, from: 'celsius', to: 'warm' }],
+    ['generate_bip39_mnemonic', { entropy: 'zz' }],
+    ['bip39_mnemonic_to_entropy', { mnemonic: 'abandon abandon' }],
+    ['generate_totp', { secret: 'not base32!' }],
+  ])('%s %j fails cleanly', (name, args) => {
+    const { text, isError } = run(name, args);
+    expect(isError).toBe(true);
+    expect(text).toMatch(new RegExp(`^${name} failed: .+`));
+    expect(text).not.toMatch(/\n\s+at /);
+  });
+});

@@ -1,4 +1,5 @@
 import type { XMLFormatterOptions } from 'xml-formatter';
+import convert from '@unabandoned/xml-js';
 import xmlFormat from 'xml-formatter';
 import { withDefaultOnError } from '@/utils/defaults';
 
@@ -19,6 +20,10 @@ export function isValidXML(rawXml: string): boolean {
 
   try {
     xmlFormat(cleanedRawXml);
+    // The formatter is lenient (it accepts "<a><b></a>"), so well-formedness is
+    // checked with a strict parser as well. Neither reports an element that
+    // is still open when the input ends ("<a><b></b>").
+    convert.xml2js(cleanedRawXml);
     return true;
   }
   catch {

@@ -297,6 +297,17 @@ pnpm run script:create:tool my-tool-name
 
 It will create a directory in `src/tools` with the correct files, and a the import in `src/tools/index.ts`. You will just need to add the imported tool in the proper category and develop the tool.
 
+### MCP server
+
+A subset of the tools is also available to AI assistants through a local [Model Context Protocol](https://modelcontextprotocol.io) server (stdio, no network access, no extra dependencies):
+
+```sh
+pnpm mcp:build
+claude mcp add it-tools -- node "$(pwd)/dist-mcp/it-tools-mcp.mjs"
+```
+
+See [docs/mcp.md](docs/mcp.md) for how it works, its limits, and how to expose another tool.
+
 ## Contributors
 
 Big thanks to all the people who have already contributed!

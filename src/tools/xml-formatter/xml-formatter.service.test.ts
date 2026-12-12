@@ -44,6 +44,7 @@ describe('xml-formatter service', () => {
     it('returns true for valid XML', () => {
       expect(isValidXML('<hello><world>foo</world></hello>')).toBe(true);
       expect(isValidXML('<a/>')).toBe(true);
+      expect(isValidXML('<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE a>\n<!-- c --><a x="1"><![CDATA[<b>]]><b/>t</a>\n<!-- d -->')).toBe(true);
     });
 
     it('treats empty or whitespace-only input as valid', () => {
@@ -55,6 +56,11 @@ describe('xml-formatter service', () => {
     it('returns false for malformed XML', () => {
       expect(isValidXML('hello world')).toBe(false);
       expect(isValidXML('<<>>')).toBe(false);
+    });
+
+    it('returns false when tags are mismatched', () => {
+      expect(isValidXML('<a><b></a>')).toBe(false);
+      expect(isValidXML('<a></b>')).toBe(false);
     });
   });
 });
