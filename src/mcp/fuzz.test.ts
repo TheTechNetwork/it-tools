@@ -1,11 +1,12 @@
-// Randomised robustness checks for the MCP server: whatever a client sends, the
-// server must answer with a well-formed JSON-RPC message, tool failures must
-// surface as short `isError` results, and nothing may leak onto Object.prototype.
+// Randomised robustness checks for the tool layer: whatever arguments a client
+// sends, a call must return a well-formed result (never throw), tool failures
+// must surface as short `isError` results, and nothing may leak onto
+// Object.prototype. Protocol framing is the MCP SDK's job and is not fuzzed here.
 import { describe, expect, it } from 'vitest';
 import { mcpCatalog } from './catalog';
-import { createMcpServer } from './server';
+import { createToolHandlers } from './server';
 
-const server = createMcpServer({ tools: mcpCatalog, version: '0' });
+const handlers = createToolHandlers({ tools: mcpCatalog });
 
 function random(max: number) {
   return Math.floor(Math.random() * max);
@@ -64,18 +65,11 @@ function randomValue(depth = 0): unknown {
   return object;
 }
 
-function randomMessage(id: number): unknown {
-  if (random(2) === 0) {
+function randomCall(): unknown {
+  if (random(4) === 0) {
     return randomValue();
   }
-  return {
-    jsonrpc: '2.0',
-    id: random(3) === 0 ? randomValue() : id,
-    method: pick(['tools/call', 'tools/list', 'initialize', 'ping', String(pick(atoms))]),
-    params: random(2) === 0
-      ? { name: pick(['run_tool', 'search_tools', randomValue()]), arguments: randomValue() }
-      : randomValue(),
-  };
+  return { name: pick(['run_tool', 'search_tools', randomValue()]), arguments: random(2) === 0 ? randomValue() : { name: pick([...atoms, ...mcpCatalog.map(tool => tool.name)]), arguments: randomValue() } };
 }
 
 function expectCleanPrototype() {
@@ -108,22 +102,21 @@ const hostileStrings: string[] = [
 ];
 
 function runTool(name: string, args: Record<string, unknown>) {
-  return server.handleMessage({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'run_tool', arguments: { name, arguments: args } } }) as any;
+  return handlers.callTool({ name: 'run_tool', arguments: { name, arguments: args } })!;
 }
 
 describe('mcp fuzzing', () => {
-  it('answers any message with a well-formed JSON-RPC response', () => {
+  it('returns a well-formed result, or nothing, for any tools/call parameters', () => {
     for (let i = 0; i < 20_000; i++) {
-      const message = randomMessage(i);
-      const response: any = server.handleMessage(message);
-      if (response === undefined) {
+      const params = randomCall();
+      const result = handlers.callTool(params);
+      if (result === undefined) {
         continue;
       }
-      const isWellFormed = response.jsonrpc === '2.0' && 'id' in response && ('result' in response) !== ('error' in response);
+      const isWellFormed = result.content.length === 1 && result.content[0].type === 'text' && typeof result.content[0].text === 'string';
       if (!isWellFormed) {
-        throw new Error(`Malformed response ${JSON.stringify(response)} for ${JSON.stringify(message)}`);
+        throw new Error(`Malformed result ${JSON.stringify(result)} for ${JSON.stringify(params)}`);
       }
-      JSON.stringify(response);
     }
     expectCleanPrototype();
   });
@@ -154,11 +147,8 @@ describe('mcp fuzzing', () => {
         for (const hostile of hostileStrings) {
           for (const variant of variants) {
             const response = runTool(tool.name, { ...variant, [key]: hostile.slice(0, schema.maxLength ?? hostile.length) });
-            if (!response.result) {
-              throw new Error(`${tool.name}: protocol error ${JSON.stringify(response)}`);
-            }
-            const text: string = response.result.content[0].text;
-            if (response.result.isError && text.length > 2000) {
+            const text = response.content[0].text;
+            if (response.isError && text.length > 2000) {
               throw new Error(`${tool.name}: oversized error message (${text.length} chars): ${text.slice(0, 200)}`);
             }
           }

@@ -1,6 +1,8 @@
 import type { McpTool } from './mcp.types';
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { describe, expect, it } from 'vitest';
-import { createMcpServer, MAX_ERROR_LENGTH, MAX_OUTPUT_LENGTH, SUPPORTED_PROTOCOL_VERSIONS } from './server';
+import { createMcpServer, createToolHandlers, MAX_ERROR_LENGTH, MAX_OUTPUT_LENGTH } from './server';
 
 const tools: McpTool[] = [
   {
@@ -34,14 +36,10 @@ const tools: McpTool[] = [
   },
 ];
 
-const server = createMcpServer({ tools, version: '1.2.3' });
+const handlers = createToolHandlers({ tools });
 
-function request(method: string, params?: unknown, id: string | number = 1) {
-  return server.handleMessage({ jsonrpc: '2.0', id, method, params }) as any;
-}
-
-function call(name: string, args?: unknown) {
-  return request('tools/call', { name, arguments: args }).result;
+function call(name: unknown, args?: unknown) {
+  return handlers.callTool({ name, arguments: args }) as any;
 }
 
 function runTool(name: unknown, args?: unknown) {
@@ -49,69 +47,61 @@ function runTool(name: unknown, args?: unknown) {
 }
 
 describe('mcp server', () => {
-  describe('lifecycle', () => {
-    it('answers initialize with the requested protocol version when supported', () => {
-      for (const protocolVersion of SUPPORTED_PROTOCOL_VERSIONS) {
-        expect(request('initialize', { protocolVersion }).result).toMatchObject({
-          protocolVersion,
-          capabilities: { tools: { listChanged: false } },
-          serverInfo: { name: 'it-tools', title: 'IT-Tools', version: '1.2.3' },
-        });
-      }
+  describe('over the protocol (official SDK client)', () => {
+    async function connect() {
+      const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
+      const client = new Client({ name: 'test-client', version: '0.0.0' });
+      await Promise.all([createMcpServer({ tools, version: '1.2.3' }).connect(serverTransport), client.connect(clientTransport)]);
+      return client;
+    }
+
+    it('introduces itself and advertises only tools', async () => {
+      const client = await connect();
+
+      expect(client.getServerVersion()).toMatchObject({ name: 'it-tools', title: 'IT-Tools', version: '1.2.3' });
+      expect(client.getServerCapabilities()).toEqual({ tools: { listChanged: false } });
+      expect(client.getInstructions()).toContain('search_tools');
+      await expect(client.ping()).resolves.toEqual({});
     });
 
-    it('falls back to its latest version for an unknown or missing one', () => {
-      expect(request('initialize', { protocolVersion: '1999-01-01' }).result.protocolVersion).toBe(SUPPORTED_PROTOCOL_VERSIONS[0]);
-      expect(request('initialize').result.protocolVersion).toBe(SUPPORTED_PROTOCOL_VERSIONS[0]);
+    it('lists, searches and runs tools', async () => {
+      const client = await connect();
+
+      expect((await client.listTools()).tools.map(tool => tool.name)).toEqual(['search_tools', 'run_tool']);
+
+      const search: any = await client.callTool({ name: 'search_tools', arguments: { query: 'shout' } });
+      expect(JSON.parse(search.content[0].text).tools.map((tool: any) => tool.name)).toEqual(['echo_upper']);
+
+      await expect(client.callTool({ name: 'run_tool', arguments: { name: 'echo_upper', arguments: { text: 'hi' } } }))
+        .resolves
+        .toEqual({ content: [{ type: 'text', text: 'HI' }] });
+      await expect(client.callTool({ name: 'run_tool', arguments: { name: 'always_fails' } }))
+        .resolves
+        .toEqual({ isError: true, content: [{ type: 'text', text: 'always_fails failed: boom' }] });
     });
 
-    it('answers ping and echoes the request id', () => {
-      expect(request('ping', undefined, 'abc')).toEqual({ jsonrpc: '2.0', id: 'abc', result: {} });
-      expect(request('ping', undefined, 0)).toEqual({ jsonrpc: '2.0', id: 0, result: {} });
-    });
+    it('rejects a catalog tool called directly, and methods it does not offer', async () => {
+      const client = await connect();
 
-    it('does not answer notifications', () => {
-      expect(server.handleMessage({ jsonrpc: '2.0', method: 'notifications/initialized' })).toBeUndefined();
-      expect(server.handleMessage({ jsonrpc: '2.0', method: 'tools/call', params: { name: 'run_tool' } })).toBeUndefined();
-    });
-
-    it('ignores responses to requests it never sent', () => {
-      expect(server.handleMessage({ jsonrpc: '2.0', id: 1, result: {} })).toBeUndefined();
-      expect(server.handleMessage({ jsonrpc: '2.0', id: 1, error: { code: 1, message: 'x' } })).toBeUndefined();
+      await expect(client.callTool({ name: 'echo_upper', arguments: { text: 'x' } })).rejects.toMatchObject({ code: -32602 });
+      await expect(client.listResources()).rejects.toMatchObject({ code: -32601 });
     });
   });
 
-  describe('errors', () => {
-    it.each([null, 1, 'text', [], [{ jsonrpc: '2.0', id: 1, method: 'ping' }], {}, { id: 1, method: 'ping' }, { jsonrpc: '1.0', id: 1, method: 'ping' }, { jsonrpc: '2.0', id: 1, method: 5 }])(
-      'rejects %j as an invalid request',
-      (message) => {
-        expect(server.handleMessage(message)).toEqual({ jsonrpc: '2.0', id: null, error: { code: -32600, message: 'Invalid request.' } });
-      },
-    );
-
-    it('rejects ids that are not strings or numbers', () => {
-      expect(server.handleMessage({ jsonrpc: '2.0', id: null, method: 'ping' })).toMatchObject({ id: null, error: { code: -32600 } });
-      expect(server.handleMessage({ jsonrpc: '2.0', id: {}, method: 'ping' })).toMatchObject({ id: null, error: { code: -32600 } });
-    });
-
-    it('reports unknown methods', () => {
-      expect(request('resources/list')).toEqual({ jsonrpc: '2.0', id: 1, error: { code: -32601, message: 'Method not found.' } });
-      expect(request('constructor').error.code).toBe(-32601);
-    });
-
-    it('reports unknown top-level tools and malformed calls as invalid params', () => {
-      expect(request('tools/call', { name: 'echo_upper', arguments: { text: 'x' } }).error.code).toBe(-32602);
-      expect(request('tools/call', { name: 7 }).error.code).toBe(-32602);
-      expect(request('tools/call').error.code).toBe(-32602);
-      expect(request('tools/call', []).error.code).toBe(-32602);
+  describe('callTool', () => {
+    it('returns nothing for an unknown top-level tool or a malformed call', () => {
+      expect(call('echo_upper', { text: 'x' })).toBeUndefined();
+      expect(call(7)).toBeUndefined();
+      expect(handlers.callTool(undefined)).toBeUndefined();
+      expect(handlers.callTool([])).toBeUndefined();
     });
   });
 
   describe('tools/list', () => {
     it('lists only the two meta tools, annotated as read-only', () => {
-      const { tools: listed } = request('tools/list').result;
+      const listed = handlers.listTools();
 
-      expect(listed.map((tool: any) => tool.name)).toEqual(['search_tools', 'run_tool']);
+      expect(listed.map(tool => tool.name)).toEqual(['search_tools', 'run_tool']);
       for (const tool of listed) {
         expect(tool.title).toBeTruthy();
         expect(tool.inputSchema).toMatchObject({ type: 'object', additionalProperties: false });
@@ -198,20 +188,6 @@ describe('mcp server', () => {
       expect(result.isError).toBe(true);
       expect(result.content[0].text).toContain('too large');
       expect(result.content[0].text.length).toBeLessThan(200);
-    });
-  });
-
-  describe('handleLine', () => {
-    it('parses a line and serializes the response', () => {
-      expect(JSON.parse(server.handleLine('{"jsonrpc":"2.0","id":9,"method":"ping"}')!)).toEqual({ jsonrpc: '2.0', id: 9, result: {} });
-    });
-
-    it('returns nothing for a notification', () => {
-      expect(server.handleLine('{"jsonrpc":"2.0","method":"notifications/initialized"}')).toBeUndefined();
-    });
-
-    it('reports unparseable input as a parse error', () => {
-      expect(JSON.parse(server.handleLine('{not json')!)).toEqual({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error.' } });
     });
   });
 });

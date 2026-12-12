@@ -299,7 +299,7 @@ It will create a directory in `src/tools` with the correct files, and a the impo
 
 ### MCP server
 
-A subset of the tools is also available to AI assistants through a local [Model Context Protocol](https://modelcontextprotocol.io) server (stdio, no network access, no extra dependencies):
+A subset of the tools is also available to AI assistants through a local [Model Context Protocol](https://modelcontextprotocol.io) server (stdio, no network access):
 
 ```sh
 pnpm mcp:build

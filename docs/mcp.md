@@ -52,13 +52,16 @@ errors are reserved for protocol mistakes (unknown method, malformed call).
 
 ## Design
 
-- **No dependencies.** The protocol subset the server needs (`initialize`,
-  `ping`, `tools/list`, `tools/call`, over newline-delimited JSON-RPC) is
-  implemented in `src/mcp/`; nothing was added to `package.json`. It is checked
-  against the official MCP SDK client out of tree.
-- **Transport-agnostic core.** `createMcpServer()` (`src/mcp/server.ts`) maps one
-  parsed message to one response and knows nothing about stdio; `src/mcp/stdio.ts`
-  is the only transport today.
+- **Official SDK for the protocol.** Lifecycle, version negotiation, JSON-RPC
+  framing and the stdio transport come from `@modelcontextprotocol/sdk` (the
+  reference implementation), so the server follows the standard as it evolves.
+  It is a dev dependency: it is bundled into `dist-mcp/` and never reaches the
+  web app. Only its server core is imported (which brings `zod` and `ajv`);
+  its HTTP pieces (`express`, `hono`, ...) are installed but not bundled.
+- **Thin server definition.** `src/mcp/server.ts` only declares what the server
+  offers: `createToolHandlers()` (the tool list and the `tools/call` handler,
+  transport-free and unit-tested directly) and `createMcpServer()`, which
+  registers them on the SDK's `Server`. A network transport would reuse both.
 - **Opt-in catalog.** A tool is exposed only if it has a
   `src/tools/<tool>/<tool>.mcp.ts` file that is imported in `src/mcp/catalog.ts`.
 - **Separate bundle.** `vite.mcp.config.ts` builds `src/mcp/main.ts` into
@@ -74,7 +77,6 @@ Every call is bounded, so a client cannot make the server do unbounded work:
 | Numeric arguments | each declares a `minimum` and `maximum` (required by the type) | `mcp.types.ts` |
 | Tool output | 1,000,000 characters, else the call fails | `MAX_OUTPUT_LENGTH` in `server.ts` |
 | Tool error message | truncated to 500 characters | `MAX_ERROR_LENGTH` in `server.ts` |
-| One stdio message | 1,000,000 characters, else it is rejected | `MAX_LINE_LENGTH` in `stdio.ts` |
 | `search_tools` results | 20 | `server.ts` |
 
 Arguments are validated before a tool runs: unknown keys, wrong types,
@@ -86,9 +88,11 @@ receives a prototype-free object holding only the properties it declared.
 What was checked for the local server (see `src/mcp/fuzz.test.ts`, which keeps
 the first two in CI):
 
-- **Protocol fuzzing**: random and malformed messages (including `__proto__` and
-  `constructor` keys at every level) always produce a well-formed JSON-RPC
-  response or, for notifications, none. Nothing throws out of the handler.
+- **Call fuzzing**: random and malformed `tools/call` parameters (including
+  `__proto__` and `constructor` keys at every level) always produce a
+  well-formed result or a clean rejection; nothing throws out of the handler.
+  The built server was also fed 30,000 random JSON-RPC lines and a 5 MB line
+  over stdio: every response was well-formed and it kept answering.
 - **Tool fuzzing**: every free-text argument of every catalog tool is fed
   pathological strings at the size limit (deep nesting, YAML alias bombs,
   repeated delimiters, NUL bytes, astral characters, prototype-pollution
@@ -101,7 +105,7 @@ the first two in CI):
   (parsers and formatters such as `yaml`, `smol-toml`, `json5`, `sql-formatter`,
   `xml-js`, `ua-parser-js`, plus `uuid`, `jose`, `netmask`, `cronstrue`,
   `colord`, `fuse.js`, `mime`, ...); `pnpm audit --prod` reports no known
-  vulnerabilities. Nothing was added to `package.json` for the server.
+  vulnerabilities. The only package added for the server is the MCP SDK.
 - **No side effects**: catalog tools are pure computations. The server opens no
   sockets or files and logs nothing, so arguments (which may be secrets, e.g. an
   HMAC key) are never written anywhere.
@@ -117,7 +121,8 @@ network-facing deployment:
 
 - A tool call runs synchronously and cannot be interrupted. The limits above
   bound it in practice; a remote endpoint additionally needs a hard CPU budget.
-- The stdio transport buffers a line fully before it can reject it as too large.
+- The SDK's stdio transport puts no limit on the size of one message (malformed
+  lines are dropped without a reply).
 - There is no authentication or rate limiting, because the only client is the
   local process that started the server.
 

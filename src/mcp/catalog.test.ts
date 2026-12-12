@@ -1,12 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { mcpCatalog } from './catalog';
-import { createMcpServer } from './server';
+import { createToolHandlers } from './server';
 
-const server = createMcpServer({ tools: mcpCatalog, version: '0.0.0' });
+const handlers = createToolHandlers({ tools: mcpCatalog });
 
 function run(name: string, args: Record<string, unknown>) {
-  const response = server.handleMessage({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'run_tool', arguments: { name, arguments: args } } }) as any;
-  const { content, isError } = response.result;
+  const { content, isError } = handlers.callTool({ name: 'run_tool', arguments: { name, arguments: args } })!;
   return { text: content[0].text as string, isError: isError === true };
 }
 
@@ -244,6 +243,7 @@ describe('mcp catalog', () => {
     ['convert_css_unit', { value: 1, from: 'px', to: 'furlong' }],
     ['convert_number_base', { value: 'zz', fromBase: 10, toBase: 2 }],
     ['convert_number_base', { value: '1', fromBase: 1, toBase: 2 }],
+    ['convert_number_base', { value: '', fromBase: 10, toBase: 2 }],
     ['convert_ipv4', { ip: '999.1.1.1' }],
     ['ipv4_range_to_cidr', { startIp: '10.0.0.9', endIp: '10.0.0.1' }],
     ['json_to_toml', { json: '[1' }],
