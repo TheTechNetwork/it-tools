@@ -67,6 +67,7 @@ RUN echo "apk upgrade (cache bust: ${APK_UPGRADE_CACHE_BUST})" \
 USER 101
 COPY --from=build-stage /app/dist /usr/share/nginx/html
 COPY docker/nginx.conf.template /etc/nginx/templates/default.conf.template
+COPY --chmod=755 docker/25-listen-on-ipv6.sh /docker-entrypoint.d/25-listen-on-ipv6.sh
 ENV NGINX_PORT=8080
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
@@ -103,6 +104,7 @@ RUN echo "apk upgrade (cache bust: ${APK_UPGRADE_CACHE_BUST})" \
     $(apk info | grep '^nginx')
 COPY --from=build-stage /app/dist /usr/share/nginx/html
 COPY docker/nginx.conf.template /etc/nginx/templates/default.conf.template
+COPY --chmod=755 docker/25-listen-on-ipv6.sh /docker-entrypoint.d/25-listen-on-ipv6.sh
 ENV NGINX_PORT=8080
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
