@@ -24,15 +24,18 @@ if [ ! -w "$conf" ]; then
   echo "$me: info: $conf is not writable, listening on IPv4 only"
   exit 0
 fi
-if grep -q 'listen \[::\]' "$conf"; then
+# Only real directives count, not comments that mention one.
+if grep -qE '^[[:space:]]*listen[[:space:]]+\[::\]' "$conf"; then
+  echo "$me: info: $conf already listens on IPv6"
   exit 0
 fi
 
-tmp=$(mktemp)
+# Temp file beside the config: with a read-only root (README), only conf.d is
+# writable, and /tmp may not be.
+tmp="$conf.ipv6.tmp"
 awk -v port="${NGINX_PORT}" '
   { print }
   $1 == "listen" && $2 == port ";" { sub(/listen.*/, ""); print $0 "listen [::]:" port ";" }
 ' "$conf" >"$tmp"
-cat "$tmp" >"$conf"
-rm -f "$tmp"
+mv "$tmp" "$conf"
 echo "$me: info: also listening on [::]:${NGINX_PORT}"
