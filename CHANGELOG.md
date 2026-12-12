@@ -2,6 +2,147 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## Version 2026.12.12-a8ee64c
+
+### ⚠ Breaking changes
+-  drop Node.js 20 support, require Node >=22.18 (9f227dc)
+
+### Features
+-  a recipe builder, chaining tools into a pipeline (#1082) (0c5a694)
+-  vendor the mdi icons this app uses, dropping @iconify-json/mdi (#1078) (b214eb2)
+-  take the unabandoned fork of qrcode (#1076) (5e957b5)
+-  take the unabandoned forks of @regexper/render and pdf-signature-reader (#1072) (7590e4a)
+-  replace hygen with a script, as create-tool.mjs already does (#1071) (4561fc0)
+- **tools**: add CSS unit converter, JSONPath query and Markdown editor (#864) (089115d)
+- **encryption**: replace crypto-js with authenticated @noble ciphers (#855) (50f1d7b)
+- **file-hash**: add file checksum tool + move hashing tools to @awasm/noble (#854) (f189b48)
+- **text-diff**: language dropdown with syntax highlighting (#839) (46f46cc)
+- **tools**: add X.509 certificate parser (#838) (09c9694)
+-  accessibility, unit-test coverage, and figlet/PWA fixes (#831) (eb13a7e)
+- **slugify-string**: add separator/lowercase options and internationalise four tools (#775) (2911b0a)
+- **case-converter**: add Pascal_Snake_Case (f7f09a8)
+- **uuid-generator**: add UUID v6/v7 and internationalise two tools (#766) (8ebfd9b)
+-  add Unicode inspector, Markdown TOC generator, and JSON sort keys tools (#761) (da07fa2)
+-  add HTML to Markdown, string escape/unescape, and number-to-words tools (#760) (98c3119)
+-  add JSON to TypeScript, CSV to JSON, and duration converter tools (#758) (6cc35ce)
+-  three new tools, JWT signer, plus token-generator and FormatTransformer improvements (#756) (a098eda)
+- **ocr**: PDF support, batch uploads, and a fast/best quality toggle (#749) (2f9df36)
+- **cloudflare**: deploy via Worker with R2 binding + document OCR assets (#747) (0a1bcc2)
+- **tool**: Image to text (OCR) tool (Tesseract, client-side) + first-party CDN asset delivery (#746) (4f99879)
+- **security**: remove Plausible + AdSense tracking and add a strict Content-Security-Policy (#741) (29ff020)
+- **docker**: add rootless and distroless image variants with supply-chain hardening (#726) (fb7327d)
+
+### Bug fixes
+- **ci,docker**: Ubuntu 26.04 runners (Playwright cache, Podman 5 IPv6) and PR Labeler startup failure (#1281) (a8ee64c)
+- **types**: pass strict template checks for TS 7.1 + Vue content mapper (#1251) (19193c2)
+- **deps**: update dependency vue-i18n to v11.4.22 [security] (#1220) (c0d8836)
+- **deps**: update dependency dompurify to v3.5.0 [security] (#1216) (02e46e8)
+- **deps**: update dependency node-forge to v1.4.4 [security] (#1212) (33c5c8a)
+- **ci**: restore green CI (typecheck + nginx CVE gate) (#1210) (28421f8)
+- **deps**: update dependency node-forge to v1.4.1 [security] (#1169) (88c7a1f)
+- **deps**: update dependency markdown-it to v15.0.3 [security] (#1166) (fc85081)
+- **deps**: update dependency dompurify to v3.4.16 [security] (#1046) (5115583)
+- **docker**: cache-bust the apk upgrade layer so image rebuilds pick up Alpine fixes (#1007) (86a5840)
+- **docker**: patch Alpine packages in nginx images so base-image CVEs don't block CI (#961) (f5c67af)
+- **renovate**: resolve trivy-action from GitHub Releases (#863) (20d8b03)
+- **text-diff**: configure Monaco worker so the diff renders, and slim the bundle (#837) (d7cf8e3)
+- **ascii-text-drawer**: drop trailing slash from figlet fontPath (404 on R2) (#834) (a25ce7e)
+- **figlet-assets**: use aws s3 sync so the first publish finishes in time (#833) (5867866)
+-  allow-list JWT parser example token in Trivy secret scan (#823) (0349515)
+-  correct overly permissive regex range in token-generator test (#821) (b99b15d)
+- **bcrypt**: polyfill node global/process so the tool works in production (#778) (6fabd52)
+- **ocr**: fail fast when language data is unavailable instead of hanging (#750) (7f2d3a5)
+- **meta-tag-generator**: emit content= on meta tags instead of value= (#745) (68bb823)
+- **build**: migrate optimizeDeps.esbuildOptions to rolldownOptions (#737) (61e190c)
+- **security**: set security headers on Cloudflare Pages via _headers (#728) (3c0f648)
+- **downloadBase64**: use lookup for extension-to-mime-type resolution (#706) (6cf4380)
+-  add packages field to pnpm-workspace.yaml for pnpm 9 compat (225e144)
+
+### Performance
+- **pwa**: update prompt, offline asset caching, vendor chunk splitting (#835) (1c81b63)
+- **mac-address-lookup**: fetch OUI database as a JSON asset (#722) (ff73fa5)
+
+### Refactoring
+-  inline exports in models/helpers (finish CodeQL use-before-declaration) (#887) (c52610e)
+- **home**: replace abandoned vuedraggable with vue-draggable-plus (#886) (bcfe189)
+-  inline exports on declarations (fix CodeQL use-before-declaration) (#885) (e23f4ff)
+- **crypto**: drop crypto-browserify polyfill, clearing the last CVE (#884) (eda536b)
+- **toml**: replace abandoned iarna-toml-esm with smol-toml (#881) (11b92ab)
+- **markdown**: consolidate on markdown-it, drop marked (#858) (1a3ba83)
+- **icons**: migrate from frozen @vicons/tabler to @tabler/icons-vue (#857) (b0510c5)
+- **tools**: name files after their tool directory for consistency (#830) (5bf4fe7)
+- **deps**: vendor the abandoned @it-tools/bip39 and @it-tools/oggen packages (#744) (d927460)
+
+### Tests
+-  cover the operations the recipe builder registers (#1090) (f62c3c3)
+- **e2e**: add Firefox + WebKit visual-regression goldens (#824) (5a49407)
+- **unit**: close logic-layer branch-coverage gap (93.99% → 96.46%) (#822) (57099b2)
+- **e2e**: full-catalogue visual regression (95 of 100 tools) (#815) (5f98eb4)
+- **e2e**: expand visual regression + add golden-refresh workflow (#811) (9b72909)
+-  raise unit coverage to the logic-layer ceiling (69% -> 97%) (#794) (7a2e057)
+- **e2e**: activate the visual-regression pilot (#793) (00da363)
+- **e2e**: unify sharded reports into one HTML report + visual-regression pilot (#792) (de66457)
+-  guard against i18n key leaks and tool load crashes (#782) (0259e5b)
+- **e2e**: add e2e coverage for 59 tools and strengthen weak specs (#780) (3102863)
+- **i18n**: add tool i18n coverage floor and internationalise the recent tools (#762) (d16baee)
+-  scope unit coverage to the logic layer, add an auto-ratcheting floor (#716) (e3b7bfc)
+-  comprehensive unit test coverage — extract services from tool components (#703) (5033595)
+-  add unit tests for 6 untested services (a1743dc)
+
+### Continuous integration
+- **docker**: add Podman build job and docs; fix multi-arch build timeout (#1280) (a13961a)
+- **coverage**: report coverage to GitHub Code Quality (#882) (7be152f)
+- **pr-title**: skip draft PRs, validate on ready-for-review (#880) (4bfb846)
+- **pr-labeler**: add new-tool, dependency-change and change-type labels (#876) (02c64f1)
+- **pr-labeler**: tag dependency PRs with the tools that use the updated package (#875) (0bcafc8)
+-  raise Playwright system-deps install timeouts for slow apt mirrors (#849) (9a1b7ff)
+-  speed up e2e by using runner cores and fewer shards (#789) (9a0fb91)
+- **ocr-assets**: skip re-sync when the version is already published (#755) (5f4295a)
+- **security**: upload Trivy findings to code scanning and add dependency review (#739) (66595a6)
+- **security**: add signed SBOM attestation and a report-only Trivy audit (#734) (8ddda14)
+- **security**: sign images with cosign and make Trivy scan blocking (#730) (7af198e)
+-  harden nginx image and verify the real Docker build in CI (#720) (63f07dc)
+-  security headers on hosted deploys, renovate automerge (#717) (42e3fee)
+-  single-source node version from .nvmrc, expand lint scope (#715) (64ef7a9)
+-  harden installs, add actionlint, migrate stale bot, add security policy (#711) (85aede6)
+-  gate node-compat on toolchain changes so risky PRs are checked pre-merge (68a97bb)
+-  consolidate workflows to cut PR CI time while keeping thoroughness (709d253)
+
+### Chores
+- **deps**: update dependency dompurify@<3.4.13 to v3.5.0 [security] (#1215) (1e3be18)
+-  inherit the abandonment verdicts from unabandoned/renovate-config (#1070) (5c9b95e)
+- **deps**: update dependency dompurify@<3.4.13 to v3.4.16 [security] (#1045) (30f0740)
+- **renovate**: rebase PRs on main before merge to prevent stale-base merges (#877) (ba32926)
+- **renovate**: adopt config:best-practices and enforce supply-chain pins (#865) (ebec1ac)
+- **renovate**: stop flagging the BIP39 wordlist's ideographic space (#852) (f452068)
+- **i18n**: internationalise the FormatTransformer converter tools (16 tools + shared component) (#776) (0a6882e)
+- **coverage**: ratchet thresholds after adding the Pascal_Snake_Case test (c96482d)
+- **tracking**: remove leftover tracking references (#765) (0c778a7)
+- **i18n**: reach 100% tool i18n coverage (fix metric + translate remaining tools) (#763) (4d84396)
+-  add editorconfig and pr-title lint, cache docker build, refresh CLAUDE.md (#721) (59705fa)
+-  consolidate on renovate, add docker healthcheck, pin runners (#712) (a109cf7)
+-  fix broken coverage tooling (9acabad)
+-  regenerate auto-import declarations (9add3b4)
+- **readme**: remove sponsors section (#1733) (#620) (6469101)
+
+### Other
+-  Remove Vite build cache from e2e workflow (#571) (63c17f9)
+-  Claude/review GitHub workflows vk l4f (#568) (1e6186a)
+-  Fix ESLint configuration for UnoCSS plugin (#505) (0c8dad6)
+-  Fix PWA configuration for vite-plugin-pwa 1.2.0 (#504) (32c68d3)
+-  Fix release workflow by removing package-lock=false from .npmrc (#500) (25d30ea)
+-  Fix deprecated set-output command in nightly workflow (#498) (0189265)
+-  Update package.json Version (92061fe)
+
+### I18n
+-  internationalise the in-tool UI of the remaining 63 tools (#779) (def581f)
+-  internationalise the crypto category tools (#777) (ed8fa7b)
+- **qr-code-generator**: internationalise the in-tool UI (c3a69b0)
+- **case-converter**: internationalise the in-tool UI (eba1bfe)
+
+### Dependencies
+- 651 dependency updates via Renovate (security fixes are listed above).
+
 ## Version 2024.10.22-7ca5933
 
 ### Features
