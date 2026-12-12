@@ -272,9 +272,6 @@ importers:
       figlet:
         specifier: 1.13.0
         version: 1.13.0
-      figue:
-        specifier: 3.3.0
-        version: 3.3.0
       fuse.js:
         specifier: 7.5.0
         version: 7.5.0
@@ -287,15 +284,9 @@ importers:
       jose:
         specifier: 6.3.1
         version: 6.3.1
-      js-base64:
-        specifier: 3.9.8
-        version: 3.9.8
       json5:
         specifier: 2.2.3
         version: 2.2.3
-      jwt-decode:
-        specifier: 4.0.0
-        version: 4.0.0
       libphonenumber-js:
         specifier: 1.13.18
         version: 1.13.18
@@ -356,15 +347,9 @@ importers:
       unicode-emoji-json:
         specifier: 0.9.0
         version: 0.9.0
-      unplugin-auto-import:
-        specifier: 21.1.0
-        version: 21.1.0(@vueuse/core@15.1.0(vue@3.5.47(typescript@6.0.3)))(esbuild@0.28.2)(oxc-parser@0.153.0)(rolldown@1.4.0)(rollup@4.70.2)(vite@8.4.2(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1)(terser@5.51.4)(yaml@2.9.1))
       uuid:
         specifier: 14.0.3
         version: 14.0.3
-      valibot:
-        specifier: 1.6.0
-        version: 1.6.0(typescript@6.0.3)
       vue:
         specifier: 3.5.47
         version: 3.5.47(typescript@6.0.3)
@@ -486,6 +471,9 @@ importers:
       unocss-preset-scrollbar:
         specifier: 4.0.0
         version: 4.0.0(unocss@66.14.0(@oxc-project/types@0.161.0)(cac@7.1.1)(rolldown@1.4.0)(rollup@4.70.2)(srvx@1.0.9)(vite@8.4.2(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1)(terser@5.51.4)(yaml@2.9.1)))
+      unplugin-auto-import:
+        specifier: 21.1.0
+        version: 21.1.0(@vueuse/core@15.1.0(vue@3.5.47(typescript@6.0.3)))(esbuild@0.28.2)(oxc-parser@0.153.0)(rolldown@1.4.0)(rollup@4.70.2)(vite@8.4.2(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1)(terser@5.51.4)(yaml@2.9.1))
       unplugin-icons:
         specifier: 24.0.0
         version: 24.0.0(@vue/compiler-sfc@3.5.47)(esbuild@0.28.2)(rolldown@1.4.0)(rollup@4.70.2)(vite@8.4.2(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1)(terser@5.51.4)(yaml@2.9.1))
@@ -2160,9 +2148,6 @@ packages:
     resolution: {integrity: sha512-xSMZIoi9tqXNXNdcJWdvVSiNmFiHnE8PjlV9Yb0I33zX2UrbNooiVpOdAvEjdrYYLLUEnvvqCnm+wTyU12wDng==}
     engines: {node: '>=22'}
 
-  '@standard-schema/spec@1.1.0':
-    resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
-
   '@stylistic/eslint-plugin@5.10.0':
     resolution: {integrity: sha512-nPK52ZHvot8Ju/0A4ucSX1dcPV2/1clx0kLcH5wDmrE4naKso7TUC/voUyU1O9OTKTrR6MYip6LP0ogEMQ9jPQ==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
@@ -3705,9 +3690,6 @@ packages:
     engines: {node: '>= 17.0.0'}
     hasBin: true
 
-  figue@3.3.0:
-    resolution: {integrity: sha512-1iLhSecjG23Q0gOeqFEbWSnmeNQRNG+bHKaRuqOmN+HZgPId1A0TAZatxUbznswujkEzhOeOwF2KEKSpMk8MOw==}
-
   file-entry-cache@11.1.5:
     resolution: {integrity: sha512-+PFTHITI08JIGhnNpGNI8T8inUpgZfk3GNEqfT9R2zZV2iFXg3CvqzSl/uEhs7TSGujYRELEANyDvS8Fj7+S7Q==}
 
@@ -4132,9 +4114,6 @@ packages:
   jose@6.3.1:
     resolution: {integrity: sha512-mk93iX+xGxYGLrE4ClUZQ7ejfBIr6BO8ZZJ0/sFHlMAA1lJJRkVTN1eOOf+OWHvX6d0yEAixxyPOE7P6oZhOEg==}
 
-  js-base64@3.9.8:
-    resolution: {integrity: sha512-7NWSBPIxE0LY7ShjVwJYA2YnuzNghaxIj6S6hUbbAOqTf89Kp5UoJCVQ+3rKy1Wa+oK76bGtg/d8kgmTlXQtlw==}
-
   js-beautify@2.0.3:
     resolution: {integrity: sha512-cyFbh3tkPhknnTD/0bLf0T0yy2ZIbqL05mttzbt4y1Zfr7NxqXQZ62dkBLKs3oHH/lpjmDRAnciJiSUyOy8XwQ==}
     engines: {node: '>=14'}
@@ -4211,10 +4190,6 @@ packages:
   jsonpointer@5.0.1:
     resolution: {integrity: sha512-p/nXbhSEcu3pZRdkW1OfJhpsVtW1gd4Wa1fnQc9YLiTfAjn0312eMKimbdIQzuZl9aa9xUGaRlP9T/CJE/ditQ==}
     engines: {node: '>=0.10.0'}
-
-  jwt-decode@4.0.0:
-    resolution: {integrity: sha512-+KJGIyHgkGuIq3IEBNftfhW/LfWhXUIY6OmyVWjliu5KH1y0fw7VQ8YndE2O4qZdMSd9SqbnC8GOcZEy0Om7sA==}
-    engines: {node: '>=18'}
 
   katex@0.16.47:
     resolution: {integrity: sha512-Eeo8Ys1doU1z+x8AZsPpQu+p/QcZBI5PeOo7QGQdy2x2m0MU/hYagBbGOmXwr5KVbEfVuWv9LpnQWeehogurjg==}
@@ -5594,14 +5569,6 @@ packages:
   uuid@14.0.3:
     resolution: {integrity: sha512-Sc5u1VVln93y1Xnz4R+CunOZc7R9LUcTmhj7Rc7Eg3HVcf7rVn2FOoa812fe0W8p3jD7xeoGSYbfqCGGH2B6xw==}
     hasBin: true
-
-  valibot@1.6.0:
-    resolution: {integrity: sha512-r8Cpu38zehdfONp8KbtWDDAFR3S3sklmSm0hAn61yC5WUKJvMr4LTds+c3kQqkjw4bKliHlo29doqZk0mbiTXQ==}
-    peerDependencies:
-      typescript: '>=5'
-    peerDependenciesMeta:
-      typescript:
-        optional: true
 
   vdirs@0.1.8:
     resolution: {integrity: sha512-H9V1zGRLQZg9b+GdMk8MXDN2Lva0zx72MPahDKc30v+DtwKjfyOSXWRIX4t2mhDubM1H09gPhWeth/BJWPHGUw==}
@@ -7458,8 +7425,6 @@ snapshots:
 
   '@sindresorhus/transliterate@3.1.0': {}
 
-  '@standard-schema/spec@1.1.0': {}
-
   '@stylistic/eslint-plugin@5.10.0(eslint@10.16.0(jiti@2.7.0))':
     dependencies:
       '@eslint-community/eslint-utils': 4.10.1(eslint@10.16.0(jiti@2.7.0))
@@ -9304,10 +9269,6 @@ snapshots:
     dependencies:
       commander: 14.0.3
 
-  figue@3.3.0:
-    dependencies:
-      '@standard-schema/spec': 1.1.0
-
   file-entry-cache@11.1.5:
     dependencies:
       flat-cache: 6.1.23
@@ -9708,8 +9669,6 @@ snapshots:
 
   jose@6.3.1: {}
 
-  js-base64@3.9.8: {}
-
   js-beautify@2.0.3:
     dependencies:
       config-chain: 1.1.13
@@ -9800,8 +9759,6 @@ snapshots:
       graceful-fs: 4.2.12
 
   jsonpointer@5.0.1: {}
-
-  jwt-decode@4.0.0: {}
 
   katex@0.16.47:
     dependencies:
@@ -11554,10 +11511,6 @@ snapshots:
   util-deprecate@1.0.2: {}
 
   uuid@14.0.3: {}
-
-  valibot@1.6.0(typescript@6.0.3):
-    optionalDependencies:
-      typescript: 6.0.3
 
   vdirs@0.1.8(vue@3.5.47(typescript@6.0.3)):
     dependencies:

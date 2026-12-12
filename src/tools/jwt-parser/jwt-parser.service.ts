@@ -1,11 +1,10 @@
-import type { JwtHeader, JwtPayload } from 'jwt-decode';
-import { jwtDecode } from 'jwt-decode';
+import { decodeJwt as decodeJwtPayload, decodeProtectedHeader } from 'jose';
 import _ from 'lodash';
 import { ALGORITHM_DESCRIPTIONS, CLAIM_DESCRIPTIONS } from './jwt-parser.constants';
 
 export function decodeJwt({ jwt }: { jwt: string }) {
-  const rawHeader = jwtDecode<JwtHeader>(jwt, { header: true });
-  const rawPayload = jwtDecode<JwtPayload>(jwt);
+  const rawHeader = decodeProtectedHeader(jwt);
+  const rawPayload = decodeJwtPayload(jwt);
 
   const header = _.map(rawHeader, (value, claim) => parseClaims({ claim, value }));
   const payload = _.map(rawPayload, (value, claim) => parseClaims({ claim, value }));
