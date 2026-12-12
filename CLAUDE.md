@@ -1110,8 +1110,11 @@ server that exposes a subset of the tools to AI clients (`pnpm mcp:build` →
 `dist-mcp/it-tools-mcp.mjs`, `pnpm mcp:smoke` to check it; the **checks** CI job
 runs both). `docs/mcp.md` is the reference. The rules that matter when touching it:
 
-- **Zero dependencies**: the protocol subset is hand-written (`server.ts`,
-  `stdio.ts`, `schema.ts`); do not add an MCP SDK or a schema library.
+- **Protocol = official SDK**: `@modelcontextprotocol/sdk` (dev dependency,
+  bundled, never shipped to the web app) handles lifecycle, framing and the
+  stdio transport. `server.ts` only declares the tools (`createToolHandlers`)
+  and registers them (`createMcpServer`). Tool inputs are validated by the
+  small in-repo `schema.ts`, not zod.
 - **Two meta tools**: `tools/list` only returns `search_tools` and `run_tool`;
   catalog tools are found and run through them, so the catalog can grow without
   flooding a client's context.

@@ -1,28 +1,23 @@
 import type { McpTool } from './mcp.types';
+import { Server } from '@modelcontextprotocol/sdk/server/index.js';
+import { CallToolRequestSchema, ErrorCode, ListToolsRequestSchema, McpError } from '@modelcontextprotocol/sdk/types.js';
 import { McpInputError, toJsonSchema, validateArguments } from './schema';
 
-// Transport-agnostic MCP server: one JSON-RPC message in, at most one out.
-// The catalog is not listed tool-by-tool (it would cost every client turn
-// thousands of tokens); clients search it and then run a tool by name.
+// The protocol itself (lifecycle, version negotiation, JSON-RPC framing,
+// transports) is the official MCP SDK's job. This file only defines what the
+// server offers. The catalog is not listed tool-by-tool (it would cost every
+// client turn thousands of tokens); clients search it and then run a tool by
+// name.
 
-export const SUPPORTED_PROTOCOL_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'] as const;
 export const MAX_OUTPUT_LENGTH = 1_000_000;
 export const MAX_ERROR_LENGTH = 500;
 const MAX_SEARCH_RESULTS = 20;
 
-const JSON_RPC_ERRORS = {
-  parseError: -32700,
-  invalidRequest: -32600,
-  methodNotFound: -32601,
-  invalidParams: -32602,
-} as const;
-
-type JsonRpcId = string | number;
-type JsonRpcResponse
-  = | { jsonrpc: '2.0'; id: JsonRpcId | null; result: unknown }
-    | { jsonrpc: '2.0'; id: JsonRpcId | null; error: { code: number; message: string } };
-
-interface ToolResult { content: { type: 'text'; text: string }[]; isError?: boolean }
+interface ToolResult {
+  [key: string]: unknown;
+  content: { type: 'text'; text: string }[];
+  isError?: boolean;
+}
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -57,7 +52,9 @@ function searchTools(tools: readonly McpTool[], query: string, limit: number) {
     .map(({ tool }) => describeTool(tool));
 }
 
-export function createMcpServer({ tools, version }: { tools: readonly McpTool[]; version: string }) {
+// What the server offers, independent of any transport: the tool list and the
+// handler behind tools/call.
+export function createToolHandlers({ tools }: { tools: readonly McpTool[] }) {
   const toolsByName = new Map(tools.map(tool => [tool.name, tool]));
 
   const metaTools: McpTool[] = [
@@ -83,7 +80,7 @@ export function createMcpServer({ tools, version }: { tools: readonly McpTool[];
     title: 'Run an IT-Tools tool',
     description: 'Run one IT-Tools tool by name. Tools are pure local computations: no network access, no file access, nothing is stored. Get valid names and argument schemas from search_tools.',
     inputSchema: {
-      type: 'object',
+      type: 'object' as const,
       properties: {
         name: { type: 'string', description: 'Tool name as returned by search_tools, e.g. "base64_encode".' },
         arguments: { type: 'object', description: 'Arguments for the tool, matching its input schema.' },
@@ -134,65 +131,32 @@ export function createMcpServer({ tools, version }: { tools: readonly McpTool[];
     return runCatalogTool(tool, args.arguments);
   }
 
-  function dispatch(method: string, params: unknown): { result: unknown } | { error: { code: number; message: string } } {
-    switch (method) {
-      case 'initialize': {
-        const requested = isRecord(params) ? params.protocolVersion : undefined;
-        const protocolVersion = SUPPORTED_PROTOCOL_VERSIONS.find(supported => supported === requested) ?? SUPPORTED_PROTOCOL_VERSIONS[0];
-        return {
-          result: {
-            protocolVersion,
-            capabilities: { tools: { listChanged: false } },
-            serverInfo: { name: 'it-tools', title: 'IT-Tools', version },
-            instructions: 'Developer utilities from IT-Tools. Find a tool with search_tools, then run it with run_tool.',
-          },
-        };
-      }
-      case 'ping':
-        return { result: {} };
-      case 'tools/list':
-        return { result: { tools: [...metaTools.map(describeTool), runToolDefinition].map(tool => ({ ...tool, annotations })) } };
-      case 'tools/call': {
-        const result = callTool(params);
-        return result ? { result } : { error: { code: JSON_RPC_ERRORS.invalidParams, message: 'Unknown tool. Available tools: search_tools, run_tool.' } };
-      }
-      default:
-        return { error: { code: JSON_RPC_ERRORS.methodNotFound, message: 'Method not found.' } };
-    }
+  function listTools() {
+    return [...metaTools.map(describeTool), runToolDefinition].map(tool => ({ ...tool, annotations }));
   }
 
-  // Returns the response to send, or undefined when none is due (notifications).
-  function handleMessage(message: unknown): JsonRpcResponse | undefined {
-    if (!isRecord(message) || message.jsonrpc !== '2.0' || typeof message.method !== 'string') {
-      // Responses to requests we never sent, and anything that is not JSON-RPC.
-      const isResponse = isRecord(message) && ('result' in message || 'error' in message);
-      return isResponse ? undefined : { jsonrpc: '2.0', id: null, error: { code: JSON_RPC_ERRORS.invalidRequest, message: 'Invalid request.' } };
-    }
+  return { listTools, callTool };
+}
 
-    const { id, method, params } = message;
-    if (id === undefined) {
-      return undefined;
-    }
-    if (typeof id !== 'string' && typeof id !== 'number') {
-      return { jsonrpc: '2.0', id: null, error: { code: JSON_RPC_ERRORS.invalidRequest, message: 'Invalid request id.' } };
-    }
+export function createMcpServer({ tools, version }: { tools: readonly McpTool[]; version: string }) {
+  const { listTools, callTool } = createToolHandlers({ tools });
 
-    return { jsonrpc: '2.0', id, ...dispatch(method, params) };
-  }
+  const server = new Server(
+    { name: 'it-tools', title: 'IT-Tools', version },
+    {
+      capabilities: { tools: { listChanged: false } },
+      instructions: 'Developer utilities from IT-Tools. Find a tool with search_tools, then run it with run_tool.',
+    },
+  );
 
-  // Same as handleMessage for one line of serialized JSON.
-  function handleLine(line: string): string | undefined {
-    let message: unknown;
-    try {
-      message = JSON.parse(line);
+  server.setRequestHandler(ListToolsRequestSchema, () => ({ tools: listTools() }));
+  server.setRequestHandler(CallToolRequestSchema, ({ params }) => {
+    const result = callTool(params);
+    if (!result) {
+      throw new McpError(ErrorCode.InvalidParams, 'Unknown tool. Available tools: search_tools, run_tool.');
     }
-    catch {
-      return JSON.stringify({ jsonrpc: '2.0', id: null, error: { code: JSON_RPC_ERRORS.parseError, message: 'Parse error.' } });
-    }
+    return result;
+  });
 
-    const response = handleMessage(message);
-    return response && JSON.stringify(response);
-  }
-
-  return { handleMessage, handleLine };
+  return server;
 }
