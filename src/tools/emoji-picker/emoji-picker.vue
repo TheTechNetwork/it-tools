@@ -1,28 +1,26 @@
 <script setup lang="ts">
 import type { EmojiInfo } from './emoji.types';
 import emojiKeywords from 'emojilib';
-import _ from 'lodash';
 import emojiUnicodeData from 'unicode-emoji-json';
 import useDebouncedRef from '@/composable/debouncedref';
 import { useFuzzySearch } from '@/composable/fuzzySearch';
+import { groupBy } from '@/utils/array';
+import { capitalize } from '@/utils/string';
 import { escapeUnicode, getEmojiCodePoints } from './emoji-picker.service';
 
 const { t } = useI18n();
 
-const emojis = _.map(emojiUnicodeData, (emojiInfo, emoji) => ({
+const emojis = Object.entries(emojiUnicodeData).map(([emoji, emojiInfo]) => ({
   ...emojiInfo,
   emoji,
-  title: _.capitalize(emojiInfo.name),
+  title: capitalize(emojiInfo.name),
   keywords: emojiKeywords[emoji as keyof typeof emojiKeywords],
   codePoints: getEmojiCodePoints({ emoji }),
   unicode: escapeUnicode({ emoji }),
 }));
 
-const emojisGroups: { emojiInfos: EmojiInfo[]; group: string }[] = _
-  .chain(emojis)
-  .groupBy('group')
-  .map((emojiInfos, group) => ({ group, emojiInfos }))
-  .value();
+const emojisGroups: { emojiInfos: EmojiInfo[]; group: string }[] = Object.entries(groupBy(emojis, emoji => emoji.group))
+  .map(([group, emojiInfos]) => ({ group, emojiInfos }));
 
 const searchQuery = useDebouncedRef('', 500);
 

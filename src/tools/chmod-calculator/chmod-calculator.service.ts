@@ -1,11 +1,10 @@
 import type { GroupPermissions, Permissions } from './chmod-calculator.types';
-import _ from 'lodash';
 
 export function computeChmodOctalRepresentation({ permissions }: { permissions: Permissions }): string {
   const permissionValue = { read: 4, write: 2, execute: 1 };
 
   const getGroupPermissionValue = (permission: GroupPermissions) =>
-    _.reduce(permission, (acc, isPermSet, key) => acc + (isPermSet ? _.get(permissionValue, key, 0) : 0), 0);
+    Object.entries(permission).reduce((acc, [key, isPermSet]) => acc + (isPermSet ? permissionValue[key as keyof GroupPermissions] : 0), 0);
 
   return [
     getGroupPermissionValue(permissions.owner),
@@ -18,7 +17,7 @@ export function computeChmodSymbolicRepresentation({ permissions }: { permission
   const permissionValue = { read: 'r', write: 'w', execute: 'x' };
 
   const getGroupPermissionValue = (permission: GroupPermissions) =>
-    _.reduce(permission, (acc, isPermSet, key) => acc + (isPermSet ? _.get(permissionValue, key, '') : '-'), '');
+    Object.entries(permission).reduce((acc, [key, isPermSet]) => acc + (isPermSet ? permissionValue[key as keyof GroupPermissions] : '-'), '');
 
   return [
     getGroupPermissionValue(permissions.owner),

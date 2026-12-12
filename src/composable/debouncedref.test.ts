@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { watch } from 'vue';
 import useDebouncedRef from './debouncedref';
 
 describe('useDebouncedRef', () => {
@@ -79,5 +80,32 @@ describe('useDebouncedRef', () => {
     vi.advanceTimersByTime(100);
 
     expect(value.value).toBe(42);
+  });
+
+  it('restarts the delay on every write', () => {
+    const value = useDebouncedRef(0, 100);
+
+    value.value = 1;
+    vi.advanceTimersByTime(80);
+    value.value = 2;
+    vi.advanceTimersByTime(80);
+    expect(value.value).toBe(0);
+
+    vi.advanceTimersByTime(20);
+    expect(value.value).toBe(2);
+  });
+
+  it('with immediate, a new burst after the delay is applied at once again', () => {
+    const value = useDebouncedRef('a', 100, true);
+    const applied: string[] = [];
+    watch(value, v => applied.push(v), { flush: 'sync' });
+
+    value.value = 'b';
+    vi.advanceTimersByTime(100);
+    // a single write is applied once, not again on the trailing edge
+    expect(applied).toEqual(['b']);
+
+    value.value = 'c';
+    expect(value.value).toBe('c');
   });
 });

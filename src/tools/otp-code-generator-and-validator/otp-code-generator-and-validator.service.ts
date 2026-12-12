@@ -1,7 +1,6 @@
 import { sha1 } from '@awasm/noble';
 import { hmac } from '@awasm/noble/hmac.js';
 import { bytesToHex } from '@awasm/noble/utils.js';
-import _ from 'lodash';
 import { createToken } from '../token-generator/token-generator.service';
 
 export function hexToBytes(hex: string) {
@@ -119,8 +118,8 @@ export function buildKeyUri({
     period,
   };
 
-  const paramsString = _(params)
-    .map((value, key) => `${encodeURIComponent(key)}=${encodeURIComponent(value)}`)
+  const paramsString = Object.entries(params)
+    .map(([key, value]) => `${encodeURIComponent(key)}=${encodeURIComponent(value)}`)
     .join('&');
 
   return `otpauth://totp/${encodeURIComponent(app)}:${encodeURIComponent(account)}?${paramsString}`;

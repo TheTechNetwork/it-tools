@@ -1,11 +1,10 @@
 <script lang="ts" setup>
 import type { CKeyValueListItems } from './c-key-value-list.types';
-import _ from 'lodash';
 
 const props = withDefaults(defineProps<{ items?: CKeyValueListItems }>(), { items: () => [] });
 const { items } = toRefs(props);
 
-const formattedItems = computed(() => items.value.filter(item => !_.isNil(item.value) || !item.hideOnNil));
+const formattedItems = computed(() => items.value.filter(item => item.value != null || !item.hideOnNil));
 </script>
 
 <template>

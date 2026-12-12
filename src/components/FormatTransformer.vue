@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { UseValidationRule } from '@/composable/validation';
-import _ from 'lodash';
 import CInputText from '@/ui/c-input-text/c-input-text.vue';
 
 const props = withDefaults(
@@ -17,7 +16,7 @@ const props = withDefaults(
     downloadFileName?: string;
   }>(),
   {
-    transformer: _.identity,
+    transformer: (value: string) => value,
     inputValidationRules: () => [],
     inputLabel: 'Input',
     inputDefault: '',

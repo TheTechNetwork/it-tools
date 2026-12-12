@@ -1,5 +1,4 @@
 import type { Ref } from 'vue';
-import _ from 'lodash';
 import mime from 'mime';
 
 // Both return undefined, never a sentinel: callers fall back with `??`.
@@ -26,7 +25,7 @@ export function getMimeTypeFromBase64({ base64String }: { base64String: string }
     return { mimeType: mimeTypeFromBase64 };
   }
 
-  const inferredMimeType = _.find(commonMimeTypesSignatures, (_mimeType, signature) => base64String.startsWith(signature));
+  const inferredMimeType = Object.entries(commonMimeTypesSignatures).find(([signature]) => base64String.startsWith(signature))?.[1];
 
   if (inferredMimeType) {
     return { mimeType: inferredMimeType };

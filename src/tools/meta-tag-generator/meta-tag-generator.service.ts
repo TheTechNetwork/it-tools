@@ -1,14 +1,14 @@
 import type { MetadataConfig } from './oggen';
-import _ from 'lodash';
 import { generateMeta } from './oggen';
 
 export function generateMetaTags(metadata: Record<string, unknown>): string {
-  const twitterMeta = _.chain(metadata)
-    .pickBy((_value, k) => k.startsWith('twitter:'))
-    .mapKeys((_value, k) => k.replace(/^twitter:/, ''))
-    .value();
+  const entries = Object.entries(metadata);
 
-  const otherMeta = _.pickBy(metadata, (_value, k) => !k.startsWith('twitter:'));
+  const twitterMeta = Object.fromEntries(
+    entries.filter(([key]) => key.startsWith('twitter:')).map(([key, value]) => [key.replace(/^twitter:/, ''), value]),
+  );
+
+  const otherMeta = Object.fromEntries(entries.filter(([key]) => !key.startsWith('twitter:')));
 
   return generateMeta({ ...otherMeta, twitter: twitterMeta } as MetadataConfig, { generateTwitterCompatibleMeta: true });
 }

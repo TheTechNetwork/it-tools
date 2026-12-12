@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import _ from 'lodash';
 import {
   convertCelsiusToKelvin,
   convertDelisleToKelvin,
@@ -31,8 +30,8 @@ const units = reactive<
     title: t('tools.temperature-converter.kelvin'),
     unit: 'K',
     ref: 0,
-    toKelvin: _.identity,
-    fromKelvin: _.identity,
+    toKelvin: (value: number) => value,
+    fromKelvin: (value: number) => value,
   },
   celsius: {
     title: t('tools.temperature-converter.celsius'),
@@ -95,15 +94,11 @@ function update(key: TemperatureScale) {
 
   const kelvins = toKelvin(value) ?? 0;
 
-  _.chain(units)
-    .omit(key)
-    .forEach(({ fromKelvin }, index) => {
-      const targetUnit = units[index];
-      if (targetUnit) {
-        targetUnit.ref = Math.floor((fromKelvin(kelvins) ?? 0) * 100) / 100;
-      }
-    })
-    .value();
+  for (const [unitKey, targetUnit] of Object.entries(units)) {
+    if (unitKey !== key) {
+      targetUnit.ref = Math.floor((targetUnit.fromKelvin(kelvins) ?? 0) * 100) / 100;
+    }
+  }
 }
 
 update('kelvin');

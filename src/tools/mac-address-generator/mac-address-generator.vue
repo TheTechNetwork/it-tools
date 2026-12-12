@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import _ from 'lodash';
 import { computedRefreshable } from '@/composable/computedRefreshable';
 import { useCopy } from '@/composable/copy';
 import { usePartialMacAddressValidation } from '@/utils/macAddress';
@@ -43,7 +42,7 @@ const [macAddresses, refreshMacAddresses] = computedRefreshable(() => {
     return '';
   }
 
-  const ids = _.times(amount.value, () => caseTransformer.value(generateRandomMacAddress({
+  const ids = Array.from({ length: amount.value }, () => caseTransformer.value(generateRandomMacAddress({
     prefix: macAddressPrefix.value,
     separator: separator.value,
   })));

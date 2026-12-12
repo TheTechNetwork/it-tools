@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { PaletteOption } from './command-palette.types';
-import _ from 'lodash';
 import { storeToRefs } from 'pinia';
 import { useCommandPaletteStore } from './command-palette.store';
 
@@ -56,7 +55,7 @@ function handleKeydown(event: KeyboardEvent) {
 
   if (isArrowUpOrDown) {
     const increment = isArrowDown ? 1 : -1;
-    const maxIndex = Math.max(_.chain(filteredSearchResult.value).values().flatten().size().value() - 1, 0);
+    const maxIndex = Math.max(Object.values(filteredSearchResult.value).flat().length - 1, 0);
 
     selectedOptionIndex.value = Math.min(Math.max(selectedOptionIndex.value + increment, 0), maxIndex);
 
@@ -64,11 +63,7 @@ function handleKeydown(event: KeyboardEvent) {
   }
 
   if (isEnterPressed) {
-    const option = _.chain(filteredSearchResult.value)
-      .values()
-      .flatten()
-      .nth(selectedOptionIndex.value)
-      .value();
+    const option = Object.values(filteredSearchResult.value).flat()[selectedOptionIndex.value];
 
     if (option) {
       activateOption(option);
@@ -77,11 +72,7 @@ function handleKeydown(event: KeyboardEvent) {
 }
 
 function getOptionIndex(option: PaletteOption) {
-  return _.chain(filteredSearchResult.value)
-    .values()
-    .flatten()
-    .findIndex(o => o === option)
-    .value();
+  return Object.values(filteredSearchResult.value).flat().indexOf(option);
 }
 
 function activateOption(option: PaletteOption) {
@@ -97,7 +88,7 @@ function activateOption(option: PaletteOption) {
     return;
   }
 
-  const closeAfterNavigation = closeOnSelect || _.isUndefined(closeOnSelect);
+  const closeAfterNavigation = closeOnSelect || closeOnSelect === undefined;
 
   if (option.to) {
     router.push(option.to);

@@ -1,5 +1,4 @@
 import type { PaletteOption } from './command-palette.types';
-import _ from 'lodash';
 import { defineStore } from 'pinia';
 import BugIcon from '~icons/mdi/bug-outline';
 import DiceIcon from '~icons/mdi/dice-5';
@@ -10,6 +9,7 @@ import SunIcon from '~icons/mdi/white-balance-sunny';
 import { useFuzzySearch } from '@/composable/fuzzySearch';
 import { useStyleStore } from '@/stores/style.store';
 import { useToolStore } from '@/tools/tools.store';
+import { groupBy } from '@/utils/array';
 
 export const useCommandPaletteStore = defineStore('command-palette', () => {
   const toolStore = useToolStore();
@@ -30,7 +30,7 @@ export const useCommandPaletteStore = defineStore('command-palette', () => {
       name: 'Random tool',
       description: 'Get a random tool from the list.',
       action: () => {
-        const { path } = _.sample(toolStore.tools)!;
+        const { path } = toolStore.tools[Math.floor(Math.random() * toolStore.tools.length)]!;
         router.push(path);
       },
       icon: DiceIcon,
@@ -82,7 +82,10 @@ export const useCommandPaletteStore = defineStore('command-palette', () => {
   });
 
   const filteredSearchResult = computed(() =>
-    _.chain(searchResult.value).groupBy('category').mapValues(categoryOptions => _.take(categoryOptions, 5)).value());
+    Object.fromEntries(
+      Object.entries(groupBy(searchResult.value, option => option.category))
+        .map(([category, categoryOptions]) => [category, categoryOptions.slice(0, 5)]),
+    ));
 
   return {
     filteredSearchResult,

@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import _ from 'lodash';
 import SpanCopyable from '@/components/SpanCopyable.vue';
 
 const props = withDefaults(defineProps<{ label?: string; oldValue?: string; newValue?: string }>(), {
@@ -9,7 +8,7 @@ const props = withDefaults(defineProps<{ label?: string; oldValue?: string; newV
 });
 const { label, oldValue, newValue } = toRefs(props);
 
-const testId = computed(() => _.kebabCase(label.value));
+const testId = computed(() => label.value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, ''));
 </script>
 
 <template>

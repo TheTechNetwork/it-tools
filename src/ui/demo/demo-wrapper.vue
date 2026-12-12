@@ -1,10 +1,10 @@
 <script lang="ts" setup>
-import _ from 'lodash';
+import { capitalize } from '@/utils/string';
 import { demoRoutes } from './demo.routes';
 
 const route = useRoute();
 
-const componentName = computed(() => _.startCase(String(route.name).replace(/^c-/, '')));
+const componentName = computed(() => String(route.name).replace(/^c-/, '').split(/[-_\s]+/).filter(Boolean).map(capitalize).join(' '));
 </script>
 
 <template>

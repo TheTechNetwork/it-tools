@@ -1,7 +1,6 @@
 <script lang="ts" setup>
-import _ from 'lodash';
 import { useAppTheme } from '@/ui/theme/themes';
-import { diff } from '../json-diff.models';
+import { diff, isDeepEqual } from '../json-diff.models';
 import { DiffRootViewer } from './diff-viewer.models';
 
 const props = defineProps<{ leftJson: unknown; rightJson: unknown }>();
@@ -16,8 +15,8 @@ const result = computed(() =>
   diff(leftJson.value, rightJson.value, { onlyShowDifferences: onlyShowDifferences.value }),
 );
 
-const jsonAreTheSame = computed(() => _.isEqual(leftJson.value, rightJson.value));
-const showResults = computed(() => !_.isUndefined(leftJson.value) && !_.isUndefined(rightJson.value));
+const jsonAreTheSame = computed(() => isDeepEqual(leftJson.value, rightJson.value));
+const showResults = computed(() => leftJson.value !== undefined && rightJson.value !== undefined);
 </script>
 
 <template>

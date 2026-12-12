@@ -1,13 +1,12 @@
 import { decodeJwt as decodeJwtPayload, decodeProtectedHeader } from 'jose';
-import _ from 'lodash';
 import { ALGORITHM_DESCRIPTIONS, CLAIM_DESCRIPTIONS } from './jwt-parser.constants';
 
 export function decodeJwt({ jwt }: { jwt: string }) {
   const rawHeader = decodeProtectedHeader(jwt);
   const rawPayload = decodeJwtPayload(jwt);
 
-  const header = _.map(rawHeader, (value, claim) => parseClaims({ claim, value }));
-  const payload = _.map(rawPayload, (value, claim) => parseClaims({ claim, value }));
+  const header = Object.entries(rawHeader).map(([claim, value]) => parseClaims({ claim, value }));
+  const payload = Object.entries(rawPayload).map(([claim, value]) => parseClaims({ claim, value }));
 
   return {
     header,
@@ -17,7 +16,7 @@ export function decodeJwt({ jwt }: { jwt: string }) {
 
 function parseClaims({ claim, value }: { claim: string; value: unknown }) {
   const claimDescription = CLAIM_DESCRIPTIONS[claim];
-  const formattedValue = _.isPlainObject(value) || _.isArray(value) ? JSON.stringify(value, null, 3) : _.toString(value);
+  const formattedValue = typeof value === 'object' && value !== null ? JSON.stringify(value, null, 3) : String(value ?? '');
   const friendlyValue = getFriendlyValue({ claim, value });
 
   return {
@@ -33,7 +32,7 @@ function getFriendlyValue({ claim, value }: { claim: string; value: unknown }) {
     return dateFormatter(value);
   }
 
-  if (claim === 'alg' && _.isString(value)) {
+  if (claim === 'alg' && typeof value === 'string') {
     return ALGORITHM_DESCRIPTIONS[value];
   }
 
@@ -41,7 +40,7 @@ function getFriendlyValue({ claim, value }: { claim: string; value: unknown }) {
 }
 
 function dateFormatter(value: unknown) {
-  if (_.isNil(value)) {
+  if (value == null) {
     return undefined;
   }
 

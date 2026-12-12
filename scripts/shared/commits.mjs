@@ -1,5 +1,3 @@
-import _ from 'lodash';
-
 const commitScopesToHumanReadable = {
   build: 'Build system',
   chore: 'Chores',
@@ -34,20 +32,17 @@ function parseCommitLine(commit) {
 
 function commitSectionsToMarkdown({ type, commits }) {
   return [
-    `### ${commitScopesToHumanReadable[type] ?? _.capitalize(type)}`,
+    `### ${commitScopesToHumanReadable[type] ?? type.charAt(0).toUpperCase() + type.slice(1).toLowerCase()}`,
     ...commits.map(({ sha, scope, subject }) => ['-', scope ? `**${scope}**:` : '', subject, `(${sha})`].join(' ')),
   ].join('\n');
 }
 
 export function rawCommitsToMarkdown({ rawCommits }) {
-  return _.chain(rawCommits)
-    .trim()
-    .split('\n')
-    .map(parseCommitLine)
-    .groupBy('type')
-    .map((commits, type) => ({ type, commits }))
-    .sortBy(({ type }) => getCommitTypeSortIndex(type))
+  const commitsByType = Object.groupBy(rawCommits.trim().split('\n').map(parseCommitLine), ({ type }) => type);
+
+  return Object.entries(commitsByType)
+    .map(([type, commits]) => ({ type, commits }))
+    .sort((a, b) => getCommitTypeSortIndex(a.type) - getCommitTypeSortIndex(b.type))
     .map(commitSectionsToMarkdown)
-    .join('\n\n')
-    .value();
+    .join('\n\n');
 }
