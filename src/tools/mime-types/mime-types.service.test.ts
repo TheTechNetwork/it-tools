@@ -56,6 +56,11 @@ describe('mime-types', () => {
       expect(getExtensionsFromMimeType('application/does-not-exist')).toEqual([]);
       expect(getExtensionsFromMimeType('')).toEqual([]);
     });
+
+    it('does not resolve object prototype keys as mime types', () => {
+      expect(getExtensionsFromMimeType('constructor')).toEqual([]);
+      expect(getExtensionsFromMimeType('__proto__')).toEqual([]);
+    });
   });
 
   describe('getMimeTypeFromExtension', () => {
@@ -69,6 +74,11 @@ describe('mime-types', () => {
     it('returns undefined for an unknown extension', () => {
       expect(getMimeTypeFromExtension('does-not-exist')).toBeUndefined();
       expect(getMimeTypeFromExtension('')).toBeUndefined();
+    });
+
+    it('only accepts a bare extension, not a file name or path', () => {
+      expect(getMimeTypeFromExtension('file.json')).toBeUndefined();
+      expect(getMimeTypeFromExtension('dir/file.json')).toBeUndefined();
     });
   });
 });
