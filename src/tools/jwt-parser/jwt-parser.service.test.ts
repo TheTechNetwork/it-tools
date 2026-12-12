@@ -9,6 +9,23 @@ const demoJwt
 
 describe('jwt-parser', () => {
   describe('decodeJwt', () => {
+    it('rejects tokens that are not a three-segment JWS compact serialization', () => {
+      const header = btoa(JSON.stringify({ alg: 'none' }));
+      const payload = btoa(JSON.stringify({ sub: '1' }));
+
+      expect(() => decodeJwt({ jwt: '' })).toThrow();
+      expect(() => decodeJwt({ jwt: 'not a jwt' })).toThrow();
+      expect(() => decodeJwt({ jwt: `${header}.${payload}` })).toThrow();
+      expect(() => decodeJwt({ jwt: 'a.b.c.d.e' })).toThrow();
+    });
+
+    it('rejects a payload that is not a JSON object (RFC 7519 claims set)', () => {
+      const header = btoa(JSON.stringify({ alg: 'none' }));
+
+      expect(() => decodeJwt({ jwt: `${header}.${btoa(JSON.stringify([1, 2]))}.` })).toThrow();
+      expect(() => decodeJwt({ jwt: `${header}.${btoa(JSON.stringify('claims'))}.` })).toThrow();
+    });
+
     it('decodes the header claims', () => {
       const { header } = decodeJwt({ jwt: demoJwt });
 

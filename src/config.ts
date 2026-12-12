@@ -1,52 +1,68 @@
-import { defineConfig } from 'figue';
-import * as v from 'valibot';
+export type AppEnv = 'production' | 'development' | 'preview' | 'test';
 
-export const { config } = defineConfig(
-  {
+const appEnvs: readonly AppEnv[] = ['production', 'development', 'preview', 'test'];
+
+type EnvSource = Record<string, unknown>;
+
+function readString(env: EnvSource, key: string, defaultValue: string): string {
+  const value = env[key];
+
+  return typeof value === 'string' ? value : defaultValue;
+}
+
+// Vite exposes env variables as strings, so a flag arrives as 'true'/'false'
+// (or '1'/'0'), never as a boolean; anything unset keeps the default.
+function readBoolean(env: EnvSource, key: string, defaultValue: boolean): boolean {
+  const value = env[key];
+
+  if (typeof value === 'boolean') {
+    return value;
+  }
+
+  if (typeof value !== 'string' || value.trim() === '') {
+    return defaultValue;
+  }
+
+  const normalized = value.trim().toLowerCase();
+  if (['true', '1'].includes(normalized)) {
+    return true;
+  }
+  if (['false', '0'].includes(normalized)) {
+    return false;
+  }
+
+  throw new Error(`Invalid boolean for ${key}: "${value}" (expected true, false, 1 or 0)`);
+}
+
+function readAppEnv(env: EnvSource, key: string, defaultValue: AppEnv): AppEnv {
+  const value = env[key];
+
+  if (value === undefined || value === '') {
+    return defaultValue;
+  }
+
+  if (appEnvs.includes(value as AppEnv)) {
+    return value as AppEnv;
+  }
+
+  throw new Error(`Invalid ${key}: "${String(value)}" (expected one of ${appEnvs.join(', ')})`);
+}
+
+export function buildConfig(env: EnvSource) {
+  return {
     app: {
-      version: {
-        doc: 'Application current version',
-        schema: v.string(),
-        default: '0.0.0',
-        env: 'PACKAGE_VERSION',
-      },
-      lastCommitSha: {
-        doc: 'Application last commit SHA version',
-        schema: v.string(),
-        default: '',
-        env: 'VITE_VERCEL_GIT_COMMIT_SHA',
-      },
-      baseUrl: {
-        doc: 'Application base url',
-        schema: v.string(),
-        default: '/',
-        env: 'BASE_URL',
-      },
-      env: {
-        doc: 'Application current env',
-        schema: v.picklist(['production', 'development', 'preview', 'test']),
-        default: 'development',
-        env: 'VITE_VERCEL_ENV',
-      },
+      version: readString(env, 'PACKAGE_VERSION', '0.0.0'),
+      lastCommitSha: readString(env, 'VITE_VERCEL_GIT_COMMIT_SHA', ''),
+      baseUrl: readString(env, 'BASE_URL', '/'),
+      env: readAppEnv(env, 'VITE_VERCEL_ENV', 'development'),
     },
-    showBanner: {
-      doc: 'Show the banner',
-      schema: v.boolean(),
-      default: false,
-      env: 'VITE_SHOW_BANNER',
-    },
-    showSponsorBanner: {
-      doc: 'Show the sponsor banner',
-      schema: v.boolean(),
-      default: false,
-      env: 'VITE_SHOW_SPONSOR_BANNER',
-    },
-  },
-  {
-    envSource: {
-      ...import.meta.env,
-      // Because the string 'import.meta.env.PACKAGE_VERSION' is statically replaced during build time (see 'define' in vite.config.ts)
-      PACKAGE_VERSION: import.meta.env.PACKAGE_VERSION,
-    },
-  },
-);
+    showBanner: readBoolean(env, 'VITE_SHOW_BANNER', false),
+    showSponsorBanner: readBoolean(env, 'VITE_SHOW_SPONSOR_BANNER', false),
+  };
+}
+
+export const config = buildConfig({
+  ...import.meta.env,
+  // 'import.meta.env.PACKAGE_VERSION' is statically replaced at build time (see 'define' in vite.config.ts)
+  PACKAGE_VERSION: import.meta.env.PACKAGE_VERSION,
+});
