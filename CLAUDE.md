@@ -710,7 +710,7 @@ inputs change (everything runs on pushes to main and manual dispatch):
 - `docker` — `Dockerfile`, `docker/`, `.dockerignore`, `ci.yml`, **and
   dependencies/lockfile/pnpm config** (the image's builder stage runs `pnpm i
   --frozen-lockfile && pnpm build`, so a dep bump changes the image) → gates
-  **docker-image**.
+  **docker-image** and **podman-image**.
 
 So a docker-only or workflow-only PR skips the whole app-test path (checks +
 build + e2e); an ordinary tool-code PR skips node-compat and docker-image; and a
@@ -748,6 +748,25 @@ Jobs:
    keeps un-actionable base-image CVEs from blocking). Needs
    `security-events: write`. Gated to Docker changes (`Dockerfile`, `docker/`,
    `.dockerignore`) via the `changes` job; always runs on pushes to main.
+5b. **podman-image**: Builds the **rootless** variant from the same
+   `Dockerfile` with rootless Podman (`podman build --format docker`; Buildah,
+   not BuildKit) and runs it the way the README's Podman section documents
+   (read-only root, `--tmpfs /etc/nginx/conf.d:mode=1777`), then asserts the
+   HEALTHCHECK survived the build and passes, plus the security headers and SPA
+   fallback. Keeps the Dockerfile Podman-compatible - there is deliberately no
+   separate `Containerfile` (Podman reads `Dockerfile`). Same `docker` gating as
+   docker-image. Note: with a read-only root the nginx variants need a writable
+   `/etc/nginx/conf.d` (nginx renders its config there at startup; without it
+   nginx falls back to its stock config - no headers, no SPA fallback), and
+   Podman ignores `HEALTHCHECK` in the published images (OCI manifests), so the
+   README passes `--health-cmd` explicitly.
+   Two Dockerfile rules this job enforces: `FROM` lines use **fully qualified**
+   image names (`docker.io/library/node:...`, not `node:...`) - Podman has no
+   default registry for short names on Ubuntu and refuses to build; and the
+   shared `build-stage` is `FROM --platform=$BUILDPLATFORM` - its output is
+   arch-independent static files, so multi-arch release/nightly builds compile
+   the app once natively instead of under QEMU for arm64 (which used to exceed
+   the 30-minute job timeout).
 6. **dependency-review**: On PRs, `actions/dependency-review-action` fails the
    build when a PR introduces a dependency with a known HIGH/CRITICAL
    vulnerability (comments a summary on failure). Complements Renovate, which

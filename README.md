@@ -53,10 +53,86 @@ The distroless image has no shell, so use an orchestrator HTTP probe against
 
 ```sh
 docker run -d --name it-tools -p 8080:8080 \
-  --read-only --tmpfs /tmp \
+  --read-only --tmpfs /tmp --tmpfs /etc/nginx/conf.d:mode=1777 \
   --cap-drop ALL --security-opt no-new-privileges \
   thetechnetwork/it-tools:latest-rootless
 ```
+
+With `--read-only`, the nginx variants need a writable `/etc/nginx/conf.d`:
+nginx renders its config there at startup. Without it, the container fails
+to start or falls back to nginx's stock config, which has no security
+headers and no SPA fallback.
+
+> The `-rootless` and `-distroless` tags are published from the first release
+> after the variants were introduced. Until then, use the nightly builds:
+> `:nightly-rootless` and `:nightly-distroless`.
+
+### Podman
+
+The published images are standard OCI images and run unchanged under
+[Podman](https://podman.io/), including rootless Podman. The **rootless** and
+**distroless** variants fit it best: they already run as a non-root user and
+listen on 8080, so no extra privileges are needed. Use the fully qualified
+image name, as Podman may otherwise prompt for which registry a short name
+comes from:
+
+```sh
+podman run -d --name it-tools -p 8080:8080 \
+  --read-only --tmpfs /etc/nginx/conf.d:mode=1777 \
+  --cap-drop ALL --security-opt no-new-privileges \
+  --health-cmd 'wget -q --spider http://127.0.0.1:8080/ || exit 1' \
+  ghcr.io/thetechnetwork/it-tools:latest-rootless
+```
+
+Podman mounts a tmpfs on `/tmp` by default with `--read-only`, so only
+`/etc/nginx/conf.d` needs adding. Pass the health check explicitly: the
+published images use OCI manifests, and Podman ignores a `HEALTHCHECK` in
+those. (Drop `--tmpfs` and `--health-cmd` for the distroless variant, which
+has neither nginx nor a shell.)
+
+To run it as a systemd service, use a
+[Quadlet](https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html)
+unit. Save this as `~/.config/containers/systemd/it-tools.container` (or
+`/etc/containers/systemd/` for a system service):
+
+```ini
+[Unit]
+Description=IT Tools
+
+[Container]
+Image=ghcr.io/thetechnetwork/it-tools:latest-rootless
+PublishPort=8080:8080
+ReadOnly=true
+Tmpfs=/etc/nginx/conf.d:mode=1777
+DropCapability=ALL
+NoNewPrivileges=true
+HealthCmd=wget -q --spider http://127.0.0.1:8080/ || exit 1
+HealthInterval=30s
+AutoUpdate=registry
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target
+```
+
+Then `systemctl --user daemon-reload && systemctl --user start it-tools`.
+`AutoUpdate=registry` lets `podman auto-update` pull new image releases.
+(For a rootless user service that should start at boot without a login,
+also run `loginctl enable-linger $USER`.)
+
+**Building locally:** there is no separate `Containerfile`; Podman reads the
+`Dockerfile` (and `.dockerignore`) directly. Pass `--format docker`, because
+Podman builds OCI-format images by default, and in that format the nginx
+variants' `HEALTHCHECK` is dropped:
+
+```sh
+podman build --format docker --target rootless -t it-tools:rootless .
+```
+
+CI builds the rootless variant with rootless Podman on every Docker-related
+change, so the `Dockerfile` stays Podman-compatible.
 
 ### Verify image signatures
 

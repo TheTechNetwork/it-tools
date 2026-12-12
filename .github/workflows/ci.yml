@@ -582,6 +582,79 @@ jobs:
           format: table
           exit-code: '1'
 
+  # Keeps the Dockerfile Podman-compatible: builds the rootless variant with
+  # rootless Podman (Buildah under the hood, not BuildKit) and runs it the way
+  # the README's Podman section documents (read-only root, writable tmpfs for
+  # nginx's rendered config, explicit health check). One variant is enough to
+  # catch Docker/BuildKit-only Dockerfile syntax; the serving contract itself is
+  # covered per variant by docker-image above. Same gating as docker-image.
+  podman-image:
+    needs: changes
+    if: >-
+      always() &&
+      (github.event_name != 'pull_request' || needs.changes.outputs.docker == 'true')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Podman version
+        run: podman version
+
+      - name: Build image (rootless) with Podman
+        run: |
+          # --format docker keeps the HEALTHCHECK (the OCI format has none).
+          podman build --format docker --target rootless \
+            --build-arg APK_UPGRADE_CACHE_BUST=${{ github.run_id }}-${{ github.run_attempt }} \
+            -t localhost/it-tools:podman .
+
+      - name: Assert HEALTHCHECK survived the build
+        run: |
+          hc=$(podman image inspect --format '{{.HealthCheck}}' localhost/it-tools:podman)
+          echo "healthcheck: $hc"
+          grep -q 'wget' <<<"$hc" || { echo "HEALTHCHECK missing from the Podman-built image"; exit 1; }
+
+      - name: Run container (read-only, as documented in the README)
+        run: |
+          podman run -d --name it-tools-podman -p 8080:8080 \
+            --read-only --tmpfs /etc/nginx/conf.d:mode=1777 \
+            --cap-drop ALL --security-opt no-new-privileges \
+            localhost/it-tools:podman
+
+      - name: Wait until it serves
+        run: |
+          for _ in {1..30}; do
+            if curl -fsS -o /dev/null http://localhost:8080/; then echo "serving"; exit 0; fi
+            sleep 2
+          done
+          echo "timed out waiting for the server"; podman logs it-tools-podman; exit 1
+
+      - name: Assert health check, headers and SPA fallback
+        run: |
+          set -eu
+          fail() { echo "ASSERT FAILED [podman]: $1"; podman logs it-tools-podman || true; exit 1; }
+
+          # Run the image's own HEALTHCHECK once, directly (no systemd timer needed).
+          podman healthcheck run it-tools-podman || fail "HEALTHCHECK did not pass"
+
+          # nginx falls back to its stock config (no headers, no SPA fallback)
+          # when it cannot render its template, so these catch a broken
+          # read-only setup, not just a dead server.
+          headers=$(curl -sS -D - -o /dev/null http://localhost:8080/)
+          grep -qi '^x-content-type-options: nosniff' <<<"$headers" || fail "X-Content-Type-Options"
+          grep -qi "^content-security-policy:.*default-src 'self'" <<<"$headers" || fail "Content-Security-Policy"
+
+          code=$(curl -sS -o /dev/null -w '%{http_code}' http://localhost:8080/deep/spa/route)
+          [ "$code" = "200" ] || fail "SPA fallback should return 200 (got $code)"
+
+          echo "Podman-built rootless image serves correctly."
+
+      - name: Stop container
+        if: always()
+        run: podman rm -f it-tools-podman || true
+
   # Review dependency changes on PRs: fail when a PR introduces a dependency
   # with a known HIGH/CRITICAL vulnerability. Complements Renovate (which keeps
   # existing deps current) by gating what a change brings in.
