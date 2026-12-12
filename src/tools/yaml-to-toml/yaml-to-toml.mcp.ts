@@ -7,7 +7,7 @@ export const mcpTools: McpTool[] = [
     title: 'Convert YAML to TOML',
     description: 'Convert a YAML document to TOML. The top level must be a mapping.',
     keywords: ['yaml', 'toml', 'convert'],
-    input: { properties: { yaml: { type: 'string', description: 'YAML text.' } }, required: ['yaml'] },
+    input: { properties: { yaml: { type: 'string', description: 'YAML text.', maxLength: 20_000 } }, required: ['yaml'] },
     run: ({ yaml }: { yaml: string }) => convertYamlToToml(yaml),
   },
 ];

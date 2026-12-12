@@ -2,7 +2,7 @@ import type { McpTool } from './mcp.types';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { describe, expect, it } from 'vitest';
-import { createMcpServer, createToolHandlers, MAX_ERROR_LENGTH, MAX_OUTPUT_LENGTH } from './server';
+import { createMcpServer, createToolHandlers, MAX_ERROR_LENGTH, MAX_OUTPUT_LENGTH, noSchemaValidation } from './server';
 
 const tools: McpTool[] = [
   {
@@ -188,6 +188,21 @@ describe('mcp server', () => {
       expect(result.isError).toBe(true);
       expect(result.content[0].text).toContain('too large');
       expect(result.content[0].text.length).toBeLessThan(200);
+    });
+  });
+
+  describe('limits', () => {
+    it('lets a server lower the string limit but never raise it', () => {
+      const lowered = createToolHandlers({ tools, maxStringLength: 5 });
+      expect(lowered.callTool({ name: 'run_tool', arguments: { name: 'echo_upper', arguments: { text: 'abcde' } } })!.isError).toBeUndefined();
+      expect(lowered.callTool({ name: 'run_tool', arguments: { name: 'echo_upper', arguments: { text: 'abcdef' } } })!.isError).toBe(true);
+
+      const raised = createToolHandlers({ tools, maxStringLength: 10_000_000 });
+      expect(raised.callTool({ name: 'run_tool', arguments: { name: 'echo_upper', arguments: { text: 'a'.repeat(100_001) } } })!.isError).toBe(true);
+    });
+
+    it('never validates client-supplied JSON Schema', () => {
+      expect(noSchemaValidation.getValidator()()).toMatchObject({ valid: false });
     });
   });
 });

@@ -7,7 +7,7 @@ export const mcpTools: McpTool[] = [
     title: 'Convert YAML to JSON',
     description: 'Convert a YAML document to pretty-printed JSON. Returns the JSON text. Fails on invalid YAML.',
     keywords: ['yaml', 'json', 'convert'],
-    input: { properties: { yaml: { type: 'string', description: 'YAML document.' } }, required: ['yaml'] },
+    input: { properties: { yaml: { type: 'string', description: 'YAML document.', maxLength: 20_000 } }, required: ['yaml'] },
     run: ({ yaml }: { yaml: string }) => convertYamlToJson(yaml),
   },
 ];
