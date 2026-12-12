@@ -5,7 +5,6 @@ import cmykPlugin from 'colord/plugins/cmyk';
 import hwbPlugin from 'colord/plugins/hwb';
 import lchPlugin from 'colord/plugins/lch';
 import namesPlugin from 'colord/plugins/names';
-import _ from 'lodash';
 import { buildColorFormat } from './color-converter.models';
 
 const { t } = useI18n();
@@ -66,11 +65,11 @@ function updateColorValue(value: Colord | undefined, omitLabel?: string) {
     return;
   }
 
-  _.forEach(formats, ({ value: valueRef, format }, key) => {
+  for (const [key, { value: valueRef, format }] of Object.entries(formats)) {
     if (key !== omitLabel) {
       valueRef.value = format(value);
     }
-  });
+  }
 }
 </script>
 

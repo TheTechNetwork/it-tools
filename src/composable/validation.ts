@@ -1,6 +1,5 @@
 import type { MaybeRef, Ref } from 'vue';
 import { get } from '@vueuse/core';
-import _ from 'lodash';
 import { reactive, watch } from 'vue';
 
 type ValidatorReturnType = unknown;
@@ -16,7 +15,7 @@ export function isFalsyOrHasThrown(cb: () => ValidatorReturnType): boolean {
   try {
     const returnValue = cb();
 
-    if (_.isNil(returnValue)) {
+    if (returnValue == null) {
       return true;
     }
 

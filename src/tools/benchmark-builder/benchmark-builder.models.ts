@@ -1,11 +1,9 @@
-import _ from 'lodash';
-
 export function computeAverage({ data }: { data: number[] }) {
   if (data.length === 0) {
     return 0;
   }
 
-  return _.sum(data) / data.length;
+  return data.reduce((total, value) => total + value, 0) / data.length;
 }
 
 export function computeVariance({ data }: { data: number[] }) {

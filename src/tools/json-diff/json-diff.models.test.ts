@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { diff as rawDiff } from './json-diff.models';
+import { isDeepEqual, diff as rawDiff } from './json-diff.models';
 
 // diff() returns a discriminated union where only object/array nodes carry
 // `children`. These tests walk the tree structurally, so view the result
@@ -251,6 +251,34 @@ describe('json-diff models', () => {
           },
         ]);
       });
+    });
+  });
+
+  describe('isDeepEqual', () => {
+    it('compares primitives by value', () => {
+      expect(isDeepEqual(1, 1)).toBe(true);
+      expect(isDeepEqual('a', 'a')).toBe(true);
+      expect(isDeepEqual(null, null)).toBe(true);
+      expect(isDeepEqual(Number.NaN, Number.NaN)).toBe(true);
+      expect(isDeepEqual(1, '1')).toBe(false);
+      expect(isDeepEqual(null, undefined)).toBe(false);
+      expect(isDeepEqual(null, {})).toBe(false);
+      expect(isDeepEqual(0, false)).toBe(false);
+    });
+
+    it('compares objects structurally, ignoring key order', () => {
+      expect(isDeepEqual({ a: 1, b: { c: [1, 2] } }, { b: { c: [1, 2] }, a: 1 })).toBe(true);
+      expect(isDeepEqual({ a: 1 }, { a: 1, b: undefined })).toBe(false);
+      expect(isDeepEqual({ a: undefined }, { b: undefined })).toBe(false);
+      expect(isDeepEqual({ a: 1 }, { a: 2 })).toBe(false);
+    });
+
+    it('compares arrays element by element and never equates them with objects', () => {
+      expect(isDeepEqual([1, [2, { a: 3 }]], [1, [2, { a: 3 }]])).toBe(true);
+      expect(isDeepEqual([1, 2], [2, 1])).toBe(false);
+      expect(isDeepEqual([1], [1, 2])).toBe(false);
+      expect(isDeepEqual([], {})).toBe(false);
+      expect(isDeepEqual(['a'], { 0: 'a' })).toBe(false);
     });
   });
 });

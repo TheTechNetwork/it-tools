@@ -1,5 +1,3 @@
-import _ from 'lodash';
-
 function prettifyExponentialNotation(exponentialNotation: number) {
   const [base, exponent] = exponentialNotation.toString().split('e');
   const baseAsNumber = Number.parseFloat(base ?? '0');
@@ -29,8 +27,8 @@ function getHumanFriendlyDuration({ seconds }: { seconds: number }) {
     { unit: 'second', secondsInUnit: 1, plural: 'seconds' },
   ];
 
-  return _.chain(timeUnits)
-    .map(({ unit, secondsInUnit, plural, format = _.identity }) => {
+  return timeUnits
+    .map(({ unit, secondsInUnit, plural, format = (value: number): number | string => value }) => {
       const quantity = Math.floor(seconds / secondsInUnit);
       seconds %= secondsInUnit;
 
@@ -41,10 +39,9 @@ function getHumanFriendlyDuration({ seconds }: { seconds: number }) {
       const formattedQuantity = format(quantity);
       return `${formattedQuantity} ${quantity > 1 ? plural : unit}`;
     })
-    .compact()
-    .take(2)
-    .join(', ')
-    .value();
+    .filter(part => part !== undefined)
+    .slice(0, 2)
+    .join(', ');
 }
 
 export function getPasswordCrackTimeEstimation({ password, guessesPerSecond = 1e9 }: { password: string; guessesPerSecond?: number }) {

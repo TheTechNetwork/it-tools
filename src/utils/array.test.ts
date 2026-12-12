@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { byOrder } from './array';
+import { byOrder, groupBy } from './array';
 
 describe('array utils', () => {
   describe('byOrder', () => {
@@ -30,6 +30,23 @@ describe('array utils', () => {
 
     it('keeps an already sorted array untouched', () => {
       expect(['a', 'b', 'c'].sort(byOrder({ order: 'asc' }))).toEqual(['a', 'b', 'c']);
+    });
+  });
+
+  describe('groupBy', () => {
+    it('groups items by key, keeping first-seen key order and item order', () => {
+      const items = [{ c: 'b', v: 1 }, { c: 'a', v: 2 }, { c: 'b', v: 3 }];
+      const groups = groupBy(items, item => item.c);
+
+      expect(groups).toEqual({ b: [{ c: 'b', v: 1 }, { c: 'b', v: 3 }], a: [{ c: 'a', v: 2 }] });
+      expect(Object.keys(groups)).toEqual(['b', 'a']);
+      expect(groupBy([], () => 'x')).toEqual({});
+    });
+
+    it('is safe with keys that exist on Object.prototype', () => {
+      const groups = groupBy(['x', 'y'], () => 'constructor');
+      expect(Object.keys(groups)).toEqual(['constructor']);
+      expect(groups.constructor).toEqual(['x', 'y']);
     });
   });
 });

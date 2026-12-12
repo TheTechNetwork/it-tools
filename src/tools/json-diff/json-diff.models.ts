@@ -1,12 +1,30 @@
 import type { Difference, DifferenceStatus } from './json-diff.types';
-import _ from 'lodash';
+
+function isObject(value: unknown): value is object {
+  return typeof value === 'object' && value !== null;
+}
+
+// Structural equality for JSON values (object key order is irrelevant).
+export function isDeepEqual(a: unknown, b: unknown): boolean {
+  if (a === b) {
+    return true;
+  }
+  if (!isObject(a) || !isObject(b) || Array.isArray(a) !== Array.isArray(b)) {
+    return Number.isNaN(a) && Number.isNaN(b);
+  }
+
+  const keysA = Object.keys(a);
+  const keysB = Object.keys(b);
+  return keysA.length === keysB.length
+    && keysA.every(key => key in b && isDeepEqual((a as Record<string, unknown>)[key], (b as Record<string, unknown>)[key]));
+}
 
 export function diff(
   obj: unknown,
   newObj: unknown,
   { onlyShowDifferences = false }: { onlyShowDifferences?: boolean } = {},
 ): Difference {
-  if (_.isArray(obj) && _.isArray(newObj)) {
+  if (Array.isArray(obj) && Array.isArray(newObj)) {
     return {
       key: '',
       type: 'array',
@@ -17,7 +35,7 @@ export function diff(
     };
   }
 
-  if (_.isObject(obj) && _.isObject(newObj)) {
+  if (isObject(obj) && isObject(newObj)) {
     return {
       key: '',
       type: 'object',
@@ -123,7 +141,7 @@ function getStatus(value: unknown, newValue: unknown): DifferenceStatus {
 
   const bothAreObjects = getType(value) === 'object' && getType(newValue) === 'object';
   const bothAreArrays = getType(value) === 'array' && getType(newValue) === 'array';
-  const bothAreDeepEqual = _.isEqual(value, newValue);
+  const bothAreDeepEqual = isDeepEqual(value, newValue);
 
   if (bothAreDeepEqual) {
     return 'unchanged';

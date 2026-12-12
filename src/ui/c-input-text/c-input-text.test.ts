@@ -1,5 +1,4 @@
 import { mount, shallowMount } from '@vue/test-utils';
-import _ from 'lodash';
 import { createPinia, setActivePinia } from 'pinia';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { ref } from 'vue';
@@ -56,7 +55,7 @@ describe('cInputText', () => {
 
     await wrapper.get('input').setValue('Hello');
 
-    expect(_.get(wrapper.emitted(), 'update:value.0.0')).toBe('Hello');
+    expect(wrapper.emitted('update:value')?.[0]?.[0]).toBe('Hello');
   });
 
   it('cannot be edited when disabled', async () => {
@@ -68,7 +67,7 @@ describe('cInputText', () => {
 
     await wrapper.get('input').setValue('Hello');
 
-    expect(_.get(wrapper.emitted(), 'update:value')).toBeUndefined();
+    expect(wrapper.emitted('update:value')).toBeUndefined();
   });
 
   it('renders a feedback message for invalid rules', async () => {

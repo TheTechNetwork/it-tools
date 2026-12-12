@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { IconPlus as Plus, IconTrash as Trash } from '@tabler/icons-vue';
 import { useStorage } from '@vueuse/core';
-import _ from 'lodash';
 
 import { useCopy } from '@/composable/copy';
 import { arrayToMarkdownTable, computeAverage, computeVariance } from './benchmark-builder.models';
@@ -21,7 +20,7 @@ const round = (v: number) => Math.round(v * 1000) / 1000;
 const results = computed(() => {
   return suites.value
     .map(({ data: dirtyData, title }) => {
-      const data = dirtyData.filter(_.isNumber);
+      const data = dirtyData.filter((value): value is number => typeof value === 'number');
 
       return {
         title,

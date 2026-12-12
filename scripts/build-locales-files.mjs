@@ -1,6 +1,5 @@
 import { existsSync, writeFileSync } from 'node:fs';
 import { Glob } from 'bun';
-import _ from 'lodash';
 
 async function getPathsFromGlobs({ patterns, onlyFiles = true }) {
   const filePaths = [];
@@ -53,9 +52,6 @@ const { filePaths } = await getPathsFromGlobs({
 });
 
 await Promise.all(
-  _.chain(filePaths)
-    .map(filePath => getLocaleKey({ filePath }))
-    .uniq()
-    .map(localeKey => createMissingLocaleFile({ localeKey }))
-    .value(),
+  [...new Set(filePaths.map(filePath => getLocaleKey({ filePath })))]
+    .map(localeKey => createMissingLocaleFile({ localeKey })),
 );

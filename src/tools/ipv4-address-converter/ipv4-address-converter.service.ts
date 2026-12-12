@@ -1,5 +1,3 @@
-import _ from 'lodash';
-
 export function ipv4ToInt({ ip }: { ip: string }) {
   if (!isValidIpv4({ ip })) {
     return 0;
@@ -18,14 +16,12 @@ export function ipv4ToIpv6({ ip, prefix = '0000:0000:0000:0000:0000:ffff:' }: { 
 
   return (
     prefix
-    + _.chain(ip)
+    + ip
       .trim()
       .split('.')
       .map(part => Number.parseInt(part).toString(16).padStart(2, '0'))
-      .chunk(2)
-      .map(blocks => blocks.join(''))
-      .join(':')
-      .value()
+      .join('')
+      .replace(/^(.{4})(.{4})$/, '$1:$2')
   );
 }
 

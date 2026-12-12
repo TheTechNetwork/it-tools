@@ -1,20 +1,18 @@
-import _ from 'lodash';
-
 export function getErrorMessageIfThrows(cb: () => unknown) {
   try {
     cb();
     return undefined;
   }
   catch (err) {
-    if (_.isString(err)) {
+    if (typeof err === 'string') {
       return err;
     }
 
-    if (_.isError(err)) {
+    if (err instanceof Error) {
       return err.message;
     }
 
-    if (_.isObject(err) && _.has(err, 'message')) {
+    if (typeof err === 'object' && err !== null && 'message' in err) {
       return (err as { message: string }).message;
     }
 

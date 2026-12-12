@@ -1,25 +1,26 @@
 import type { ConvertOptions } from './list-converter.types';
-import _ from 'lodash';
 import { byOrder } from '@/utils/array';
-
-function whenever<T, R>(condition: boolean, fn: (value: T) => R) {
-  return (value: T) =>
-    condition ? fn(value) : value;
-}
 
 export function convert(list: string, options: ConvertOptions): string {
   const lineBreak = options.keepLineBreaks ? '\n' : '';
 
-  return _.chain(list)
-    .thru(whenever(options.lowerCase, text => text.toLowerCase()))
-    .split('\n')
-    .thru(whenever(options.removeDuplicates, _.uniq))
-    .thru(whenever(options.reverseList, _.reverse))
-    .thru(whenever(!_.isNull(options.sortList), parts => parts.sort(byOrder({ order: options.sortList }))))
-    .map(whenever(options.trimItems, _.trim))
-    .without('')
-    .map(p => options.itemPrefix + p + options.itemSuffix)
-    .join(options.separator + lineBreak)
-    .thru(text => [options.listPrefix, text, options.listSuffix].join(lineBreak))
-    .value();
+  let parts = (options.lowerCase ? list.toLowerCase() : list).split('\n');
+
+  if (options.removeDuplicates) {
+    parts = [...new Set(parts)];
+  }
+  if (options.reverseList) {
+    parts.reverse();
+  }
+  if (options.sortList !== null) {
+    parts.sort(byOrder({ order: options.sortList }));
+  }
+
+  const text = parts
+    .map(part => (options.trimItems ? part.trim() : part))
+    .filter(part => part !== '')
+    .map(part => options.itemPrefix + part + options.itemSuffix)
+    .join(options.separator + lineBreak);
+
+  return [options.listPrefix, text, options.listSuffix].join(lineBreak);
 }

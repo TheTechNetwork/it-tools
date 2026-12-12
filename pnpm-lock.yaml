@@ -290,9 +290,6 @@ importers:
       libphonenumber-js:
         specifier: 1.13.18
         version: 1.13.18
-      lodash:
-        specifier: 4.18.1
-        version: 4.18.1
       markdown-it:
         specifier: 15.0.3
         version: 15.0.3
@@ -396,9 +393,6 @@ importers:
       '@types/jsdom':
         specifier: 30.0.0
         version: 30.0.0
-      '@types/lodash':
-        specifier: 4.17.28
-        version: 4.17.28
       '@types/node':
         specifier: 24.19.4
         version: 24.19.4

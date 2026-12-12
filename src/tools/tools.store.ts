@@ -1,8 +1,8 @@
 import type { MaybeRef, Ref } from 'vue';
 import type { Tool, ToolCategory, ToolWithCategory } from './tools.types';
 import { get, useStorage } from '@vueuse/core';
-import _ from 'lodash';
 import { defineStore } from 'pinia';
+import { groupBy } from '@/utils/array';
 import { toolsWithCategory } from './index';
 
 export const useToolStore = defineStore('tools', () => {
@@ -22,14 +22,8 @@ export const useToolStore = defineStore('tools', () => {
   }));
 
   const toolsByCategory = computed<ToolCategory[]>(() => {
-    return _.chain(tools.value)
-      .groupBy('category')
-      .map((components, name, path) => ({
-        name,
-        path,
-        components,
-      }))
-      .value();
+    return Object.entries(groupBy(tools.value, tool => tool.category))
+      .map(([name, components]) => ({ name, components }));
   });
 
   const favoriteTools = computed(() => {

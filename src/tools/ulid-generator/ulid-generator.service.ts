@@ -1,5 +1,3 @@
-import _ from 'lodash';
-
 export type UlidFormat = 'raw' | 'json';
 
 // ULID spec (https://github.com/ulid/spec): 48-bit millisecond timestamp then
@@ -39,7 +37,7 @@ export function ulid(time: number = Date.now()): string {
 }
 
 export function generateUlids({ amount = 1, format = 'raw' }: { amount?: number; format?: UlidFormat } = {}): string {
-  const ids = _.times(amount, () => ulid());
+  const ids = Array.from({ length: amount }, () => ulid());
 
   if (format === 'json') {
     return JSON.stringify(ids, null, 2);

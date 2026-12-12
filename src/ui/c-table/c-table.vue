@@ -1,6 +1,5 @@
 <script lang="ts" setup>
 import type { HeaderConfiguration } from './c-table.types';
-import _ from 'lodash';
 
 const props = withDefaults(defineProps<{ data?: Record<string, unknown>[]; headers?: HeaderConfiguration; hideHeaders?: boolean; description?: string }>(), { data: () => [], headers: undefined, hideHeaders: false, description: 'Data table' });
 // One scoped slot per column key, to customize how that column's cells render.
@@ -25,18 +24,10 @@ const headers = computed(() => {
       });
     }
 
-    return _.map(rawHeaders.value, (value, key) => ({
-      key,
-      label: value,
-    }));
+    return Object.entries(rawHeaders.value).map(([key, label]) => ({ key, label }));
   }
 
-  return _.chain(data.value)
-    .map(row => Object.keys(row))
-    .flatten()
-    .uniq()
-    .map(key => ({ key, label: key }))
-    .value();
+  return [...new Set(data.value.flatMap(row => Object.keys(row)))].map(key => ({ key, label: key }));
 });
 </script>
 
