@@ -10,7 +10,7 @@ export function getFileExtensionFromBase64({
   const { mimeType } = getMimeTypeFromBase64({ base64String });
 
   if (mimeType) {
-    return getExtensionFromMimeType(mimeType) || defaultExtension;
+    return getExtensionFromMimeType(mimeType) ?? defaultExtension;
   }
 
   return defaultExtension;

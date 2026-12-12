@@ -18,8 +18,8 @@ describe('downloadBase64', () => {
       expect(getMimeTypeFromExtension('pdf')).toBe('application/pdf');
     });
 
-    it('returns false for an unknown extension', () => {
-      expect(getMimeTypeFromExtension('does-not-exist')).toBe(false);
+    it('returns undefined for an unknown extension', () => {
+      expect(getMimeTypeFromExtension('does-not-exist')).toBeUndefined();
     });
   });
 
@@ -30,8 +30,8 @@ describe('downloadBase64', () => {
       expect(getExtensionFromMimeType('application/json')).toBe('json');
     });
 
-    it('returns false for an unknown mime type', () => {
-      expect(getExtensionFromMimeType('application/does-not-exist')).toBe(false);
+    it('returns undefined for an unknown mime type', () => {
+      expect(getExtensionFromMimeType('application/does-not-exist')).toBeUndefined();
     });
   });
 
@@ -114,16 +114,15 @@ describe('downloadBase64', () => {
       expect(anchor.download).toBe('file.pdf');
     });
 
-    it('uses the extension resolved from a present-but-unknown data URI mime type', () => {
+    it('falls back to the default extension for a present-but-unknown data URI mime type', () => {
       const anchor = captureDownloadedAnchor();
 
-      // mime-types returns `false` for an unknown mime type; since the mimeType
-      // is present, getFileExtensionFromMimeType returns that `false` value
-      // rather than the default extension (?? only guards null/undefined).
+      // Regression: mime-types returned `false` for an unknown mime type, which
+      // `??` does not catch, so the file was saved as `file.false`.
       const { download } = useDownloadFileFromBase64({ source: ref('data:application/unknown-xyz;base64,aGVsbG8=') });
       download();
 
-      expect(anchor.download).toBe('file.false');
+      expect(anchor.download).toBe('file.txt');
     });
 
     it('appends the extension to a filename that does not already end with it', () => {

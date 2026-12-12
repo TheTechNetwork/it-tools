@@ -1,8 +1,15 @@
 import type { Ref } from 'vue';
 import _ from 'lodash';
-import { extension as getExtensionFromMimeType, lookup as getMimeTypeFromExtension } from 'mime-types';
+import mime from 'mime';
 
-export { getExtensionFromMimeType, getMimeTypeFromExtension };
+// Both return undefined, never a sentinel: callers fall back with `??`.
+export function getExtensionFromMimeType(mimeType: string): string | undefined {
+  return mime.getExtension(mimeType) ?? undefined;
+}
+
+export function getMimeTypeFromExtension(extension: string): string | undefined {
+  return mime.getType(extension) ?? undefined;
+}
 
 const commonMimeTypesSignatures = {
   'JVBERi0': 'application/pdf',
@@ -52,7 +59,7 @@ function downloadFromBase64({ sourceValue, filename, extension, fileMimeType }:
   const { mimeType } = getMimeTypeFromBase64({ base64String: sourceValue });
   let base64String = sourceValue;
   if (!mimeType) {
-    const targetMimeType = fileMimeType ?? (getMimeTypeFromExtension(defaultExtension) || 'application/octet-stream');
+    const targetMimeType = fileMimeType ?? (getMimeTypeFromExtension(defaultExtension) ?? 'application/octet-stream');
     base64String = `data:${targetMimeType};base64,${sourceValue}`;
   }
 

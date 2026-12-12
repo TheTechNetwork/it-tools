@@ -1,9 +1,37 @@
 import { describe, expect, it } from 'vitest';
-import { generateUlids } from './ulid-generator.service';
+import { encodeUlidTime, generateUlids, ulid } from './ulid-generator.service';
 
 const ulidRegex = /^[0-9A-HJKMNP-TV-Z]{26}$/;
 
 describe('ulid-generator', () => {
+  describe('encodeUlidTime', () => {
+    it('matches the timestamp encoding from the ULID spec', () => {
+      // Spec example: 01ARYZ6S41TSV4RRFFQ69G5FAV encodes 1469918176385 ms
+      expect(encodeUlidTime(1469918176385)).toBe('01ARYZ6S41');
+    });
+
+    it('encodes the bounds of the 48-bit time range', () => {
+      expect(encodeUlidTime(0)).toBe('0000000000');
+      expect(encodeUlidTime(2 ** 48 - 1)).toBe('7ZZZZZZZZZ');
+    });
+
+    it('rejects times outside the 48-bit range', () => {
+      expect(() => encodeUlidTime(-1)).toThrow(RangeError);
+      expect(() => encodeUlidTime(2 ** 48)).toThrow(RangeError);
+      expect(() => encodeUlidTime(1.5)).toThrow(RangeError);
+    });
+  });
+
+  describe('ulid', () => {
+    it('prefixes the encoded time and appends 16 random characters', () => {
+      const id = ulid(1469918176385);
+
+      expect(id).toMatch(ulidRegex);
+      expect(id.startsWith('01ARYZ6S41')).toBe(true);
+      expect(ulid(1469918176385)).not.toBe(id);
+    });
+  });
+
   describe('generateUlids', () => {
     it('generates a single raw ulid by default', () => {
       const result = generateUlids();

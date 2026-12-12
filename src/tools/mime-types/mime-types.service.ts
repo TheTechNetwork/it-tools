@@ -1,21 +1,32 @@
-import { types as extensionToMimeType, extensions as mimeTypeToExtension } from 'mime-types';
+import mime from 'mime';
+import otherTypes from 'mime/types/other.js';
+import standardTypes from 'mime/types/standard.js';
+
+const mimeTypeToExtensions = new Map<string, string[]>(Object.entries({ ...standardTypes, ...otherTypes }));
+
+const extensions = [...new Set([...mimeTypeToExtensions.values()].flat())];
 
 export function getMimeInfos(): { mimeType: string; extensions: string[] }[] {
-  return Object.entries(mimeTypeToExtension).map(([mimeType, extensions]) => ({ mimeType, extensions }));
+  return [...mimeTypeToExtensions].map(([mimeType, extensions]) => ({ mimeType, extensions }));
 }
 
 export function getMimeTypeToExtensionOptions(): { label: string; value: string }[] {
-  return Object.keys(mimeTypeToExtension).map(label => ({ label, value: label }));
+  return [...mimeTypeToExtensions.keys()].map(label => ({ label, value: label }));
 }
 
 export function getExtensionToMimeTypeOptions(): { label: string; value: string }[] {
-  return Object.keys(extensionToMimeType).map(label => ({ label: `.${label}`, value: label }));
+  return extensions.map(label => ({ label: `.${label}`, value: label }));
 }
 
 export function getExtensionsFromMimeType(mimeType: string): string[] {
-  return mimeTypeToExtension[mimeType] ?? [];
+  return mimeTypeToExtensions.get(mimeType) ?? [];
 }
 
 export function getMimeTypeFromExtension(extension: string): string | undefined {
-  return extensionToMimeType[extension];
+  // getType also accepts a path; only a bare extension is a valid key here.
+  if (!extension || /[./\\]/.test(extension)) {
+    return undefined;
+  }
+
+  return mime.getType(extension) ?? undefined;
 }
