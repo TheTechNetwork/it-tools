@@ -48,6 +48,11 @@ export default antfu(
       'e18e/prefer-array-at': 'off',
       'e18e/prefer-array-some': 'off',
       'e18e/prefer-date-now': 'off',
+      // Added in @antfu/eslint-config v10: forces one-item-per-line once any
+      // item wraps (arrays, args, ternaries). Its autofix reflows ~250 files
+      // (+3.4k lines, e.g. data tables exploded one entry per line) for no
+      // readability gain, so keep the existing layout.
+      'antfu/reasonable-newline': 'off',
     },
   },
 
