@@ -99,6 +99,7 @@ it-tools/
 │   ├── stores/             # Pinia stores
 │   ├── plugins/            # Vue plugins
 │   ├── modules/            # Feature modules
+│   ├── mcp/                # Local MCP server (see docs/mcp.md)
 │   ├── assets/             # Static assets
 │   ├── App.vue             # Root component
 │   ├── main.ts             # Application entry point
@@ -721,7 +722,8 @@ suite (see below) — so a green Renovate PR really means green.
 Jobs:
 1. **checks**: Lint (ESLint with caching, over `src`, `scripts` and the root
    config files), type check (vue-tsc), unit tests with coverage (Vitest +
-   @vitest/coverage-v8). Coverage is scoped to the logic layer (`.vue` files
+   @vitest/coverage-v8), then a build + stdio smoke test of the MCP server
+   bundle (`pnpm mcp:build && pnpm mcp:smoke`). Coverage is scoped to the logic layer (`.vue` files
    are excluded - they are covered by e2e) and enforced by a no-regression
    threshold that auto-ratchets upward. Coverage is added to the job summary
    and uploaded as an artifact. Runs once on the primary Node version, on PRs
@@ -1100,6 +1102,31 @@ const value = useVModel(props, 'value', emit);
   "Verify image signatures"). Each image variant's CI Trivy scan runs in two
   tiers: a report-only full audit (includes unfixed CVEs, for visibility) and a
   **blocking** gate that fails only on *fixable* HIGH/CRITICAL.
+
+### MCP server
+
+`src/mcp/` holds a local, stdio-only [MCP](https://modelcontextprotocol.io)
+server that exposes a subset of the tools to AI clients (`pnpm mcp:build` →
+`dist-mcp/it-tools-mcp.mjs`, `pnpm mcp:smoke` to check it; the **checks** CI job
+runs both). `docs/mcp.md` is the reference. The rules that matter when touching it:
+
+- **Zero dependencies**: the protocol subset is hand-written (`server.ts`,
+  `stdio.ts`, `schema.ts`); do not add an MCP SDK or a schema library.
+- **Two meta tools**: `tools/list` only returns `search_tools` and `run_tool`;
+  catalog tools are found and run through them, so the catalog can grow without
+  flooding a client's context.
+- **Opt-in**: a tool is exposed only via a co-located
+  `src/tools/<tool>/<tool>.mcp.ts` (exporting `mcpTools`) imported in
+  `src/mcp/catalog.ts`, with at least one real call in `src/mcp/catalog.test.ts`
+  (enforced by a test). `run` calls the existing service function.
+- **Only pure, bounded computations**: no network/DOM/files, numeric inputs
+  carry a `minimum`/`maximum`, strings are capped (100k), output is capped (1M).
+  Keep out anything whose cost the caller controls (regex tester, math
+  evaluator, bcrypt, RSA keygen) - `docs/mcp.md` lists the exclusions and why.
+- **Local only**: there is no hosted endpoint. A network-facing transport needs
+  the gaps listed in `docs/mcp.md` ("Security notes") closed first.
+- `src/mcp/fuzz.test.ts` fuzzes the protocol handler and every tool's text
+  inputs; it must stay green when adding tools.
 
 ### Performance
 

@@ -99,6 +99,11 @@ jobs:
       - name: Unit tests with coverage
         run: pnpm coverage
 
+      # The MCP server is a separate bundle (vite.mcp.config.ts); build it and
+      # talk to it over stdio so a broken build or protocol regression fails here.
+      - name: Build and smoke-test the MCP server
+        run: pnpm mcp:build && pnpm mcp:smoke
+
       - name: Add coverage to job summary
         if: always()
         run: |
@@ -359,7 +364,7 @@ jobs:
 
           # Anything that affects the built app, unit/e2e tests, lint or types.
           # ci.yml is included so edits to the pipeline itself get a full run.
-          if grep -qE '^(src/|locales/|public/|scripts/|index\.html|package\.json|pnpm-lock\.yaml|pnpm-workspace\.yaml|\.npmrc|\.nvmrc|vite\.config\.ts|vitest\.setup\.ts|playwright\.config\.ts|uno\.config\.ts|tsconfig[^/]*\.json|eslint\.config\.mjs|\.github/workflows/ci\.yml)' <<<"$changed_files"; then
+          if grep -qE '^(src/|locales/|public/|scripts/|index\.html|package\.json|pnpm-lock\.yaml|pnpm-workspace\.yaml|\.npmrc|\.nvmrc|vite(\.mcp)?\.config\.ts|vitest\.setup\.ts|playwright\.config\.ts|uno\.config\.ts|tsconfig[^/]*\.json|eslint\.config\.mjs|\.github/workflows/ci\.yml)' <<<"$changed_files"; then
             emit app true
           else
             emit app false
