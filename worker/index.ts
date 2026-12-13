@@ -7,22 +7,14 @@
 // scribe.js work on the Cloudflare deployment, and keeps the OCR fetches under
 // connect-src 'self'.
 //
-// It also serves the remote MCP endpoint at /mcp (src/mcp, docs/mcp.md), bundled
-// by `pnpm mcp:build:worker`, which wrangler.toml runs as its build command.
-//
-// Routing is pinned in wrangler.toml via `run_worker_first`: /tesseract/*,
-// /scribe/* and /mcp reach this Worker first; everything else is served from
-// the asset store, with SPA fallback to index.html.
-
-import mcpWorker from 'it-tools-mcp-worker';
+// Routing is pinned in wrangler.toml via `run_worker_first`: /tesseract/* and
+// /scribe/* reach this Worker first and stream from R2; everything else is
+// served from the asset store, with SPA fallback to index.html.
 
 interface Env {
   ASSETS: Fetcher;
   OCR_ASSETS: R2Bucket;
-  MCP_RATE_LIMITER: RateLimit;
 }
-
-const MCP_PATH = '/mcp';
 
 // The assets sit under a version-pinned, content-stable path, so cache hard.
 const IMMUTABLE_CACHE = 'public, max-age=31536000, immutable';
@@ -31,10 +23,6 @@ const R2_PREFIXES = ['/tesseract/', '/scribe/'];
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
-
-    if (url.pathname === MCP_PATH) {
-      return mcpWorker.fetch(request, env);
-    }
 
     if (R2_PREFIXES.some(prefix => url.pathname.startsWith(prefix))) {
       return serveFromR2(url.pathname.replace(/^\/+/, ''), request, env);

@@ -3,37 +3,28 @@ import process from 'node:process';
 import { fileURLToPath, URL } from 'node:url';
 import { defineConfig } from 'vite';
 
-// Bundles the MCP server (src/mcp) into one self-contained file. Kept apart from
-// vite.config.ts: no Vue, no PWA, no browser polyfills.
-//   vite build -c vite.mcp.config.ts                -> local stdio server (Node)
-//   vite build -c vite.mcp.config.ts --mode worker  -> remote, information-only endpoint (Cloudflare Worker)
-export default defineConfig(({ mode }) => {
-  const isWorker = mode === 'worker';
-
-  return {
-    resolve: {
-      alias: [
-        { find: '@', replacement: fileURLToPath(new URL('./src', import.meta.url)) },
-      ],
-    },
-    define: {
-      'import.meta.env.PACKAGE_VERSION': JSON.stringify(process.env.npm_package_version),
-    },
-    ssr: {
+// Bundles the local MCP server (src/mcp) into one self-contained file. Kept apart
+// from vite.config.ts: no Vue, no PWA, no browser polyfills.
+export default defineConfig({
+  resolve: {
+    alias: [
+      { find: '@', replacement: fileURLToPath(new URL('./src', import.meta.url)) },
+    ],
+  },
+  define: {
+    'import.meta.env.PACKAGE_VERSION': JSON.stringify(process.env.npm_package_version),
+  },
+  ssr: {
     // Inline every dependency so the output runs without node_modules.
-      noExternal: true,
-      ...(isWorker ? { target: 'webworker' as const } : {}),
+    noExternal: true,
+  },
+  build: {
+    ssr: resolve(__dirname, 'src/mcp/main.ts'),
+    outDir: 'dist-mcp',
+    copyPublicDir: false,
+    minify: false,
+    rollupOptions: {
+      output: { entryFileNames: 'it-tools-mcp.mjs', inlineDynamicImports: true },
     },
-    build: {
-      ssr: resolve(__dirname, isWorker ? 'src/mcp/worker.ts' : 'src/mcp/main.ts'),
-      outDir: 'dist-mcp',
-      copyPublicDir: false,
-      // The two builds share the directory; neither removes the other's file.
-      emptyOutDir: false,
-      minify: false,
-      rollupOptions: {
-        output: { entryFileNames: isWorker ? 'it-tools-mcp-worker.mjs' : 'it-tools-mcp.mjs', inlineDynamicImports: true },
-      },
-    },
-  };
+  },
 });

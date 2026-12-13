@@ -6,14 +6,22 @@ A call runs the same service function as the matching page of the web app, so th
 server doubles as a way to exercise the tools' logic without a browser.
 
 **Tools run on your device, never on our server.** That is the whole point of
-IT-Tools, and the MCP server keeps it:
+IT-Tools, and there is deliberately no hosted MCP endpoint. Two ways to give an
+AI agent the tools, both off by default:
 
-- The **local server** (this page) speaks MCP over stdio. Your AI client starts
-  it on your own machine, and it runs the tools there.
-- The **remote endpoint** at `https://tools.thetech.network/mcp` is information
-  only: it finds tools and links to their pages, where they run in your
-  browser. It cannot run a tool and must not be sent your data; see [Remote
-  endpoint](#remote-endpoint).
+- The **local server** (this page) speaks MCP over stdio. You build it from this
+  repository and add it to your AI client, which starts it on your own machine
+  and runs the tools there. It is not published as a package and nothing
+  installs or starts it for you.
+- **WebMCP in the browser.** On the site's About page, a visitor can turn on
+  "Let AI agents in this browser use these tools". Where the browser supports
+  [WebMCP](https://github.com/webmachinelearning/webmcp), the page then offers
+  the same `search_tools` and `run_tool` to the browser's built-in agent, and
+  they run in that tab. See [WebMCP](#webmcp).
+
+For AI assistants that only read the site, it also publishes `/llms.txt` and
+`/llms-full.txt` and structured data on every tool page; see [AI-readable
+site](#ai-readable-site).
 
 ## Run it
 
@@ -66,13 +74,15 @@ errors are reserved for protocol mistakes (unknown method, malformed call).
   web app. Only its server core is imported (which brings `zod` and `ajv`);
   its HTTP pieces (`express`, `hono`, ...) are installed but not bundled.
 - **Thin server definition.** `src/mcp/server.ts` only declares what the server
-  offers: `createToolHandlers()` (the tool list and the `tools/call` handler,
-  transport-free and unit-tested directly) and `createMcpServer()`, which
-  registers them on the SDK's `Server`. A network transport would reuse both.
+  offers. `src/mcp/tool-handlers.ts` holds `createToolHandlers()` (the tool
+  list and the `tools/call` handler, transport-free, unit-tested directly, and
+  free of SDK imports so the browser can use it), and `createMcpServer()`
+  registers them on the SDK's `Server`.
 - **Opt-in catalog.** A tool is exposed only if it has a
   `src/tools/<tool>/<tool>.mcp.ts` file that is imported in `src/mcp/catalog.ts`.
 - **Separate bundle.** `vite.mcp.config.ts` builds `src/mcp/main.ts` into
-  `dist-mcp/`. The web app does not import any of it.
+  `dist-mcp/`. The web app only loads the catalog and the handlers, in their
+  own chunk, once a visitor turns WebMCP on; it never loads the SDK.
 
 ## Limits
 
@@ -164,64 +174,38 @@ file, image, camera and OCR tools.
 The local stdio server has no authentication, rate limiting or CPU budget,
 because its only client is the process that started it, and the SDK's stdio
 transport puts no limit on the size of one message (malformed lines are dropped
-without a reply). That is why it is never exposed on a network: the remote
-endpoint below runs none of these tools.
+without a reply). That is why it is never exposed on a network.
 
-## Remote endpoint
+## WebMCP
 
-`https://tools.thetech.network/mcp` is an MCP endpoint (Streamable HTTP,
-stateless) with one tool, `find_tool`. It searches all of the site's tools and
-returns each match's title, description and page URL. For tools the local
-server can also run, it lists their names as `local_mcp_tools`. The tool
-description and the server's instructions tell the client not to send user
-data, and point to this page for running tools locally.
+`src/ai/webmcp.ts` registers `search_tools` and `run_tool` with
+`document.modelContext.registerTool()` (or `navigator.modelContext` in early
+previews), from the same `createToolHandlers()` as the local server, so the same
+input and output limits apply. `src/ai/use-webmcp.ts` keeps the visitor's
+choice in local storage (`ai--webmcp-enabled`, default `false`), registers the
+tools while it is on, and aborts the registration's signal, which unregisters
+them, as soon as it is turned off. In a browser without the API nothing is
+registered and the About page says so. The tools run in the page: the browser
+passes the agent's arguments to `execute`, and nothing goes over the network.
 
-It **does not run tools**, by design: sending a user's JWT, JSON or secret to a
-server would break the promise that IT-Tools runs on the device. It doesn't
-just decline to run them. It can't: the directory (`src/mcp/directory.ts`) is
-built at build time from the tools' own `index.ts` files and `locales/en.yml`,
-read as plain text (`src/mcp/directory.data.ts`), so the endpoint's bundle
-contains no tool code. A `run_tool` call gets an error that points here.
+## AI-readable site
 
-How it is served: `src/mcp/directory-server.ts` defines the server,
-`src/mcp/http.ts` handles HTTP, and `src/mcp/worker.ts` wraps both as a
-Worker-shaped `fetch` handler. `pnpm mcp:build:worker` bundles that into
-`dist-mcp/it-tools-mcp-worker.mjs`. The **web app's Worker** (`worker/index.ts`,
-`wrangler.toml`) sends `/mcp` to it, so Cloudflare Workers Builds deploys it
-with the site. Only the Cloudflare deployment serves `/mcp`; Vercel, Netlify and
-Docker serve the web app only.
+- **`/llms.txt` and `/llms-full.txt`** ([llmstxt.org](https://llmstxt.org)):
+  every tool's title, page and description by category; the full file adds
+  keywords and the matching local MCP tool names. The `it-tools:llms-txt` plugin
+  in `vite.config.ts` builds them from the tools' source text
+  (`src/ai/tool-directory.ts`: `src/tools/index.ts`, each tool's `index.ts`,
+  `locales/en.yml`) and `src/ai/llms.ts`. Links are relative; set
+  `VITE_SITE_URL` at build time to make them absolute.
+- **Structured data**: each tool page carries schema.org `WebApplication`
+  JSON-LD (`src/ai/structured-data.ts`), plus its own description and Open
+  Graph title and description; the home page carries `WebSite`. Every page has a
+  canonical link and `og:url` for its own path (`App.vue`).
 
-```sh
-pnpm mcp:build:worker   # writes dist-mcp/it-tools-mcp-worker.mjs
-pnpm mcp:smoke:worker   # runs the site's Worker in workerd and checks /mcp
-pnpm cf:dev             # local site + endpoint at http://localhost:8787/mcp (after pnpm build)
-```
-
-Each request does very little work (a search over about a hundred short
-entries), so the endpoint needs no CPU budget. These limits still bound a
-caller:
-
-| Protection | Value | Where |
-| --- | --- | --- |
-| Requests per client | 60 per minute per IPv4 address or IPv6 /64, then `429` with `Retry-After` | `ratelimits` in `wrangler.toml`, `rateLimitKey` in `http.ts` |
-| No rate limiter available | `503` (fails closed: binding missing or erroring) | `http.ts` |
-| Request body | 16 kB, then `413` (checked while reading, not only from `Content-Length`) | `DEFAULT_MAX_BODY_BYTES` in `http.ts` |
-| Query | 200 characters; at most 10 results | `directory-server.ts` |
-| Messages per request | one; JSON-RPC batches are refused with `400` | `http.ts` |
-| Methods | `POST` only (`OPTIONS` for CORS); `GET`/`DELETE` answer `405` | `http.ts` |
-
-How it is checked: `src/mcp/directory.test.ts` checks that every site tool is
-listed once and that every local tool maps to one page. `src/mcp/http.test.ts`
-covers every row above with the SDK's own HTTP client and checks that
-`run_tool` is refused. `scripts/mcp-worker-smoke.mjs` (CI) runs the site's
-Worker in workerd with the production config and confirms the same, including
-a real `429` from the rate-limit binding. No authentication, by design: it
-serves only public information.
-
-History: until December 2026 the remote endpoint ran the whole catalog on a
-separate Worker, with a 1,000 ms CPU limit and a 20,000-character argument cap.
-It was never deployed. It was replaced by this information-only endpoint
-because running tools on a server is against what IT-Tools is for.
+History: until December 2026 there was a remote MCP endpoint, first meant to run
+the catalog on a Cloudflare Worker and then reduced to a tool directory. It was
+never deployed and was removed: running tools on a server is against what
+IT-Tools is for, and the pieces above serve the same need on the device.
 
 ## Add a tool to the catalog
 

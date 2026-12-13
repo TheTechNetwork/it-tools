@@ -106,12 +106,10 @@ jobs:
       - name: Build and smoke-test the MCP server
         run: pnpm mcp:build && pnpm mcp:smoke
 
-      # The remote MCP endpoint is served at /mcp by the web app's Cloudflare
-      # Worker (wrangler.toml). Run that Worker in the real Workers runtime
-      # (workerd via wrangler dev) so anything that only breaks there, and the
-      # request limits, fail here. Nothing is deployed.
-      - name: Build and smoke-test the MCP Worker
-        run: pnpm cf:typecheck && pnpm mcp:build:worker && pnpm mcp:smoke:worker
+      # The site's Cloudflare Worker (worker/index.ts) is type-checked apart from
+      # the app (worker/tsconfig.json), so check it here.
+      - name: Typecheck the Cloudflare Worker
+        run: pnpm cf:typecheck
 
       - name: Add coverage to job summary
         if: always()

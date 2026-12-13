@@ -5,24 +5,12 @@
 # it lets engines that refuse cross-origin assets (scribe.js) run here, and lets
 # the OCR tool avoid the cross-origin CDN the other platforms use.
 #
-# It also serves the remote MCP endpoint at /mcp (docs/mcp.md). That endpoint is
-# information only: it finds tools and links to their pages, and never runs a
-# tool, so no user data is sent to it.
-#
 # CI/deploy: Cloudflare Workers Builds (Git integration) runs `pnpm install &&
-# pnpm build` to produce dist/, then `wrangler deploy` reads this file (and runs
-# the [build] command below first). Locally: `pnpm cf:dev` (preview) and
-# `pnpm cf:deploy`.
+# pnpm build` to produce dist/, then `wrangler deploy` reads this file. Locally:
+# `pnpm cf:dev` (preview) and `pnpm cf:deploy`.
 name = "it-tools"
 main = "worker/index.ts"
 compatibility_date = "2026-07-01"
-# Bundles the MCP endpoint (src/mcp) into dist-mcp/ before wrangler bundles the
-# Worker; the alias points worker/index.ts's import at that file.
-[build]
-command = "pnpm mcp:build:worker"
-
-[alias]
-"it-tools-mcp-worker" = "./dist-mcp/it-tools-mcp-worker.mjs"
 
 # Built SPA (Vite output). Unknown routes fall back to index.html for
 # client-side routing. The Worker runs first only for the R2-backed prefixes;
@@ -32,7 +20,7 @@ command = "pnpm mcp:build:worker"
 directory = "./dist"
 binding = "ASSETS"
 not_found_handling = "single-page-application"
-run_worker_first = [ "/tesseract/*", "/scribe/*", "/mcp" ]
+run_worker_first = [ "/tesseract/*", "/scribe/*" ]
 
 # R2 bucket holding the Tesseract OCR engine + language data (and future
 # scribe.js assets), uploaded by the ocr-assets workflow under
@@ -40,17 +28,6 @@ run_worker_first = [ "/tesseract/*", "/scribe/*", "/mcp" ]
 [[r2_buckets]]
 binding = "OCR_ASSETS"
 bucket_name = "thetechnetwork-assets"
-
-# Per-client request budget for /mcp (per IPv4 address / IPv6 /64, per
-# Cloudflare location, approximate). The endpoint answers 429 above it and 503
-# if this binding is missing.
-[[ratelimits]]
-name = "MCP_RATE_LIMITER"
-namespace_id = "2001"
-
-  [ratelimits.simple]
-  limit = 60
-  period = 60
 
 # Production custom domain. Cloudflare provisions the route to this Worker.
 # Adjust / add entries here to change the domain(s).

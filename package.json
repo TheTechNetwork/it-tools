@@ -37,8 +37,6 @@
     "cf:typecheck": "tsc -p worker/tsconfig.json",
     "mcp:build": "env -u npm_config_verify_deps_before_run -u npm_config_npm_globalconfig -u npm_config__jsr_registry vite build -c vite.mcp.config.ts",
     "mcp:smoke": "node scripts/mcp-smoke.mjs",
-    "mcp:build:worker": "env -u npm_config_verify_deps_before_run -u npm_config_npm_globalconfig -u npm_config__jsr_registry vite build -c vite.mcp.config.ts --mode worker",
-    "mcp:smoke:worker": "node scripts/mcp-worker-smoke.mjs",
     "script:create:tool": "node scripts/create-tool.mjs",
     "script:ocr:assets": "node scripts/prepare-tesseract.mjs",
     "script:ocr:sync": "node scripts/sync-ocr-assets.mjs",

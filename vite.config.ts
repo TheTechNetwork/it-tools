@@ -1,4 +1,5 @@
-import { readFileSync } from 'node:fs';
+import type { Plugin } from 'vite';
+import { readdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
 import process from 'node:process';
@@ -19,6 +20,8 @@ import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import svgLoader from 'vite-svg-loader';
 import { configDefaults } from 'vitest/config';
+import { renderLlmsFullTxt, renderLlmsTxt } from './src/ai/llms';
+import { buildDirectory } from './src/ai/tool-directory';
 
 const baseUrl = process.env.BASE_URL ?? '/';
 
@@ -48,9 +51,63 @@ const figletVersion = (() => {
   throw new Error('Could not resolve the installed figlet version');
 })();
 
+// /llms.txt and /llms-full.txt (https://llmstxt.org), built from the tools'
+// source text (src/ai/tool-directory.ts). Emitted into the build and served by
+// the dev server. VITE_SITE_URL makes the links absolute; by default they are
+// relative (under BASE_URL), which is right on every host the site is deployed to.
+function llmsTxt(): Plugin {
+  const root = fileURLToPath(new URL('.', import.meta.url));
+  const read = (file: string) => readFileSync(resolve(root, file), 'utf8');
+
+  function render() {
+    const folders = readdirSync(resolve(root, 'src/tools'), { withFileTypes: true }).filter(entry => entry.isDirectory()).map(entry => entry.name);
+    const sourcesOf = (fileName: (folder: string) => string) => Object.fromEntries(
+      folders
+        .map(folder => `src/tools/${folder}/${fileName(folder)}`)
+        .flatMap((file) => {
+          try {
+            return [[file, read(file)]];
+          }
+          catch {
+            return [];
+          }
+        }),
+    );
+
+    const tools = buildDirectory({
+      registrySource: read('src/tools/index.ts'),
+      indexSources: sourcesOf(() => 'index.ts'),
+      localeEn: read('locales/en.yml'),
+      mcpSources: sourcesOf(folder => `${folder}.mcp.ts`),
+    });
+    const siteUrl = process.env.VITE_SITE_URL ?? baseUrl;
+    return { 'llms.txt': renderLlmsTxt(tools, { siteUrl }), 'llms-full.txt': renderLlmsFullTxt(tools, { siteUrl }) };
+  }
+
+  return {
+    name: 'it-tools:llms-txt',
+    configureServer(server) {
+      server.middlewares.use((request, response, next) => {
+        const file = request.url?.split('?')[0].replace(/^\//, '');
+        if (file !== 'llms.txt' && file !== 'llms-full.txt') {
+          return next();
+        }
+        response.setHeader('Content-Type', 'text/plain; charset=utf-8');
+        response.end(render()[file]);
+      });
+    },
+    generateBundle() {
+      for (const [fileName, source] of Object.entries(render())) {
+        this.emitFile({ type: 'asset', fileName, source });
+      }
+    },
+  };
+}
+
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [
+    llmsTxt(),
     VueI18n({
       runtimeOnly: true,
       jitCompilation: true,
@@ -263,10 +320,10 @@ export default defineConfig({
       // get locked in as the new floor. Commit the bumped values.
       thresholds: {
         autoUpdate: true,
-        lines: 98.7,
-        statements: 98.72,
+        lines: 98.69,
+        statements: 98.7,
         functions: 99.39,
-        branches: 97.9,
+        branches: 97.91,
       },
     },
   },

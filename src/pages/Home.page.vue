@@ -6,11 +6,18 @@ import { VueDraggable } from 'vue-draggable-plus';
 import ColoredCard from '../components/ColoredCard.vue';
 import ToolCard from '../components/ToolCard.vue';
 import { useToolStore } from '@/tools/tools.store';
+import { toJsonLd, websiteStructuredData } from '@/ai/structured-data';
 import { config } from '@/config';
 
 const toolStore = useToolStore();
 
-useHead({ title: 'IT Tools - Handy online tools for developers' });
+useHead({
+  title: 'IT Tools - Handy online tools for developers',
+  script: [{
+    type: 'application/ld+json' as const,
+    innerHTML: toJsonLd(websiteStructuredData({ url: window.location.href, description: 'Free online tools for developers. Every tool runs in your browser; your input is never sent to a server.' })),
+  }],
+});
 const { t } = useI18n();
 
 // Local, reorderable copy backing the drag-and-drop v-model; kept in sync with
