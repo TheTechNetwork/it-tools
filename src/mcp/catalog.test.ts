@@ -104,6 +104,17 @@ const calls: [string, Record<string, unknown>, string | ((text: string) => void 
     expect(text).toMatch(/^data:image\/svg\+xml;base64,/);
     expect(atob(text.split(',')[1])).toContain('viewBox="0 0 10 20">');
   }],
+  ['diff_json', { left: '{ name: "a", tags: ["x", "y"] }', right: '{"tags": ["x"], "name": "b"}' }, text => expect(JSON.parse(text)).toEqual([
+    { path: '$.name', status: 'updated', oldValue: 'a', value: 'b' },
+    { path: '$.tags[1]', status: 'removed', oldValue: 'y' },
+  ])],
+  ['diff_json', { left: '[1, 2]', right: '[1, 2]' }, '[]'],
+  ['generate_meta_tags', { tags: '{"title": "A \\"quoted\\" page", "type": "website", "image": ["a.png", "b.png"], "twitter:card": "summary"}' }, (text) => {
+    expect(text).toContain('<meta property="og:title" content="A &quot;quoted&quot; page" />');
+    expect(text).toContain('<meta property="og:image" content="b.png" />');
+    expect(text).toContain('<meta name="twitter:card" content="summary" />');
+    expect(text).toContain('<meta name="twitter:title" content="A &quot;quoted&quot; page" />');
+  }],
   ['escape_html', { text: '<a href="x">&</a>' }, '&lt;a href=&quot;x&quot;&gt;&amp;&lt;/a&gt;'],
   ['unescape_html', { text: '&lt;b&gt; &amp;amp; &nbsp;' }, '<b> &amp; &nbsp;'],
   ['ipv4_subnet_info', { cidr: '192.168.1.17/24' }, text => expect(JSON.parse(text)).toEqual({
@@ -326,6 +337,12 @@ describe('mcp catalog', () => {
     ['obfuscate_string', { text: 'x', keepFirst: -1 }],
     ['generate_svg_placeholder', { width: 0 }],
     ['generate_svg_placeholder', { text: 'x'.repeat(201) }],
+    ['diff_json', { left: '{', right: '{}' }],
+    ['diff_json', { left: '[]', right: `${'['.repeat(101)}${']'.repeat(101)}` }],
+    ['generate_meta_tags', { tags: '[1]' }],
+    ['generate_meta_tags', { tags: '{"a": {"b": 1}}' }],
+    ['generate_meta_tags', { tags: '{"title": ""}' }],
+    ['generate_meta_tags', { tags: 'nope' }],
     ['compute_chmod', { owner: 'abc' }],
     ['check_color_contrast', { foreground: 'nope', background: 'white' }],
     ['describe_cron', { expression: '@daily' }],

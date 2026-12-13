@@ -153,3 +153,59 @@ function getStatus(value: unknown, newValue: unknown): DifferenceStatus {
 
   return 'updated';
 }
+
+export interface JsonChange {
+  // JSONPath of the changed value, e.g. $.users[0].name or $["a key"].
+  path: string;
+  status: 'added' | 'removed' | 'updated';
+  oldValue?: unknown;
+  value?: unknown;
+}
+
+function childPath(path: string, key: string | number): string {
+  if (typeof key === 'number') {
+    return `${path}[${key}]`;
+  }
+  return /^[A-Z_$][\w$]*$/i.test(key) ? `${path}.${key}` : `${path}[${JSON.stringify(key)}]`;
+}
+
+// The changes between two JSON values as a flat list: one entry for each value
+// that was added, removed, or replaced, and none for what is unchanged.
+export function listJsonChanges(left: unknown, right: unknown): JsonChange[] {
+  const changes: JsonChange[] = [];
+
+  const walk = (node: Difference, path: string) => {
+    if (node.status === 'unchanged') {
+      return;
+    }
+    if (node.status === 'children-updated') {
+      // Only an array or an object gets this status, and both have children.
+      (node as Exclude<Difference, { type: 'value' }>).children.forEach(child => walk(child, childPath(path, child.key)));
+      return;
+    }
+    changes.push({
+      path,
+      status: node.status,
+      ...(node.status !== 'added' && { oldValue: node.oldValue }),
+      ...(node.status !== 'removed' && { value: node.value }),
+    });
+  };
+
+  walk(diff(left, right, { onlyShowDifferences: true }), '$');
+  return changes;
+}
+
+// Nesting depth of a JSON value: 0 for a scalar, 1 for a flat array or object.
+export function jsonDepth(value: unknown): number {
+  let max = 0;
+  const stack: [unknown, number][] = [[value, 0]];
+  while (stack.length > 0) {
+    const [node, depth] = stack.pop()!;
+    if (isObject(node)) {
+      const next = depth + 1;
+      max = Math.max(max, next);
+      Object.values(node).forEach(child => stack.push([child, next]));
+    }
+  }
+  return max;
+}
