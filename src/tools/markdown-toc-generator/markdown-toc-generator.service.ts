@@ -48,7 +48,7 @@ function parseHeadings(markdown: string): Heading[] {
 
     const level = match[1].length;
     // Strip an optional closing sequence of hashes ("## Title ##").
-    const text = match[2].replace(/\s+#+\s*$/, '').trim();
+    const text = stripClosingHashes(match[2].trimEnd()).trim();
 
     let slug = slugify(text);
     // GitHub disambiguates duplicate slugs with -1, -2, ...
@@ -85,4 +85,19 @@ export function generateToc(markdown: string, options: TocOptions = {}): string 
       return `${indent.repeat(depth)}${marker} [${heading.text}](#${heading.slug})`;
     })
     .join('\n');
+}
+
+// Removes an optional closing sequence of hashes ("Title ##" -> "Title"): one
+// or more '#' at the end, preceded by whitespace. A loop instead of a regex
+// such as /\s+#+\s*$/, which backtracks quadratically on a long run of
+// whitespace that is not followed by '#'.
+export function stripClosingHashes(text: string): string {
+  let end = text.length;
+  while (end > 0 && text[end - 1] === '#') {
+    end--;
+  }
+  if (end === text.length || end === 0 || !/\s/.test(text[end - 1])) {
+    return text;
+  }
+  return text.slice(0, end);
 }

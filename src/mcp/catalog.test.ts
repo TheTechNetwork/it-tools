@@ -109,6 +109,10 @@ const calls: [string, Record<string, unknown>, string | ((text: string) => void 
     { path: '$.tags[1]', status: 'removed', oldValue: 'y' },
   ])],
   ['diff_json', { left: '[1, 2]', right: '[1, 2]' }, '[]'],
+  ['format_xml', { xml: '<?xml version="1.0"?><!DOCTYPE a><!-- c > d --><a x="1>2" y=\'3\'><b/><![CDATA[<c>]]></a>' }, (text) => {
+    expect(text).toMatch(/<a x="1&gt;2|<a x="1>2"/);
+    expect(text).toContain('<![CDATA[<c>]]>');
+  }],
   ['generate_meta_tags', { tags: '{"title": "A \\"quoted\\" page", "type": "website", "image": ["a.png", "b.png"], "twitter:card": "summary"}' }, (text) => {
     expect(text).toContain('<meta property="og:title" content="A &quot;quoted&quot; page" />');
     expect(text).toContain('<meta property="og:image" content="b.png" />');
@@ -380,6 +384,19 @@ describe('mcp catalog', () => {
     ['generate_bip39_mnemonic', { entropy: 'zz' }],
     ['bip39_mnemonic_to_entropy', { mnemonic: 'abandon abandon' }],
     ['generate_totp', { secret: 'not base32!' }],
+    // Short inputs that describe a huge result or a lot of work (work budgets).
+    ['query_jsonpath', { json: `${'['.repeat(1000)}${']'.repeat(1000)}`, path: '$..*..*..*' }],
+    ['csv_to_json', { csv: `${'a,'.repeat(4000)}a${'\nx'.repeat(5000)}` }],
+    ['json_to_xml', { json: `{"${'k'.repeat(10_000)}": [${'0,'.repeat(4000)}0]}` }],
+    ['json_to_xml', { json: `{"a":${'{"a":'.repeat(100)}1${'}'.repeat(101)}` }],
+    ['yaml_to_json', { yaml: `${'['.repeat(101)}${']'.repeat(101)}` }],
+    ['yaml_to_json', { yaml: `- &a [${'0, '.repeat(3000)}0]\n${'- *a\n'.repeat(11)}` }],
+    ['sort_json_keys', { json: `${'['.repeat(101)}${']'.repeat(101)}`, indent: 8 }],
+    ['decode_jwt', { jwt: `eyJhbGciOiJub25lIn0.${btoa(`{"a":${'['.repeat(200)}${']'.repeat(200)}}`).replace(/=+$/, '')}.` }],
+    ['json_to_typescript', { json: `[${'{},'.repeat(500)}{}]` }],
+    ['format_xml', { xml: `${'<a>'.repeat(101)}${'</a>'.repeat(101)}` }],
+    ['format_xml', { xml: `${'<a>'.repeat(100)}${'<b/>'.repeat(4000)}${'</a>'.repeat(100)}`, indent: 8 }],
+    ['format_xml', { xml: '<a><!-- never closed' }],
   ])('%s %j fails cleanly', async (name, args) => {
     const { text, isError } = await run(name, args);
     expect(isError).toBe(true);

@@ -19,7 +19,8 @@ export function isValidXML(rawXml: string): boolean {
   }
 
   try {
-    xmlFormat(cleanedRawXml);
+    // Without indentation: only whether it parses matters here.
+    xmlFormat(cleanedRawXml, { indentation: '', lineSeparator: '' });
     // The formatter is lenient (it accepts "<a><b></a>"), so well-formedness is
     // checked with a strict parser as well. Neither reports an element that
     // is still open when the input ends ("<a><b></b>").

@@ -1,4 +1,5 @@
 import type { McpTool } from '@/mcp/mcp.types';
+import { MAX_OUTPUT_LENGTH } from '@/mcp/bounds';
 import { convertCsvToJson } from './csv-to-json.service';
 
 const delimiters = { comma: ',', semicolon: ';', tab: '\t', pipe: '|' } as const;
@@ -18,6 +19,6 @@ export const mcpTools: McpTool[] = [
       required: ['csv'],
     },
     run: ({ csv, delimiter, header }: { csv: string; delimiter: keyof typeof delimiters; header: boolean }) =>
-      convertCsvToJson(csv, { delimiter: delimiters[delimiter], header }),
+      convertCsvToJson(csv, { delimiter: delimiters[delimiter], header, maxOutputLength: MAX_OUTPUT_LENGTH }),
   },
 ];

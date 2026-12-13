@@ -34,6 +34,15 @@ type Selector
 
 interface Step { recursive: boolean; selector: Selector }
 
+// Each recursive descent ('..') visits every node below every current match,
+// so chaining them multiplies the number of matches. Evaluation stops once a
+// step holds more nodes than this.
+export const MAX_JSONPATH_NODES = 100_000;
+
+function tooManyNodes(): never {
+  throw new RangeError(`The JSONPath expression matches more than ${MAX_JSONPATH_NODES} nodes at one step. Use a narrower expression.`);
+}
+
 export function evaluateJsonPath({ path, json }: { path: string; json: Json }): Json[] {
   const steps = parsePath(path);
 
@@ -46,6 +55,9 @@ export function evaluateJsonPath({ path, json }: { path: string; json: Json }): 
       const targets = step.recursive ? gatherDescendants(node) : [node];
       for (const target of targets) {
         applySelector(step.selector, target, json, next);
+        if (next.length > MAX_JSONPATH_NODES) {
+          tooManyNodes();
+        }
       }
     }
 
@@ -55,17 +67,20 @@ export function evaluateJsonPath({ path, json }: { path: string; json: Json }): 
   return current;
 }
 
+// The node and everything below it, in document order, without recursion.
 function gatherDescendants(node: Json): Json[] {
-  const result: Json[] = [node];
+  const result: Json[] = [];
+  const stack: Json[] = [node];
 
-  if (Array.isArray(node)) {
-    for (const item of node) {
-      result.push(...gatherDescendants(item));
+  while (stack.length > 0) {
+    const item = stack.pop();
+    result.push(item);
+    if (result.length > MAX_JSONPATH_NODES) {
+      tooManyNodes();
     }
-  }
-  else if (isPlainObject(node)) {
-    for (const value of Object.values(node)) {
-      result.push(...gatherDescendants(value));
+    const children = Array.isArray(item) ? item : isPlainObject(item) ? Object.values(item) : [];
+    for (let index = children.length - 1; index >= 0; index--) {
+      stack.push(children[index]);
     }
   }
 
