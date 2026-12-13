@@ -5,7 +5,7 @@ import { createToolHandlers } from './server';
 
 const handlers = createToolHandlers({ tools: mcpCatalog });
 
-// Set MCP_ENDPOINT (e.g. http://localhost:8787/mcp from `pnpm cf:mcp:dev`) to
+// Set MCP_ENDPOINT (e.g. http://localhost:8787/mcp from `pnpm cf:dev`) to
 // run the same cases against a live remote endpoint instead of in-process.
 // That is how the catalog is checked on the Workers runtime; see docs/mcp.md.
 const endpoint = process.env.MCP_ENDPOINT;

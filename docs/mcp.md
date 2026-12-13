@@ -5,10 +5,10 @@ that exposes a growing set of its tools to AI assistants and other MCP clients.
 A call runs the same service function as the matching page of the web app, so the
 server doubles as a way to exercise the tools' logic without a browser.
 
-**Status: local only.** The server speaks MCP over stdio and is started by the
-client on your own machine. A remote endpoint (a Cloudflare Worker with a CPU
-budget and rate limiting) is built and tested in this repository but **not
-deployed**; see [Remote endpoint](#remote-endpoint-built-not-deployed).
+**Two ways to use it.** Locally, the server speaks MCP over stdio and is started
+by the client on your own machine. Remotely, the same catalog is served at
+`https://tools.thetech.network/mcp` by the web app's Cloudflare Worker, with a
+CPU budget and rate limiting; see [Remote endpoint](#remote-endpoint).
 
 ## Run it
 
@@ -162,20 +162,27 @@ transport puts no limit on the size of one message (malformed lines are dropped
 without a reply). The remote endpoint below closes each of those for network
 use.
 
-## Remote endpoint (built, not deployed)
+## Remote endpoint
 
 `src/mcp/http.ts` serves the same catalog over MCP's Streamable HTTP transport,
-and `src/mcp/worker.ts` wraps it as a Cloudflare Worker (`wrangler.mcp.toml`).
-It is a **separate Worker** from the one that serves the web app, so its CPU
-limit, rate limit, bundle and failures are its own; its route
-(`tools.thetech.network/mcp`) takes precedence over the web app's custom domain
-for that one path.
+and `src/mcp/worker.ts` wraps it as a Worker-shaped `fetch` handler. `pnpm
+mcp:build:worker` bundles that into `dist-mcp/it-tools-mcp-worker.mjs`, and the
+**web app's Worker** (`worker/index.ts`, `wrangler.toml`) sends `/mcp` to it:
+`wrangler.toml` runs that build as its `[build]` command and aliases the import
+to the bundle. So Cloudflare Workers Builds deploys the endpoint together with
+the site on every merge to `main`. Only the Cloudflare deployment serves `/mcp`;
+the Vercel, Netlify and Docker deployments serve the web app only.
+
+It used to be a separate Worker (`wrangler.mcp.toml`, deployed by hand). It was
+merged into the site's Worker in December 2026 so that it ships with the site
+through Workers Builds. The CPU limit now applies to the whole Worker, which is
+harmless: the site's other Worker paths only stream files from R2, and static
+assets are served before the Worker runs.
 
 ```sh
 pnpm mcp:build:worker   # writes dist-mcp/it-tools-mcp-worker.mjs
-pnpm mcp:smoke:worker   # runs it in the Workers runtime (workerd) and checks calls + limits
-pnpm cf:mcp:dev         # local endpoint at http://localhost:8787/mcp
-pnpm cf:mcp:deploy      # deploys it - only on the maintainer's go-ahead
+pnpm mcp:smoke:worker   # runs the site's Worker in workerd and checks /mcp calls + limits
+pnpm cf:dev             # local site + endpoint at http://localhost:8787/mcp (after pnpm build)
 ```
 
 The endpoint is public and stateless: no sessions, no cookies, no credentials,
@@ -183,8 +190,8 @@ no logging, nothing stored. What bounds a caller:
 
 | Protection | Value | Where |
 | --- | --- | --- |
-| CPU per request | 1,000 ms, enforced by the platform (the request is killed, error 1102) | `limits.cpu_ms` in `wrangler.mcp.toml` |
-| Requests per client | 60 per minute per IPv4 address or IPv6 /64, then `429` with `Retry-After` | `ratelimits` in `wrangler.mcp.toml`, `rateLimitKey` in `http.ts` |
+| CPU per request | 1,000 ms, enforced by the platform (the request is killed, error 1102) | `limits.cpu_ms` in `wrangler.toml` |
+| Requests per client | 60 per minute per IPv4 address or IPv6 /64, then `429` with `Retry-After` | `ratelimits` in `wrangler.toml`, `rateLimitKey` in `http.ts` |
 | No rate limiter available | `503` (fails closed: binding missing or erroring) | `http.ts` |
 | Request body | 256 kB, then `413` (checked while reading, not only from `Content-Length`) | `DEFAULT_MAX_BODY_BYTES` in `http.ts` |
 | String arguments | 20,000 characters | `REMOTE_MAX_STRING_LENGTH` in `http.ts` |
@@ -197,7 +204,7 @@ at the remote limits is about a quarter of the budget.
 
 How it was checked: `src/mcp/http.test.ts` covers every row above except the CPU
 limit and drives the endpoint with the SDK's own HTTP client;
-`scripts/mcp-worker-smoke.mjs` (CI) runs the built Worker in workerd with the
+`scripts/mcp-worker-smoke.mjs` (CI) runs the site's Worker in workerd with the
 production config and confirms tool calls, the size and batch limits and a real
 `429` from the rate-limit binding. The whole catalog test suite also passes
 against the Worker: `MCP_ENDPOINT=http://localhost:8787/mcp pnpm exec vitest run
@@ -206,21 +213,21 @@ first). That run is what found that the default build of the hashing library
 compiles WebAssembly at runtime, which Workers forbid; the Worker bundle uses
 its pure-JS build instead (`vite.mcp.config.ts`).
 
-Before going live:
+Operating notes:
 
 - **Workers Paid plan.** `limits.cpu_ms` needs it; the Free plan has a fixed
   10 ms CPU budget, which is too little for the larger inputs.
 - **The CPU limit is not enforced by local tooling**, so it has not been seen
-  to trigger. After the first deploy, send a slow call with the limit
-  temporarily lowered and confirm error 1102.
+  to trigger. To confirm it, send a slow call with the limit temporarily
+  lowered and check for error 1102.
 - **Rate limits are approximate and per Cloudflare location** (that is how the
   binding works). For a strict or global cap, add a WAF rate limiting rule on
   the route as well.
 - **No authentication, by design**: the tools are pure functions and hold no
   data. Do not add a tool that reads anything private without adding auth
   first.
-- The deploy itself is manual (`pnpm cf:mcp:deploy`); nothing in CI or Workers
-  Builds deploys this Worker.
+- **It ships with the site.** Every merge to `main` deploys it, so a change to
+  `src/mcp` must pass the worker smoke test in CI like any other site change.
 
 ## Add a tool to the catalog
 

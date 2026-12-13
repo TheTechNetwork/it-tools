@@ -1,11 +1,13 @@
 // Smoke test for the remote MCP endpoint (dist-mcp/it-tools-mcp-worker.mjs):
-// runs it in the real Workers runtime (workerd, through `wrangler dev`) with the
-// production wrangler.mcp.toml and checks tool calls and the request limits.
+// runs the web app's Worker, which serves /mcp, in the real Workers runtime
+// (workerd, through `wrangler dev`) with the production wrangler.toml and checks
+// tool calls and the request limits.
 // This is what catches things that only break on Workers (runtime WebAssembly
 // compilation, Node-only APIs). Run with `pnpm mcp:smoke:worker` after
 // `pnpm mcp:build:worker`. Note: the CPU limit is not enforced locally.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
+import { mkdirSync } from 'node:fs';
 import process from 'node:process';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
@@ -16,8 +18,12 @@ const endpoint = `http://127.0.0.1:${port}/mcp`;
 const root = fileURLToPath(new URL('..', import.meta.url));
 const headers = { 'content-type': 'application/json', 'accept': 'application/json, text/event-stream' };
 
+// wrangler.toml serves dist/ as static assets; the CI job that runs this test
+// does not build the app, so make sure the directory exists (empty is fine).
+mkdirSync(new URL('../dist', import.meta.url), { recursive: true });
+
 // Its own process group, so the workerd child goes away with wrangler.
-const wrangler = spawn('pnpm', [...wranglerCommand, 'dev', '-c', 'wrangler.mcp.toml', '--port', String(port), '--ip', '127.0.0.1'], {
+const wrangler = spawn('pnpm', [...wranglerCommand, 'dev', '--port', String(port), '--ip', '127.0.0.1'], {
   cwd: root,
   detached: true,
   stdio: ['ignore', 'pipe', 'pipe'],
@@ -60,8 +66,6 @@ async function waitUntilReady() {
 let failed = false;
 try {
   await waitUntilReady();
-
-  assert.equal((await fetch(`http://127.0.0.1:${port}/`)).status, 404);
 
   const init = await (await post({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'mcp-worker-smoke', version: '0' } } })).json();
   assert.equal(init.result.serverInfo.name, 'it-tools');

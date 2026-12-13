@@ -1066,7 +1066,8 @@ const value = useVModel(props, 'value', emit);
   + `worker/index.ts`), not Pages. It serves the built SPA from the static-assets
   binding (`public/_headers` applies, same as before) and, via an R2 binding
   (`OCR_ASSETS` → the `thetechnetwork-assets` bucket), serves the OCR assets
-  **same-origin** under `/tesseract/*` (and the reserved `/scribe/*`). Same-origin
+  **same-origin** under `/tesseract/*` (and the reserved `/scribe/*`). It also
+  serves the remote MCP endpoint at `/mcp` (see "MCP server" below). Same-origin
   serving is what lets same-origin-only OCR engines (scribe.js) run on Cloudflare;
   Vercel/Netlify instead fetch those assets from the cross-origin CDN
   `assets.thetech.network`. Deploy runs via Cloudflare Workers Builds (`pnpm
@@ -1119,11 +1120,14 @@ front ends over the same catalog:
 
 - **Local (stdio)** - `main.ts`; `pnpm mcp:build` -> `dist-mcp/it-tools-mcp.mjs`,
   `pnpm mcp:smoke` to check it.
-- **Remote (Streamable HTTP)** - `http.ts` + `worker.ts`, a **separate
-  Cloudflare Worker** (`wrangler.mcp.toml`, not the web app's `wrangler.toml`);
-  `pnpm mcp:build:worker` -> `dist-mcp/it-tools-mcp-worker.mjs`,
-  `pnpm mcp:smoke:worker` runs it in workerd. **Built and tested, not deployed**:
-  `pnpm cf:mcp:deploy` is manual and needs the maintainer's go-ahead.
+- **Remote (Streamable HTTP)** - `http.ts` + `worker.ts`, served at **`/mcp`
+  by the web app's Worker** (`worker/index.ts`, `wrangler.toml`; the separate
+  `wrangler.mcp.toml` Worker is gone). `pnpm mcp:build:worker` ->
+  `dist-mcp/it-tools-mcp-worker.mjs`, which `wrangler.toml` builds (`[build]
+  command`) and aliases (`it-tools-mcp-worker`). `pnpm mcp:smoke:worker` runs
+  the site's Worker in workerd. **Live**: Workers Builds deploys it with the
+  site on every merge to `main` (Cloudflare only; Vercel/Netlify/Docker do not
+  serve `/mcp`).
 
 The **checks** CI job builds and smoke-tests both. The rules that matter when
 touching it:
@@ -1151,14 +1155,14 @@ touching it:
   repeated keys, aliases), check the parsed value with `src/mcp/bounds.ts`
   before building it: the output cap in `server.ts` only runs on the finished
   result.
-- **Remote limits live in `http.ts` and `wrangler.mcp.toml`**: platform CPU
+- **Remote limits live in `http.ts` and `wrangler.toml`**: platform CPU
   limit per request, per-client rate limit (fails closed without the binding),
   body size cap, no batches, POST only. Do not loosen one without re-measuring;
   `http.test.ts` and the worker smoke test cover them.
 - **Must run on Workers**: no runtime WebAssembly compilation, no `eval`/`new
   Function`, no Node-only APIs beyond what `nodejs_compat` offers. The worker
   smoke test and `MCP_ENDPOINT=... vitest run src/mcp/catalog.test.ts` (against
-  `pnpm cf:mcp:dev`) are how to check a new tool there.
+  `pnpm cf:dev`) are how to check a new tool there.
 - `src/mcp/fuzz.test.ts` fuzzes the call handler and every tool's text inputs;
   it must stay green when adding tools.
 

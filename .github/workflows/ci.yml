@@ -106,12 +106,12 @@ jobs:
       - name: Build and smoke-test the MCP server
         run: pnpm mcp:build && pnpm mcp:smoke
 
-      # The remote MCP endpoint is a Cloudflare Worker (wrangler.mcp.toml). Run
-      # the built bundle in the real Workers runtime (workerd via wrangler dev)
-      # so anything that only breaks there, and the request limits, fail here.
-      # Nothing is deployed.
+      # The remote MCP endpoint is served at /mcp by the web app's Cloudflare
+      # Worker (wrangler.toml). Run that Worker in the real Workers runtime
+      # (workerd via wrangler dev) so anything that only breaks there, and the
+      # request limits, fail here. Nothing is deployed.
       - name: Build and smoke-test the MCP Worker
-        run: pnpm mcp:build:worker && pnpm mcp:smoke:worker
+        run: pnpm cf:typecheck && pnpm mcp:build:worker && pnpm mcp:smoke:worker
 
       - name: Add coverage to job summary
         if: always()
@@ -380,7 +380,7 @@ jobs:
 
           # Anything that affects the built app, unit/e2e tests, lint or types.
           # ci.yml is included so edits to the pipeline itself get a full run.
-          if grep -qE '^(src/|locales/|public/|scripts/|index\.html|package\.json|pnpm-lock\.yaml|pnpm-workspace\.yaml|\.npmrc|\.nvmrc|vite(\.mcp)?\.config\.ts|wrangler\.mcp\.toml|vitest\.setup\.ts|playwright\.config\.ts|uno\.config\.ts|tsconfig[^/]*\.json|eslint\.config\.mjs|\.github/workflows/ci\.yml)' <<<"$changed_files"; then
+          if grep -qE '^(src/|locales/|public/|scripts/|index\.html|package\.json|pnpm-lock\.yaml|pnpm-workspace\.yaml|\.npmrc|\.nvmrc|vite(\.mcp)?\.config\.ts|wrangler\.toml|worker/|vitest\.setup\.ts|playwright\.config\.ts|uno\.config\.ts|tsconfig[^/]*\.json|eslint\.config\.mjs|\.github/workflows/ci\.yml)' <<<"$changed_files"; then
             emit app true
           else
             emit app false
