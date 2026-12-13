@@ -62,4 +62,12 @@ describe('meta-tag-generator', () => {
       expect(generateMetaTags({})).toBe('');
     });
   });
+
+  describe('escaping', () => {
+    it('escapes quotes and markup in values so each tag stays valid', () => {
+      const html = generateMetaTags({ title: 'Say "hi" <b>&</b>' });
+
+      expect(html).toContain('<meta property="og:title" content="Say &quot;hi&quot; &lt;b&gt;&amp;&lt;/b&gt;" />');
+    });
+  });
 });

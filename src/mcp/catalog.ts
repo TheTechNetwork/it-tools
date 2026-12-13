@@ -24,6 +24,7 @@ import { mcpTools as ipv4AddressConverter } from '@/tools/ipv4-address-converter
 import { mcpTools as ipv4RangeExpander } from '@/tools/ipv4-range-expander/ipv4-range-expander.mcp';
 import { mcpTools as ipv4SubnetCalculator } from '@/tools/ipv4-subnet-calculator/ipv4-subnet-calculator.mcp';
 import { mcpTools as ipv6UlaGenerator } from '@/tools/ipv6-ula-generator/ipv6-ula-generator.mcp';
+import { mcpTools as jsonDiff } from '@/tools/json-diff/json-diff.mcp';
 import { mcpTools as jsonMinify } from '@/tools/json-minify/json-minify.mcp';
 import { mcpTools as jsonSortKeys } from '@/tools/json-sort-keys/json-sort-keys.mcp';
 import { mcpTools as jsonToCsv } from '@/tools/json-to-csv/json-to-csv.mcp';
@@ -37,6 +38,7 @@ import { mcpTools as listConverter } from '@/tools/list-converter/list-converter
 import { mcpTools as loremIpsumGenerator } from '@/tools/lorem-ipsum-generator/lorem-ipsum-generator.mcp';
 import { mcpTools as macAddressGenerator } from '@/tools/mac-address-generator/mac-address-generator.mcp';
 import { mcpTools as markdownTocGenerator } from '@/tools/markdown-toc-generator/markdown-toc-generator.mcp';
+import { mcpTools as metaTagGenerator } from '@/tools/meta-tag-generator/meta-tag-generator.mcp';
 import { mcpTools as mimeTypes } from '@/tools/mime-types/mime-types.mcp';
 import { mcpTools as numberToWords } from '@/tools/number-to-words/number-to-words.mcp';
 import { mcpTools as numeronymGenerator } from '@/tools/numeronym-generator/numeronym-generator.mcp';
@@ -99,6 +101,7 @@ export const mcpCatalog: McpTool[] = [
   ipv4RangeExpander,
   ipv4SubnetCalculator,
   ipv6UlaGenerator,
+  jsonDiff,
   jsonMinify,
   jsonpathQuery,
   jsonSortKeys,
@@ -112,6 +115,7 @@ export const mcpCatalog: McpTool[] = [
   loremIpsumGenerator,
   macAddressGenerator,
   markdownTocGenerator,
+  metaTagGenerator,
   mimeTypes,
   numberToWords,
   numeronymGenerator,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isDeepEqual, diff as rawDiff } from './json-diff.models';
+import { isDeepEqual, jsonDepth, listJsonChanges, diff as rawDiff } from './json-diff.models';
 
 // diff() returns a discriminated union where only object/array nodes carry
 // `children`. These tests walk the tree structurally, so view the result
@@ -279,6 +279,40 @@ describe('json-diff models', () => {
       expect(isDeepEqual([1], [1, 2])).toBe(false);
       expect(isDeepEqual([], {})).toBe(false);
       expect(isDeepEqual(['a'], { 0: 'a' })).toBe(false);
+    });
+  });
+
+  describe('listJsonChanges', () => {
+    it('lists each added, removed, and updated value with its path', () => {
+      const left = { 'name': 'a', 'tags': ['x', 'y'], 'nested': { keep: 1, drop: true }, 'odd key': 1 };
+      const right = { 'name': 'b', 'tags': ['x'], 'nested': { keep: 1, extra: null }, 'odd key': 2 };
+
+      expect(listJsonChanges(left, right)).toEqual([
+        { path: '$.name', status: 'updated', oldValue: 'a', value: 'b' },
+        { path: '$.tags[1]', status: 'removed', oldValue: 'y' },
+        { path: '$.nested.drop', status: 'removed', oldValue: true },
+        { path: '$.nested.extra', status: 'added', value: null },
+        { path: '$["odd key"]', status: 'updated', oldValue: 1, value: 2 },
+      ]);
+    });
+
+    it('returns no change for equal documents, whatever the key order', () => {
+      expect(listJsonChanges({ a: 1, b: [1, { c: 2 }] }, { b: [1, { c: 2 }], a: 1 })).toEqual([]);
+    });
+
+    it('reports a value whose type changed as updated at that path', () => {
+      expect(listJsonChanges({ a: { b: 1 } }, { a: [1] })).toEqual([{ path: '$.a', status: 'updated', oldValue: { b: 1 }, value: [1] }]);
+      expect(listJsonChanges(1, '1')).toEqual([{ path: '$', status: 'updated', oldValue: 1, value: '1' }]);
+    });
+  });
+
+  describe('jsonDepth', () => {
+    it('counts the nesting levels of arrays and objects', () => {
+      expect(jsonDepth(1)).toBe(0);
+      expect(jsonDepth(null)).toBe(0);
+      expect(jsonDepth([])).toBe(1);
+      expect(jsonDepth({ a: [1, { b: [] }] })).toBe(4);
+      expect(jsonDepth(JSON.parse(`${'['.repeat(5000)}${']'.repeat(5000)}`))).toBe(5000);
     });
   });
 });

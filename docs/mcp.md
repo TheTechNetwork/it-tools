@@ -114,6 +114,9 @@ the first two in CI):
   date-time, color, IBAN and phone-number parsing, SVG placeholders) were timed
   the same way: the slowest call is 14 ms at 100,000 characters, and the parsers
   among them only accept 100 characters.
+  The JSON diff compares each level with the levels below it, so its cost
+  grows with the square of the nesting depth (76 ms at 1,000 levels): `diff_json`
+  refuses documents nested more than 100 levels deep.
 
   With that, the slowest call at the remote limit (20,000 characters) is about
   0.26 seconds (YAML), and at the local limit (100,000) about 0.8 seconds.
@@ -129,7 +132,10 @@ the first two in CI):
 Deliberately **not** in the catalog, because a caller could make them expensive
 or because they need a browser: the regex tester (catastrophic backtracking),
 the math evaluator (expression evaluation), bcrypt and RSA key generation (CPU
-cost by design), the SQL formatter (parser cost grows with nesting, see above), Markdown/HTML rendering, anything that fetches data, and the
+cost by design), the X.509 certificate parser (it verifies the certificate's own
+signature, so the caller picks the RSA modulus and exponent and with them the
+cost), the JWT generator (signing is asynchronous, and the caller picks the key
+size), the SQL formatter (parser cost grows with nesting, see above), Markdown/HTML rendering, anything that fetches data, and the
 file, image, camera and OCR tools.
 
 The local stdio server has no authentication, rate limiting or CPU budget,

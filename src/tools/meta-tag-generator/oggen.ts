@@ -66,8 +66,14 @@ function buildMetaStrings({ flatMetadata, type }: { flatMetadata: FlatMeta[]; ty
   return flatMetadata.map(item => metaToString({ flatMetadata: item, type }));
 }
 
+// Values are written inside double-quoted attributes: escape what would end the
+// attribute or start markup, so a title with a quote stays one valid tag.
+function escapeAttribute(text: string): string {
+  return text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
 function metaToString({ flatMetadata: { key, value }, type }: { flatMetadata: FlatMeta; type: string }): string {
-  return `<meta ${type.trim()}="${key.trim()}" content="${value.trim()}" />`;
+  return `<meta ${type.trim()}="${escapeAttribute(key.trim())}" content="${escapeAttribute(value.trim())}" />`;
 }
 
 function flattenMetadata(metadata: unknown, { separator = ':', basePrefix = '' }: { separator?: string; basePrefix?: string } = {}): FlatMeta[] {
