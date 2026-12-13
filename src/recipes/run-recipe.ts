@@ -8,6 +8,11 @@ import type { Operation, Recipe, RecipeResult, StepOutcome } from './recipe.type
  * of a dozen steps broke; here the step that failed says so, and the output of
  * the one before it is still in hand.
  */
+// Every step's output is kept, and some steps grow their input (base64 by a
+// third), so a chain of them could fill the tab's memory.
+export const MAX_STEP_OUTPUT_LENGTH = 10_000_000;
+export const MAX_TOTAL_OUTPUT_LENGTH = 50_000_000;
+
 export async function runRecipe(
   recipe: Recipe,
   input: string,
@@ -15,6 +20,7 @@ export async function runRecipe(
 ): Promise<RecipeResult> {
   const steps: StepOutcome[] = [];
   let value = input;
+  let totalLength = 0;
 
   for (const step of recipe) {
     if (step.disabled) {
@@ -34,7 +40,12 @@ export async function runRecipe(
 
     const startedAt = performance.now();
     try {
-      value = await operation.run(value, withDefaults(operation, step.args));
+      const output = await operation.run(value, withDefaults(operation, step.args));
+      totalLength += output.length;
+      if (output.length > MAX_STEP_OUTPUT_LENGTH || totalLength > MAX_TOTAL_OUTPUT_LENGTH) {
+        throw new RangeError(`The output is too large (${output.length} characters); the recipe was stopped`);
+      }
+      value = output;
       steps.push({ op: step.op, status: 'ok', output: value, durationMs: performance.now() - startedAt });
     }
     catch (error) {

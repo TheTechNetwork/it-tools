@@ -82,8 +82,18 @@ describe('json-to-csv service', () => {
 
       expect(convertArrayToCsv({ array })).toMatchInlineSnapshot(`
         "a,b
-        hello \\"world\\",2"
+        "hello ""world""",2"
       `);
+    });
+
+    it('quotes values and headers holding a line break or a comma, keeping the line break', () => {
+      expect(convertArrayToCsv({ array: [{ 'a,b': 'one\ntwo' }] })).toBe('"a,b"\n"one\ntwo"');
+    });
+
+    it('neutralises text that a spreadsheet would run as a formula', () => {
+      expect(convertArrayToCsv({ array: [{ a: '=HYPERLINK("x")', b: '@SUM(A1)', c: '+1+1', d: '-5', e: -5, f: '\tx' }] }))
+        .toBe('a,b,c,d,e,f\n"\'=HYPERLINK(""x"")",\'@SUM(A1),\'+1+1,-5,-5,\'\tx');
+      expect(convertArrayToCsv({ array: [{ '=cmd': 1 }] })).toBe('\'=cmd\n1');
     });
   });
 });

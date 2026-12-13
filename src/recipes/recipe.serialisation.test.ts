@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { decodeRecipe, encodeRecipe } from './recipe.serialisation';
+import { decodeRecipe, encodeRecipe, MAX_RECIPE_STEPS } from './recipe.serialisation';
 
 describe('recipe serialisation', () => {
   it('round-trips a recipe', () => {
@@ -45,5 +45,11 @@ describe('recipe serialisation', () => {
   it('refuses a step with no operation, naming which one', () => {
     const encoded = btoa(JSON.stringify([{ op: 'url-encode' }, { args: {} }]));
     expect(() => decodeRecipe(encoded)).toThrow('Step 2');
+  });
+
+  it('refuses a recipe with more steps than the limit', () => {
+    const steps = Array.from({ length: MAX_RECIPE_STEPS + 1 }, () => ({ op: 'base64-encode' }));
+    expect(() => decodeRecipe(encodeRecipe(steps))).toThrow(/at most 100 steps/);
+    expect(decodeRecipe(encodeRecipe(steps.slice(1)))).toHaveLength(MAX_RECIPE_STEPS);
   });
 });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createToken } from './token-generator.service';
+import { createToken, MAX_TOKEN_LENGTH } from './token-generator.service';
 
 describe('token-generator', () => {
   describe('createToken', () => {
@@ -103,5 +103,12 @@ describe('token-generator', () => {
       expect(upper).toContain('N');
       expect(lower).toContain('n');
     });
+  });
+
+  it('clamps a length that came from a link', () => {
+    expect(createToken({ length: 1e9 })).toHaveLength(MAX_TOKEN_LENGTH);
+    expect(createToken({ length: -3 })).toBe('');
+    expect(createToken({ length: Number.NaN })).toBe('');
+    expect(createToken({ length: 10.7 })).toHaveLength(10);
   });
 });

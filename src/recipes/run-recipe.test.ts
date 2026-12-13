@@ -170,4 +170,14 @@ describe('the real operations', () => {
     const ids = [...operationsById.keys()];
     expect(new Set(ids).size).toBe(ids.length);
   });
+
+  it('stops a chain whose output grows past the size limit', async () => {
+    const double: Operation = { id: 'double', name: 'Double', run: input => input + input };
+    const recipe = Array.from({ length: 40 }, () => ({ op: 'double' }));
+    const result = await runRecipe(recipe, 'x'.repeat(1000), new Map([['double', double]]));
+
+    expect(result.ok).toBe(false);
+    expect(result.steps[result.steps.length - 1]).toMatchObject({ status: 'failed', error: expect.stringMatching(/too large/) });
+    expect(result.output.length).toBeLessThanOrEqual(10_000_000);
+  });
 });

@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import type { ShadowRootExpose } from 'vue-shadow-dom';
 import { render } from '@regexper/render';
-import RandExp from '@unabandoned/randexp';
 import { useQueryParamOrStorage } from '@/composable/queryParams';
 import { useValidation } from '@/composable/validation';
-import { matchRegex } from './regex-tester.service';
+import { generateRegexSample, matchRegex } from './regex-tester.service';
 
 const { t } = useI18n();
 
@@ -60,15 +59,7 @@ const results = computed(() => {
   }
 });
 
-const sample = computed(() => {
-  try {
-    const randexp = new RandExp(new RegExp(regex.value.replace(/\(\?<[^>]*>/g, '(?:')));
-    return randexp.gen();
-  }
-  catch {
-    return '';
-  }
-});
+const sample = computed(() => generateRegexSample(regex.value));
 
 watchEffect(
   async () => {
