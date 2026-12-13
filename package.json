@@ -158,7 +158,7 @@
     "workbox-window": "7.4.1",
     "zx": "8.8.5"
   },
-  "packageManager": "pnpm@12.28.0",
+  "packageManager": "pnpm@12.29.0",
   "engines": {
     "node": ">=22.18.0"
   }
