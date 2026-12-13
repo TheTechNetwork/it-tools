@@ -1,10 +1,10 @@
 // Smoke test for the remote MCP endpoint (dist-mcp/it-tools-mcp-worker.mjs):
 // runs the web app's Worker, which serves /mcp, in the real Workers runtime
-// (workerd, through `wrangler dev`) with the production wrangler.toml and checks
-// tool calls and the request limits.
+// (workerd, through `wrangler dev`) with the production wrangler.toml. Checks
+// that it finds tool pages, cannot run a tool, and keeps its request limits.
 // This is what catches things that only break on Workers (runtime WebAssembly
 // compilation, Node-only APIs). Run with `pnpm mcp:smoke:worker` after
-// `pnpm mcp:build:worker`. Note: the CPU limit is not enforced locally.
+// `pnpm mcp:build:worker`.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
@@ -37,13 +37,13 @@ function post(body, extraHeaders = {}) {
   return fetch(endpoint, { method: 'POST', headers: { ...headers, ...extraHeaders }, body: typeof body === 'string' ? body : JSON.stringify(body) });
 }
 
-function toolCall(name, args) {
-  return { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'run_tool', arguments: { name, arguments: args } } };
+function findCall(query) {
+  return { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'find_tool', arguments: { query } } };
 }
 
-async function runTool(name, args) {
-  const response = await post(toolCall(name, args));
-  assert.equal(response.status, 200, `${name}: HTTP ${response.status}`);
+async function findTool(query) {
+  const response = await post(findCall(query));
+  assert.equal(response.status, 200, `find_tool: HTTP ${response.status}`);
   return (await response.json()).result;
 }
 
@@ -71,27 +71,25 @@ try {
   assert.equal(init.result.serverInfo.name, 'it-tools');
 
   const list = await (await post({ jsonrpc: '2.0', id: 2, method: 'tools/list' })).json();
-  assert.deepEqual(list.result.tools.map(tool => tool.name).sort(), ['run_tool', 'search_tools']);
+  assert.deepEqual(list.result.tools.map(tool => tool.name), ['find_tool']);
 
-  // One call per kind of dependency that behaves differently on Workers.
-  assert.equal((await runTool('base64_encode', { text: 'hello' })).content[0].text, 'aGVsbG8=');
-  assert.equal((await runTool('compute_hmac', { message: 'what do ya want for nothing?', secret: 'Jefe' })).content[0].text, '5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843');
-  assert.match((await runTool('generate_uuid', {})).content[0].text, /"[0-9a-f-]{36}"/);
-  assert.equal((await runTool('yaml_to_json', { yaml: 'a: 1' })).content[0].text, '{\n   "a": 1\n}');
-  assert.match((await runTool('xml_to_json', { xml: '<a>1</a>' })).content[0].text, /"a"/);
-  assert.equal((await runTool('base64_decode', { base64: '!!' })).isError, true);
+  // Information only: it links to the tool's page and cannot run a tool.
+  const found = JSON.parse((await findTool('base64 string')).content[0].text);
+  assert.match(found.tools[0].url, /^https?:\/\/[^/]+\/base64-string-converter$/);
+  const run = await (await post({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'run_tool', arguments: { name: 'base64_encode', arguments: { text: 'secret' } } } })).json();
+  assert.match(run.error.message, /does not run tools/);
 
   // Request limits.
   assert.equal((await fetch(endpoint)).status, 405);
   assert.equal((await post('{')).status, 400);
-  assert.equal((await post([toolCall('base64_encode', { text: 'a' })])).status, 400);
-  assert.equal((await post(toolCall('base64_encode', { text: 'a'.repeat(300 * 1024) }))).status, 413);
-  assert.equal((await runTool('base64_encode', { text: 'a'.repeat(20_001) })).isError, true);
+  assert.equal((await post([findCall('a')])).status, 400);
+  assert.equal((await post(findCall('a'.repeat(20 * 1024)))).status, 413);
+  assert.equal((await findTool('a'.repeat(201))).isError, true);
 
   // The rate limit binding (60 requests a minute per client) answers 429.
   let limitedAfter;
   for (let sent = 1; sent <= 120 && limitedAfter === undefined; sent++) {
-    const response = await post(toolCall('base64_encode', { text: 'a' }));
+    const response = await post(findCall('a'));
     await response.arrayBuffer();
     if (response.status === 429) {
       assert.equal(response.headers.get('retry-after'), '60');

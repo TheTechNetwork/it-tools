@@ -6,7 +6,7 @@ import { defineConfig } from 'vite';
 // Bundles the MCP server (src/mcp) into one self-contained file. Kept apart from
 // vite.config.ts: no Vue, no PWA, no browser polyfills.
 //   vite build -c vite.mcp.config.ts                -> local stdio server (Node)
-//   vite build -c vite.mcp.config.ts --mode worker  -> remote endpoint (Cloudflare Worker)
+//   vite build -c vite.mcp.config.ts --mode worker  -> remote, information-only endpoint (Cloudflare Worker)
 export default defineConfig(({ mode }) => {
   const isWorker = mode === 'worker';
 
@@ -14,10 +14,6 @@ export default defineConfig(({ mode }) => {
     resolve: {
       alias: [
         { find: '@', replacement: fileURLToPath(new URL('./src', import.meta.url)) },
-        // Workers forbid compiling WebAssembly from bytes at runtime, which is
-        // how the default build of this hashing library loads. Its pure-JS
-        // build has the same API.
-        ...(isWorker ? [{ find: /^@awasm\/noble$/, replacement: '@awasm/noble/js.js' }] : []),
       ],
     },
     define: {

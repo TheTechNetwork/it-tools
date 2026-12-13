@@ -5,10 +5,15 @@ that exposes a growing set of its tools to AI assistants and other MCP clients.
 A call runs the same service function as the matching page of the web app, so the
 server doubles as a way to exercise the tools' logic without a browser.
 
-**Two ways to use it.** Locally, the server speaks MCP over stdio and is started
-by the client on your own machine. Remotely, the same catalog is served at
-`https://tools.thetech.network/mcp` by the web app's Cloudflare Worker, with a
-CPU budget and rate limiting; see [Remote endpoint](#remote-endpoint).
+**Tools run on your device, never on our server.** That is the whole point of
+IT-Tools, and the MCP server keeps it:
+
+- The **local server** (this page) speaks MCP over stdio. Your AI client starts
+  it on your own machine, and it runs the tools there.
+- The **remote endpoint** at `https://tools.thetech.network/mcp` is information
+  only: it finds tools and links to their pages, where they run in your
+  browser. It cannot run a tool and must not be sent your data; see [Remote
+  endpoint](#remote-endpoint).
 
 ## Run it
 
@@ -75,7 +80,7 @@ Every call is bounded, so a client cannot make the server do unbounded work:
 
 | Limit | Value | Where |
 | --- | --- | --- |
-| Any string argument | 100,000 characters locally, 20,000 on the remote endpoint (a tool may set a lower `maxLength`) | `MAX_STRING_LENGTH` in `schema.ts`, `REMOTE_MAX_STRING_LENGTH` in `http.ts` |
+| Any string argument | 100,000 characters (a tool may set a lower `maxLength`) | `MAX_STRING_LENGTH` in `schema.ts` |
 | Numeric arguments | each declares a `minimum` and `maximum` (required by the type) | `mcp.types.ts` |
 | Tool output | 1,000,000 characters, else the call fails | `MAX_OUTPUT_LENGTH` in `server.ts` |
 | Tool error message | truncated to 500 characters | `MAX_ERROR_LENGTH` in `server.ts` |
@@ -136,8 +141,8 @@ the first two in CI):
   should use the same helpers; the hostile cases are in the "fails cleanly"
   list of `src/mcp/catalog.test.ts`.
 
-  With that, the slowest call at the remote limit (20,000 characters) is about
-  0.26 seconds (YAML), and at the local limit (100,000) about 0.8 seconds.
+  With that, the slowest call at 20,000 characters is about 0.26 seconds
+  (YAML), and at the limit (100,000) about 0.8 seconds.
 - **Dependencies**: the bundle contains only what the exposed services import
   (parsers and formatters such as `yaml`, `smol-toml`, `json5`,
   `xml-js`, `ua-parser-js`, plus `uuid`, `jose`, `netmask`, `cronstrue`,
@@ -159,75 +164,64 @@ file, image, camera and OCR tools.
 The local stdio server has no authentication, rate limiting or CPU budget,
 because its only client is the process that started it, and the SDK's stdio
 transport puts no limit on the size of one message (malformed lines are dropped
-without a reply). The remote endpoint below closes each of those for network
-use.
+without a reply). That is why it is never exposed on a network: the remote
+endpoint below runs none of these tools.
 
 ## Remote endpoint
 
-`src/mcp/http.ts` serves the same catalog over MCP's Streamable HTTP transport,
-and `src/mcp/worker.ts` wraps it as a Worker-shaped `fetch` handler. `pnpm
-mcp:build:worker` bundles that into `dist-mcp/it-tools-mcp-worker.mjs`, and the
-**web app's Worker** (`worker/index.ts`, `wrangler.toml`) sends `/mcp` to it:
-`wrangler.toml` runs that build as its `[build]` command and aliases the import
-to the bundle. So Cloudflare Workers Builds deploys the endpoint together with
-the site on every merge to `main`. Only the Cloudflare deployment serves `/mcp`;
-the Vercel, Netlify and Docker deployments serve the web app only.
+`https://tools.thetech.network/mcp` is an MCP endpoint (Streamable HTTP,
+stateless) with one tool, `find_tool`. It searches all of the site's tools and
+returns each match's title, description and page URL. For tools the local
+server can also run, it lists their names as `local_mcp_tools`. The tool
+description and the server's instructions tell the client not to send user
+data, and point to this page for running tools locally.
 
-It used to be a separate Worker (`wrangler.mcp.toml`, deployed by hand). It was
-merged into the site's Worker in December 2026 so that it ships with the site
-through Workers Builds. The CPU limit now applies to the whole Worker, which is
-harmless: the site's other Worker paths only stream files from R2, and static
-assets are served before the Worker runs.
+It **does not run tools**, by design: sending a user's JWT, JSON or secret to a
+server would break the promise that IT-Tools runs on the device. It doesn't
+just decline to run them. It can't: the directory (`src/mcp/directory.ts`) is
+built at build time from the tools' own `index.ts` files and `locales/en.yml`,
+read as plain text (`src/mcp/directory.data.ts`), so the endpoint's bundle
+contains no tool code. A `run_tool` call gets an error that points here.
+
+How it is served: `src/mcp/directory-server.ts` defines the server,
+`src/mcp/http.ts` handles HTTP, and `src/mcp/worker.ts` wraps both as a
+Worker-shaped `fetch` handler. `pnpm mcp:build:worker` bundles that into
+`dist-mcp/it-tools-mcp-worker.mjs`. The **web app's Worker** (`worker/index.ts`,
+`wrangler.toml`) sends `/mcp` to it, so Cloudflare Workers Builds deploys it
+with the site. Only the Cloudflare deployment serves `/mcp`; Vercel, Netlify and
+Docker serve the web app only.
 
 ```sh
 pnpm mcp:build:worker   # writes dist-mcp/it-tools-mcp-worker.mjs
-pnpm mcp:smoke:worker   # runs the site's Worker in workerd and checks /mcp calls + limits
+pnpm mcp:smoke:worker   # runs the site's Worker in workerd and checks /mcp
 pnpm cf:dev             # local site + endpoint at http://localhost:8787/mcp (after pnpm build)
 ```
 
-The endpoint is public and stateless: no sessions, no cookies, no credentials,
-no logging, nothing stored. What bounds a caller:
+Each request does very little work (a search over about a hundred short
+entries), so the endpoint needs no CPU budget. These limits still bound a
+caller:
 
 | Protection | Value | Where |
 | --- | --- | --- |
-| CPU per request | 1,000 ms, enforced by the platform (the request is killed, error 1102) | `limits.cpu_ms` in `wrangler.toml` |
 | Requests per client | 60 per minute per IPv4 address or IPv6 /64, then `429` with `Retry-After` | `ratelimits` in `wrangler.toml`, `rateLimitKey` in `http.ts` |
 | No rate limiter available | `503` (fails closed: binding missing or erroring) | `http.ts` |
-| Request body | 256 kB, then `413` (checked while reading, not only from `Content-Length`) | `DEFAULT_MAX_BODY_BYTES` in `http.ts` |
-| String arguments | 20,000 characters | `REMOTE_MAX_STRING_LENGTH` in `http.ts` |
+| Request body | 16 kB, then `413` (checked while reading, not only from `Content-Length`) | `DEFAULT_MAX_BODY_BYTES` in `http.ts` |
+| Query | 200 characters; at most 10 results | `directory-server.ts` |
 | Messages per request | one; JSON-RPC batches are refused with `400` | `http.ts` |
 | Methods | `POST` only (`OPTIONS` for CORS); `GET`/`DELETE` answer `405` | `http.ts` |
 
-A tool call is synchronous and cannot be interrupted from inside the Worker, so
-the CPU limit is the backstop behind the input limits: the slowest call measured
-at the remote limits is about a quarter of the budget.
+How it is checked: `src/mcp/directory.test.ts` checks that every site tool is
+listed once and that every local tool maps to one page. `src/mcp/http.test.ts`
+covers every row above with the SDK's own HTTP client and checks that
+`run_tool` is refused. `scripts/mcp-worker-smoke.mjs` (CI) runs the site's
+Worker in workerd with the production config and confirms the same, including
+a real `429` from the rate-limit binding. No authentication, by design: it
+serves only public information.
 
-How it was checked: `src/mcp/http.test.ts` covers every row above except the CPU
-limit and drives the endpoint with the SDK's own HTTP client;
-`scripts/mcp-worker-smoke.mjs` (CI) runs the site's Worker in workerd with the
-production config and confirms tool calls, the size and batch limits and a real
-`429` from the rate-limit binding. The whole catalog test suite also passes
-against the Worker: `MCP_ENDPOINT=http://localhost:8787/mcp pnpm exec vitest run
-src/mcp/catalog.test.ts` (raise the rate limit in a local copy of the config
-first). That run is what found that the default build of the hashing library
-compiles WebAssembly at runtime, which Workers forbid; the Worker bundle uses
-its pure-JS build instead (`vite.mcp.config.ts`).
-
-Operating notes:
-
-- **Workers Paid plan.** `limits.cpu_ms` needs it; the Free plan has a fixed
-  10 ms CPU budget, which is too little for the larger inputs.
-- **The CPU limit is not enforced by local tooling**, so it has not been seen
-  to trigger. To confirm it, send a slow call with the limit temporarily
-  lowered and check for error 1102.
-- **Rate limits are approximate and per Cloudflare location** (that is how the
-  binding works). For a strict or global cap, add a WAF rate limiting rule on
-  the route as well.
-- **No authentication, by design**: the tools are pure functions and hold no
-  data. Do not add a tool that reads anything private without adding auth
-  first.
-- **It ships with the site.** Every merge to `main` deploys it, so a change to
-  `src/mcp` must pass the worker smoke test in CI like any other site change.
+History: until December 2026 the remote endpoint ran the whole catalog on a
+separate Worker, with a 1,000 ms CPU limit and a 20,000-character argument cap.
+It was never deployed. It was replaced by this information-only endpoint
+because running tools on a server is against what IT-Tools is for.
 
 ## Add a tool to the catalog
 

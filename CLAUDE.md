@@ -1120,14 +1120,17 @@ front ends over the same catalog:
 
 - **Local (stdio)** - `main.ts`; `pnpm mcp:build` -> `dist-mcp/it-tools-mcp.mjs`,
   `pnpm mcp:smoke` to check it.
-- **Remote (Streamable HTTP)** - `http.ts` + `worker.ts`, served at **`/mcp`
-  by the web app's Worker** (`worker/index.ts`, `wrangler.toml`; the separate
-  `wrangler.mcp.toml` Worker is gone). `pnpm mcp:build:worker` ->
-  `dist-mcp/it-tools-mcp-worker.mjs`, which `wrangler.toml` builds (`[build]
-  command`) and aliases (`it-tools-mcp-worker`). `pnpm mcp:smoke:worker` runs
-  the site's Worker in workerd. **Live**: Workers Builds deploys it with the
-  site on every merge to `main` (Cloudflare only; Vercel/Netlify/Docker do not
-  serve `/mcp`).
+- **Remote (Streamable HTTP), information only** - `directory-server.ts` +
+  `http.ts` + `worker.ts`, served at **`/mcp` by the web app's Worker**
+  (`worker/index.ts`, `wrangler.toml`; deployed with the site by Workers
+  Builds, Cloudflare only). Its one tool, `find_tool`, returns tool pages
+  (built from the tools' `index.ts` + `locales/en.yml` as text by
+  `directory.data.ts`). It **never runs tools**: no user data may be sent to a
+  server, and its bundle carries no tool code. Do not add a tool that runs on
+  the remote endpoint. `pnpm mcp:build:worker` ->
+  `dist-mcp/it-tools-mcp-worker.mjs` (built by `wrangler.toml`'s `[build]`
+  command, imported via the `it-tools-mcp-worker` alias); `pnpm
+  mcp:smoke:worker` runs the site's Worker in workerd.
 
 The **checks** CI job builds and smoke-tests both. The rules that matter when
 touching it:
@@ -1145,7 +1148,7 @@ touching it:
   `src/mcp/catalog.ts`, with at least one real call in `src/mcp/catalog.test.ts`
   (enforced by a test). `run` calls the existing service function.
 - **Only pure, bounded computations**: no network/DOM/files, numeric inputs
-  carry a `minimum`/`maximum`, strings are capped (100k local, 20k remote),
+  carry a `minimum`/`maximum`, strings are capped (100k),
   output is capped (1M). Keep out anything whose cost the caller controls
   (regex tester, math evaluator, bcrypt, RSA keygen, SQL formatter) -
   `docs/mcp.md` lists the exclusions and why. Before exposing a tool that
@@ -1155,14 +1158,10 @@ touching it:
   repeated keys, aliases), check the parsed value with `src/mcp/bounds.ts`
   before building it: the output cap in `server.ts` only runs on the finished
   result.
-- **Remote limits live in `http.ts` and `wrangler.toml`**: platform CPU
-  limit per request, per-client rate limit (fails closed without the binding),
-  body size cap, no batches, POST only. Do not loosen one without re-measuring;
-  `http.test.ts` and the worker smoke test cover them.
-- **Must run on Workers**: no runtime WebAssembly compilation, no `eval`/`new
-  Function`, no Node-only APIs beyond what `nodejs_compat` offers. The worker
-  smoke test and `MCP_ENDPOINT=... vitest run src/mcp/catalog.test.ts` (against
-  `pnpm cf:dev`) are how to check a new tool there.
+- **Remote limits live in `http.ts`, `directory-server.ts` and
+  `wrangler.toml`**: per-client rate limit (fails closed without the binding),
+  16 kB body cap, 200-character query, no batches, POST only. `http.test.ts`
+  and the worker smoke test cover them.
 - `src/mcp/fuzz.test.ts` fuzzes the call handler and every tool's text inputs;
   it must stay green when adding tools.
 

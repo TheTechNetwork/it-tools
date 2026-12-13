@@ -5,7 +5,9 @@
 # it lets engines that refuse cross-origin assets (scribe.js) run here, and lets
 # the OCR tool avoid the cross-origin CDN the other platforms use.
 #
-# It also serves the remote MCP endpoint at /mcp (docs/mcp.md).
+# It also serves the remote MCP endpoint at /mcp (docs/mcp.md). That endpoint is
+# information only: it finds tools and links to their pages, and never runs a
+# tool, so no user data is sent to it.
 #
 # CI/deploy: Cloudflare Workers Builds (Git integration) runs `pnpm install &&
 # pnpm build` to produce dist/, then `wrangler deploy` reads this file (and runs
@@ -14,9 +16,6 @@
 name = "it-tools"
 main = "worker/index.ts"
 compatibility_date = "2026-07-01"
-# The bundled MCP services use Node built-ins (crypto, buffer, stream).
-compatibility_flags = [ "nodejs_compat" ]
-
 # Bundles the MCP endpoint (src/mcp) into dist-mcp/ before wrangler bundles the
 # Worker; the alias points worker/index.ts's import at that file.
 [build]
@@ -41,14 +40,6 @@ run_worker_first = [ "/tesseract/*", "/scribe/*", "/mcp" ]
 [[r2_buckets]]
 binding = "OCR_ASSETS"
 bucket_name = "thetechnetwork-assets"
-
-# Hard CPU budget per request, enforced by the platform: a request that burns
-# more CPU than this is killed (error 1102). It is there for /mcp - a tool call
-# is synchronous and cannot be interrupted from inside, so this is the backstop
-# behind the MCP input limits. The other Worker paths stream from R2 and use
-# almost none. Needs the Workers Paid plan.
-[limits]
-cpu_ms = 1_000
 
 # Per-client request budget for /mcp (per IPv4 address / IPv6 /64, per
 # Cloudflare location, approximate). The endpoint answers 429 above it and 503

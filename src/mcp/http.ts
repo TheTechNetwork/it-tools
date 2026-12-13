@@ -1,21 +1,18 @@
-import type { McpTool } from './mcp.types';
+import type { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js';
-import { createMcpServer } from './server';
 
 // Network-facing entry point: MCP's Streamable HTTP transport, stateless, one
-// JSON response per POST. Everything a remote caller could use to make the
-// server work harder than a single bounded tool call is refused here, before
-// the SDK or a tool sees it. See docs/mcp.md ("Remote endpoint").
+// JSON response per POST. The remote endpoint only serves the information-only
+// directory server (./directory-server.ts); tools themselves never run on a
+// server. Anything a caller could use to make it work harder than one small
+// request is refused here, before the SDK sees it. See docs/mcp.md ("Remote
+// endpoint").
 //
 // This file uses web-standard APIs only (Request/Response), so it runs the same
 // in a Cloudflare Worker, in Node and in the unit tests.
 
-// Longest accepted request body. A tool argument is at most `maxStringLength`
-// characters; JSON escaping can multiply that by six.
-export const DEFAULT_MAX_BODY_BYTES = 256 * 1024;
-// Longest accepted string argument on the remote endpoint (the local stdio
-// server allows 100,000).
-export const REMOTE_MAX_STRING_LENGTH = 20_000;
+// Longest accepted request body. The only argument is a short search query.
+export const DEFAULT_MAX_BODY_BYTES = 16 * 1024;
 
 export const MCP_PATH = '/mcp';
 
@@ -45,12 +42,11 @@ export interface McpRateLimiter {
 }
 
 export interface McpHttpOptions {
-  tools: readonly McpTool[];
-  version: string;
+  // A fresh server per request (stateless transport).
+  createServer: () => Server;
   // Required: a deployment without a limiter answers 503 rather than run unmetered.
   rateLimiter: McpRateLimiter | undefined;
   maxBodyBytes?: number;
-  maxStringLength?: number;
 }
 
 const baseHeaders = {
@@ -103,7 +99,7 @@ async function readBody(request: Request, maxBytes: number): Promise<string | un
   }
 }
 
-export function createMcpHttpHandler({ tools, version, rateLimiter, maxBodyBytes = DEFAULT_MAX_BODY_BYTES, maxStringLength = REMOTE_MAX_STRING_LENGTH }: McpHttpOptions) {
+export function createMcpHttpHandler({ createServer, rateLimiter, maxBodyBytes = DEFAULT_MAX_BODY_BYTES }: McpHttpOptions) {
   return async function handleMcpRequest(request: Request, { clientKey }: { clientKey: string }): Promise<Response> {
     if (request.method === 'OPTIONS') {
       return new Response(null, { status: 204, headers: preflightHeaders });
@@ -145,7 +141,7 @@ export function createMcpHttpHandler({ tools, version, rateLimiter, maxBodyBytes
       return jsonRpcError(400, -32600, 'Batch requests are not supported. Send one JSON-RPC message per request.');
     }
 
-    const server = createMcpServer({ tools, version, maxStringLength });
+    const server = createServer();
     const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
 
     try {

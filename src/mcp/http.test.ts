@@ -2,8 +2,9 @@ import type { McpRateLimiter } from './http';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import { describe, expect, it } from 'vitest';
-import { mcpCatalog } from './catalog';
-import { createMcpHttpHandler, DEFAULT_MAX_BODY_BYTES, MCP_PATH, rateLimitKey, REMOTE_MAX_STRING_LENGTH } from './http';
+import { createDirectoryServer, MAX_QUERY_LENGTH } from './directory-server';
+import { siteDirectory } from './directory.data';
+import { createMcpHttpHandler, DEFAULT_MAX_BODY_BYTES, MCP_PATH, rateLimitKey } from './http';
 import worker from './worker';
 
 const url = `https://mcp.test${MCP_PATH}`;
@@ -16,7 +17,7 @@ const failingLimiter: McpRateLimiter = {
 const jsonHeaders = { 'content-type': 'application/json', 'accept': 'application/json, text/event-stream' };
 
 function createHandler(rateLimiter: McpRateLimiter | undefined = allowAll) {
-  return createMcpHttpHandler({ tools: mcpCatalog, version: '1.2.3', rateLimiter });
+  return createMcpHttpHandler({ createServer: () => createDirectoryServer({ tools: siteDirectory, version: '1.2.3', siteUrl: 'https://mcp.test' }), rateLimiter });
 }
 
 function post(body: unknown, { handler = createHandler(), headers = jsonHeaders }: { handler?: ReturnType<typeof createHandler>; headers?: Record<string, string> } = {}) {
@@ -24,8 +25,8 @@ function post(body: unknown, { handler = createHandler(), headers = jsonHeaders 
   return handler(request, { clientKey: 'client' });
 }
 
-function toolCall(name: string, args: Record<string, unknown>) {
-  return { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'run_tool', arguments: { name, arguments: args } } };
+function findCall(query: string) {
+  return { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'find_tool', arguments: { query } } };
 }
 
 async function expectError(response: Response, status: number, code: number) {
@@ -39,7 +40,7 @@ async function expectError(response: Response, status: number, code: number) {
 
 describe('mcp http endpoint', () => {
   describe('with the official SDK client', () => {
-    it('initializes, lists, searches and runs tools over streamable HTTP', async () => {
+    it('initializes, lists and finds tool pages over streamable HTTP, and runs nothing', async () => {
       const handler = createHandler();
       const transport = new StreamableHTTPClientTransport(new URL(url), {
         fetch: (input, init) => handler(new Request(input as string | URL, init), { clientKey: 'client' }),
@@ -48,16 +49,19 @@ describe('mcp http endpoint', () => {
       await client.connect(transport);
 
       expect(client.getServerVersion()).toMatchObject({ name: 'it-tools', version: '1.2.3' });
-      expect((await client.listTools()).tools.map(tool => tool.name)).toEqual(['search_tools', 'run_tool']);
+      expect(client.getInstructions()).toMatch(/does not run them/);
+      expect((await client.listTools()).tools.map(tool => tool.name)).toEqual(['find_tool']);
 
-      const search = await client.callTool({ name: 'search_tools', arguments: { query: 'base64 encode' } });
+      const search = await client.callTool({ name: 'find_tool', arguments: { query: 'base64 string' } });
       const found = JSON.parse((search.content as { text: string }[])[0].text);
-      expect(found.tools[0].name).toBe('base64_encode');
-      // The remote endpoint advertises its own, lower, string limit.
-      expect(found.tools[0].inputSchema.properties.text.maxLength).toBe(REMOTE_MAX_STRING_LENGTH);
+      expect(found.tools[0]).toMatchObject({
+        title: 'Base64 string encoder/decoder',
+        url: 'https://mcp.test/base64-string-converter',
+        local_mcp_tools: ['base64_encode', 'base64_decode'],
+      });
 
-      const result = await client.callTool({ name: 'run_tool', arguments: { name: 'base64_encode', arguments: { text: 'hello' } } });
-      expect(result.content).toEqual([{ type: 'text', text: 'aGVsbG8=' }]);
+      // There is no way to run a tool remotely.
+      await expect(client.callTool({ name: 'run_tool', arguments: { name: 'base64_encode', arguments: { text: 'secret' } } })).rejects.toThrow(/does not run tools/);
 
       await client.close();
     });
@@ -81,15 +85,15 @@ describe('mcp http endpoint', () => {
     });
 
     it('refuses to run without a rate limiter', async () => {
-      const handler = createMcpHttpHandler({ tools: mcpCatalog, version: '1.2.3', rateLimiter: undefined });
+      const handler = createMcpHttpHandler({ createServer: () => createDirectoryServer({ tools: siteDirectory, version: '1.2.3', siteUrl: 'https://mcp.test' }), rateLimiter: undefined });
 
-      await expectError(await post(toolCall('base64_encode', { text: 'a' }), { handler }), 503, -32000);
+      await expectError(await post(findCall('a'), { handler }), 503, -32000);
     });
 
     it('fails closed when the rate limiter errors', async () => {
       const handler = createHandler(failingLimiter);
 
-      await expectError(await post(toolCall('base64_encode', { text: 'a' }), { handler }), 503, -32000);
+      await expectError(await post(findCall('a'), { handler }), 503, -32000);
     });
 
     it('answers 429 once the client is over its budget, keyed by client', async () => {
@@ -100,7 +104,7 @@ describe('mcp http endpoint', () => {
           return { success: seen.length <= 2 };
         },
       });
-      const call = () => handler(new Request(url, { method: 'POST', headers: jsonHeaders, body: JSON.stringify(toolCall('base64_encode', { text: 'a' })) }), { clientKey: '203.0.113.7' });
+      const call = () => handler(new Request(url, { method: 'POST', headers: jsonHeaders, body: JSON.stringify(findCall('a')) }), { clientKey: '203.0.113.7' });
 
       expect((await call()).status).toBe(200);
       expect((await call()).status).toBe(200);
@@ -111,7 +115,7 @@ describe('mcp http endpoint', () => {
     });
 
     it('refuses a body over the size limit, declared or not', async () => {
-      const big = JSON.stringify(toolCall('base64_encode', { text: 'a'.repeat(DEFAULT_MAX_BODY_BYTES) }));
+      const big = JSON.stringify(findCall('a'.repeat(DEFAULT_MAX_BODY_BYTES)));
       await expectError(await post(big), 413, -32000);
 
       // No content-length: the body is a stream and is cut off while reading.
@@ -136,17 +140,26 @@ describe('mcp http endpoint', () => {
       await expectError(await post('{"jsonrpc":'), 400, -32700);
       await expectError(await post(''), 400, -32700);
 
-      const message = await expectError(await post([toolCall('base64_encode', { text: 'a' }), toolCall('base64_encode', { text: 'b' })]), 400, -32600);
+      const message = await expectError(await post([findCall('a'), findCall('b')]), 400, -32600);
       expect(message).toMatch(/batch/i);
     });
 
-    it('applies the lower remote string limit', async () => {
-      const atLimit = await (await post(toolCall('base64_encode', { text: 'a'.repeat(REMOTE_MAX_STRING_LENGTH) }))).json();
-      expect(atLimit.result.isError).toBeUndefined();
-
-      const over = await (await post(toolCall('base64_encode', { text: 'a'.repeat(REMOTE_MAX_STRING_LENGTH + 1) }))).json();
+    it('bounds the query and the number of results', async () => {
+      const over = await (await post(findCall('a'.repeat(MAX_QUERY_LENGTH + 1)))).json();
       expect(over.result.isError).toBe(true);
-      expect(over.result.content[0].text).toContain(`at most ${REMOTE_MAX_STRING_LENGTH} characters`);
+
+      const tooMany = await (await post({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'find_tool', arguments: { query: '', limit: 11 } } })).json();
+      expect(tooMany.result.isError).toBe(true);
+
+      const all = await (await post({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'find_tool', arguments: { query: '', limit: 10 } } })).json();
+      expect(JSON.parse(all.result.content[0].text).tools).toHaveLength(10);
+
+      const notText = await (await post({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'find_tool', arguments: { query: 42 } } })).json();
+      expect(notText.result.isError).toBe(true);
+
+      // No arguments at all: the first five tools, alphabetically.
+      const noArguments = await (await post({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'find_tool' } })).json();
+      expect(JSON.parse(noArguments.result.content[0].text).tools).toHaveLength(5);
     });
 
     it('answers protocol errors from the SDK with the security headers', async () => {
@@ -159,7 +172,7 @@ describe('mcp http endpoint', () => {
     });
 
     it('requires the JSON content type', async () => {
-      const response = await post(toolCall('base64_encode', { text: 'a' }), { headers: { 'content-type': 'text/plain', 'accept': jsonHeaders.accept } });
+      const response = await post(findCall('a'), { headers: { 'content-type': 'text/plain', 'accept': jsonHeaders.accept } });
 
       expect(response.status).toBe(415);
     });
@@ -195,10 +208,10 @@ describe('mcp http endpoint', () => {
           return { success: true };
         },
       };
-      const request = () => new Request(url, { method: 'POST', headers: { ...jsonHeaders, 'cf-connecting-ip': '2001:db8:1:2:3:4:5:6' }, body: JSON.stringify(toolCall('base64_encode', { text: 'hello' })) });
+      const request = () => new Request(url, { method: 'POST', headers: { ...jsonHeaders, 'cf-connecting-ip': '2001:db8:1:2:3:4:5:6' }, body: JSON.stringify(findCall('base64')) });
 
       const response = await worker.fetch(request(), { MCP_RATE_LIMITER: limiter });
-      expect((await response.json()).result.content[0].text).toBe('aGVsbG8=');
+      expect(JSON.parse((await response.json()).result.content[0].text).tools[0].url).toMatch(/^https:\/\/mcp\.test\//);
       expect(keys).toEqual(['2001:db8:1:2::/64']);
 
       expect((await worker.fetch(request(), {})).status).toBe(503);
