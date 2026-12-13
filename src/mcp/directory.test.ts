@@ -37,7 +37,7 @@ describe('site tool directory', () => {
   });
 
   it('reads a tool without keywords or a local tool', () => {
-    const indexSources = { '../tools/plain/index.ts': "  name: translate('tools.plain.title'),\n  path: '/plain',\n  description: translate('tools.plain.description'),\n" };
+    const indexSources = { '../tools/plain/index.ts': '  name: translate(\'tools.plain.title\'),\n  path: \'/plain\',\n  description: translate(\'tools.plain.description\'),\n' };
     const localeEn = 'tools:\n  plain:\n    title: Plain\n    description: A plain tool.\n';
 
     expect(buildDirectory({ indexSources, localeEn, mcpSources: {} })).toEqual([
@@ -49,7 +49,7 @@ describe('site tool directory', () => {
     ['a key that names a section, not a text', 'tools:\n  plain:\n    title: { nested: x }\n    description: d\n'],
     ['a key that goes past a text', 'tools:\n  plain: text\n'],
   ])('fails loudly on %s', (_, localeEn) => {
-    const indexSources = { '../tools/plain/index.ts': "  name: translate('tools.plain.title'),\n  path: '/plain',\n  description: translate('tools.plain.description'),\n" };
+    const indexSources = { '../tools/plain/index.ts': '  name: translate(\'tools.plain.title\'),\n  path: \'/plain\',\n  description: translate(\'tools.plain.description\'),\n' };
 
     expect(() => buildDirectory({ indexSources, localeEn, mcpSources: {} })).toThrow(/plain\/index\.ts/);
   });
