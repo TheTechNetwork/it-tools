@@ -66,7 +66,8 @@ jobs:
         if: steps.cfg.outputs.configured == 'true'
         with:
           node-version-file: .nvmrc
-          cache: 'pnpm'
+          # No dependency cache: this job publishes or holds write secrets, so it
+          # installs from the registry rather than restore a cache another run wrote.
 
       - name: Install dependencies
         if: steps.cfg.outputs.configured == 'true'

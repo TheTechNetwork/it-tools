@@ -1,5 +1,4 @@
 /// <reference types="vite/client" />
-/// <reference types="vite-svg-loader" />
 /// <reference types="vite-plugin-pwa/vue" />
 
 // monaco-editor's `exports` map exposes subpaths for runtime (`./*` ->
@@ -9,6 +8,15 @@
 // a superset that includes the `editor` namespace the diff editor uses.
 declare module 'monaco-editor/editor/editor.api' {
   export * from 'monaco-editor';
+}
+
+// `./icon.svg?component` - compiled to a Vue component by the svgComponent
+// plugin in vite.config.ts.
+declare module '*.svg?component' {
+  import type { FunctionalComponent, SVGAttributes } from 'vue';
+
+  const component: FunctionalComponent<SVGAttributes>;
+  export default component;
 }
 
 interface ImportMetaEnv {

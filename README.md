@@ -154,6 +154,11 @@ any other workflow or branch of the repository does not pass. For the
 `:nightly*` images, use
 `'(?i)^https://github\.com/thetechnetwork/it-tools/\.github/workflows/docker-nightly-release\.yml@refs/heads/main$'`.
 
+A tag such as `:latest` or `:v2026.12.0` can be moved to point at another image;
+a digest cannot. Verify the tag once, then deploy the digest that `cosign verify`
+printed (`thetechnetwork/it-tools@sha256:...`) so you keep running exactly the
+image you checked.
+
 Images also ship a build [SBOM](https://docs.docker.com/build/metadata/attestations/sla-sbom/)
 and [SLSA provenance](https://docs.docker.com/build/metadata/attestations/slsa-provenance/)
 attestation; inspect them with `docker buildx imagetools inspect thetechnetwork/it-tools:latest`.
