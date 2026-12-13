@@ -145,9 +145,14 @@ public transparency log. Verify before pulling:
 ```sh
 cosign verify \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  --certificate-identity-regexp '(?i)^https://github.com/thetechnetwork/it-tools/' \
+  --certificate-identity-regexp '(?i)^https://github\.com/thetechnetwork/it-tools/\.github/workflows/releases\.yml@refs/tags/v[0-9]+\.[0-9]+\.[0-9]+$' \
   thetechnetwork/it-tools:latest
 ```
+
+The identity names the release workflow at a version tag, so a signature made by
+any other workflow or branch of the repository does not pass. For the
+`:nightly*` images, use
+`'(?i)^https://github\.com/thetechnetwork/it-tools/\.github/workflows/docker-nightly-release\.yml@refs/heads/main$'`.
 
 Images also ship a build [SBOM](https://docs.docker.com/build/metadata/attestations/sla-sbom/)
 and [SLSA provenance](https://docs.docker.com/build/metadata/attestations/slsa-provenance/)
@@ -158,7 +163,7 @@ can verify (and pipe into a policy engine or vulnerability scanner):
 ```sh
 cosign verify-attestation --type cyclonedx \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  --certificate-identity-regexp '(?i)^https://github.com/thetechnetwork/it-tools/' \
+  --certificate-identity-regexp '(?i)^https://github\.com/thetechnetwork/it-tools/\.github/workflows/releases\.yml@refs/tags/v[0-9]+\.[0-9]+\.[0-9]+$' \
   thetechnetwork/it-tools:latest
 ```
 

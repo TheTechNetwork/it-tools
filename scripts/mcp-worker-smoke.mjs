@@ -9,6 +9,7 @@ import { spawn } from 'node:child_process';
 import process from 'node:process';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
+import { wranglerCommand } from './wrangler.mjs';
 
 const port = 8797;
 const endpoint = `http://127.0.0.1:${port}/mcp`;
@@ -16,7 +17,7 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const headers = { 'content-type': 'application/json', 'accept': 'application/json, text/event-stream' };
 
 // Its own process group, so the workerd child goes away with wrangler.
-const wrangler = spawn('pnpm', ['dlx', 'wrangler', 'dev', '-c', 'wrangler.mcp.toml', '--port', String(port), '--ip', '127.0.0.1'], {
+const wrangler = spawn('pnpm', [...wranglerCommand, 'dev', '-c', 'wrangler.mcp.toml', '--port', String(port), '--ip', '127.0.0.1'], {
   cwd: root,
   detached: true,
   stdio: ['ignore', 'pipe', 'pipe'],

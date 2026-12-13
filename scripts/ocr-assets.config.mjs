@@ -41,9 +41,14 @@ export const ALL_LANGUAGES = [
 
 // The OCR tool's quality toggle picks fast (tessdata_fast) or best
 // (tessdata_best). Each is served under its own subdir of tesseract/<version>/.
+//
+// Pinned to commits, not @main: the files are published under an immutable,
+// year-long cache, so what is fetched must not change under the same version.
+// These are the commits main pointed to in December 2026; tessdata changes
+// rarely. To update, pin the new commit and bump the published path.
 export const QUALITY_SOURCES = {
-  fast: { dir: 'tessdata', base: 'https://cdn.jsdelivr.net/gh/tesseract-ocr/tessdata_fast@main' },
-  best: { dir: 'tessdata-best', base: 'https://cdn.jsdelivr.net/gh/tesseract-ocr/tessdata_best@main' },
+  fast: { dir: 'tessdata', base: 'https://cdn.jsdelivr.net/gh/tesseract-ocr/tessdata_fast@87416418657359cb625c412a48b6e1d6d41c29bd' },
+  best: { dir: 'tessdata-best', base: 'https://cdn.jsdelivr.net/gh/tesseract-ocr/tessdata_best@e12c65a915945e4c28e237a9b52bc4a8f39a0cec' },
 };
 
 // Default to English only so `pnpm dev` is fast; OCR_ALL_LANGS=1 selects the

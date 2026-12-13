@@ -848,7 +848,7 @@ manual dispatch and when the tesseract.js version or the asset scripts change on
 main, and a `check` step reads the published `manifest.json` and **skips prepare +
 upload when the version is already complete** (so re-runs don't re-download
 ~200 MB of tessdata for nothing); a `force` dispatch input re-publishes anyway.
-The language set + quality sources live in `scripts/ocr-assets.config.mjs` (shared
+The language set + quality sources live in `scripts/ocr-assets.config.mjs` (the sources are pinned to tessdata commits, never `@main`: the published path is immutable) (shared
 by prepare and sync so the manifest check stays in lockstep). It prepares the
 assets (`scripts/prepare-tesseract.mjs` with `OCR_ALL_LANGS=1 OCR_BEST=1`) and
 mirrors them with `scripts/sync-ocr-assets.mjs`, which shells out to the
@@ -1071,7 +1071,10 @@ const value = useVModel(props, 'value', emit);
   Vercel/Netlify instead fetch those assets from the cross-origin CDN
   `assets.thetech.network`. Deploy runs via Cloudflare Workers Builds (`pnpm
   install && pnpm build`, then `wrangler deploy`); locally `pnpm cf:dev` /
-  `pnpm cf:deploy`, typecheck with `pnpm cf:typecheck`.
+  `pnpm cf:deploy`, typecheck with `pnpm cf:typecheck`. wrangler is not a
+  dependency: every script runs it through `scripts/wrangler.mjs`, which pins
+  the version (`pnpm dlx wrangler@<version>`; Renovate bumps it). Never call an
+  unpinned `pnpm dlx wrangler`.
 - **Response headers**: The Vercel/Netlify/Cloudflare deploy configs
   (`vercel.json`, `netlify.toml`, `public/_headers`) and all three Docker image
   variants (nginx config in `docker/nginx.conf.template`, static-web-server
@@ -1101,7 +1104,10 @@ const value = useVModel(props, 'value', emit);
   **cosign-signed CycloneDX SBOM attestation** (generated with
   `anchore/sbom-action`, attested with `cosign attest --type cyclonedx`). Verify
   with `cosign verify` / `cosign verify-attestation --type cyclonedx` (see README
-  "Verify image signatures"). Each image variant's CI Trivy scan runs in two
+  "Verify image signatures"); the documented identity is the exact workflow
+  and ref (`releases.yml@refs/tags/v...`), not a repository prefix. The release
+  and nightly workflows are read-only by default (write scopes per job), use no
+  Actions cache, and no checkout keeps the token (`persist-credentials: false`). Each image variant's CI Trivy scan runs in two
   tiers: a report-only full audit (includes unfixed CVEs, for visibility) and a
   **blocking** gate that fails only on *fixable* HIGH/CRITICAL.
 
