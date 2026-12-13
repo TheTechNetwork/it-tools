@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import { useHead } from '@unhead/vue';
 import { darkTheme, NGlobalStyle, NMessageProvider, NNotificationProvider } from 'naive-ui';
 import { RouterView, useRoute } from 'vue-router';
+import { useWebMcp } from './ai/use-webmcp';
 import { layouts } from './layouts';
 import { useStyleStore } from './stores/style.store';
 import { darkThemeOverrides, lightThemeOverrides } from './themes';
@@ -11,6 +13,15 @@ const styleStore = useStyleStore();
 
 const theme = computed(() => (styleStore.isDarkTheme ? darkTheme : null));
 const themeOverrides = computed(() => (styleStore.isDarkTheme ? darkThemeOverrides : lightThemeOverrides));
+
+// Canonical URL of every page: this host and the route's path, no query or hash.
+useHead(computed(() => {
+  const url = new URL(route.path, window.location.origin).href;
+  return { link: [{ rel: 'canonical', href: url }], meta: [{ property: 'og:url', content: url }] };
+}));
+
+// Lets the browser's AI agent use the tools, only if the visitor turned it on.
+useWebMcp();
 
 const { locale } = useI18n();
 

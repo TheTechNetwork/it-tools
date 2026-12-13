@@ -5,10 +5,24 @@ that exposes a growing set of its tools to AI assistants and other MCP clients.
 A call runs the same service function as the matching page of the web app, so the
 server doubles as a way to exercise the tools' logic without a browser.
 
-**Status: local only.** The server speaks MCP over stdio and is started by the
-client on your own machine. A remote endpoint (a Cloudflare Worker with a CPU
-budget and rate limiting) is built and tested in this repository but **not
-deployed**; see [Remote endpoint](#remote-endpoint-built-not-deployed).
+**Tools run on your device, never on our server.** That is the whole point of
+IT-Tools, and there is deliberately no hosted MCP endpoint. Two ways to give an
+AI agent the tools:
+
+- The **local server** (this page) speaks MCP over stdio. You build it from this
+  repository and add it to your AI client, which starts it on your own machine
+  and runs the tools there. It is not published as a package and nothing
+  installs or starts it for you, so it is off unless you set it up.
+  It makes no network requests either: the tools run in that local process.
+- **WebMCP in the browser, on by default.** Where the browser supports
+  [WebMCP](https://github.com/webmachinelearning/webmcp), every page offers the
+  same `search_tools` and `run_tool` to the browser's built-in agent, and they
+  run in that tab. A visitor can turn it off on the About page ("Let AI agents
+  in this browser use these tools"). See [WebMCP](#webmcp).
+
+For AI assistants that only read the site, it also publishes `/llms.txt` and
+`/llms-full.txt` and structured data on every tool page; see [AI-readable
+site](#ai-readable-site).
 
 ## Run it
 
@@ -61,13 +75,15 @@ errors are reserved for protocol mistakes (unknown method, malformed call).
   web app. Only its server core is imported (which brings `zod` and `ajv`);
   its HTTP pieces (`express`, `hono`, ...) are installed but not bundled.
 - **Thin server definition.** `src/mcp/server.ts` only declares what the server
-  offers: `createToolHandlers()` (the tool list and the `tools/call` handler,
-  transport-free and unit-tested directly) and `createMcpServer()`, which
-  registers them on the SDK's `Server`. A network transport would reuse both.
+  offers. `src/mcp/tool-handlers.ts` holds `createToolHandlers()` (the tool
+  list and the `tools/call` handler, transport-free, unit-tested directly, and
+  free of SDK imports so the browser can use it), and `createMcpServer()`
+  registers them on the SDK's `Server`.
 - **Opt-in catalog.** A tool is exposed only if it has a
   `src/tools/<tool>/<tool>.mcp.ts` file that is imported in `src/mcp/catalog.ts`.
 - **Separate bundle.** `vite.mcp.config.ts` builds `src/mcp/main.ts` into
-  `dist-mcp/`. The web app does not import any of it.
+  `dist-mcp/`. The web app only loads the catalog and the handlers, in their
+  own chunk, once a visitor turns WebMCP on; it never loads the SDK.
 
 ## Limits
 
@@ -75,7 +91,7 @@ Every call is bounded, so a client cannot make the server do unbounded work:
 
 | Limit | Value | Where |
 | --- | --- | --- |
-| Any string argument | 100,000 characters locally, 20,000 on the remote endpoint (a tool may set a lower `maxLength`) | `MAX_STRING_LENGTH` in `schema.ts`, `REMOTE_MAX_STRING_LENGTH` in `http.ts` |
+| Any string argument | 100,000 characters (a tool may set a lower `maxLength`) | `MAX_STRING_LENGTH` in `schema.ts` |
 | Numeric arguments | each declares a `minimum` and `maximum` (required by the type) | `mcp.types.ts` |
 | Tool output | 1,000,000 characters, else the call fails | `MAX_OUTPUT_LENGTH` in `server.ts` |
 | Tool error message | truncated to 500 characters | `MAX_ERROR_LENGTH` in `server.ts` |
@@ -136,8 +152,8 @@ the first two in CI):
   should use the same helpers; the hostile cases are in the "fails cleanly"
   list of `src/mcp/catalog.test.ts`.
 
-  With that, the slowest call at the remote limit (20,000 characters) is about
-  0.26 seconds (YAML), and at the local limit (100,000) about 0.8 seconds.
+  With that, the slowest call at 20,000 characters is about 0.26 seconds
+  (YAML), and at the limit (100,000) about 0.8 seconds.
 - **Dependencies**: the bundle contains only what the exposed services import
   (parsers and formatters such as `yaml`, `smol-toml`, `json5`,
   `xml-js`, `ua-parser-js`, plus `uuid`, `jose`, `netmask`, `cronstrue`,
@@ -159,68 +175,38 @@ file, image, camera and OCR tools.
 The local stdio server has no authentication, rate limiting or CPU budget,
 because its only client is the process that started it, and the SDK's stdio
 transport puts no limit on the size of one message (malformed lines are dropped
-without a reply). The remote endpoint below closes each of those for network
-use.
+without a reply). That is why it is never exposed on a network.
 
-## Remote endpoint (built, not deployed)
+## WebMCP
 
-`src/mcp/http.ts` serves the same catalog over MCP's Streamable HTTP transport,
-and `src/mcp/worker.ts` wraps it as a Cloudflare Worker (`wrangler.mcp.toml`).
-It is a **separate Worker** from the one that serves the web app, so its CPU
-limit, rate limit, bundle and failures are its own; its route
-(`tools.thetech.network/mcp`) takes precedence over the web app's custom domain
-for that one path.
+`src/ai/webmcp.ts` registers `search_tools` and `run_tool` with
+`document.modelContext.registerTool()` (or `navigator.modelContext` in early
+previews), from the same `createToolHandlers()` as the local server, so the same
+input and output limits apply. `src/ai/use-webmcp.ts` keeps the visitor's
+choice in local storage (`ai--webmcp-enabled`, default `true`), registers the
+tools while it is on, and aborts the registration's signal, which unregisters
+them, as soon as it is turned off. In a browser without the API nothing is
+registered and the About page says so. The tools run in the page: the browser
+passes the agent's arguments to `execute`, and nothing goes over the network.
 
-```sh
-pnpm mcp:build:worker   # writes dist-mcp/it-tools-mcp-worker.mjs
-pnpm mcp:smoke:worker   # runs it in the Workers runtime (workerd) and checks calls + limits
-pnpm cf:mcp:dev         # local endpoint at http://localhost:8787/mcp
-pnpm cf:mcp:deploy      # deploys it - only on the maintainer's go-ahead
-```
+## AI-readable site
 
-The endpoint is public and stateless: no sessions, no cookies, no credentials,
-no logging, nothing stored. What bounds a caller:
+- **`/llms.txt` and `/llms-full.txt`** ([llmstxt.org](https://llmstxt.org)):
+  every tool's title, page and description by category; the full file adds
+  keywords and the matching local MCP tool names. The `it-tools:llms-txt` plugin
+  in `vite.config.ts` builds them from the tools' source text
+  (`src/ai/tool-directory.ts`: `src/tools/index.ts`, each tool's `index.ts`,
+  `locales/en.yml`) and `src/ai/llms.ts`. Links are relative; set
+  `VITE_SITE_URL` at build time to make them absolute.
+- **Structured data**: each tool page carries schema.org `WebApplication`
+  JSON-LD (`src/ai/structured-data.ts`), plus its own description and Open
+  Graph title and description; the home page carries `WebSite`. Every page has a
+  canonical link and `og:url` for its own path (`App.vue`).
 
-| Protection | Value | Where |
-| --- | --- | --- |
-| CPU per request | 1,000 ms, enforced by the platform (the request is killed, error 1102) | `limits.cpu_ms` in `wrangler.mcp.toml` |
-| Requests per client | 60 per minute per IPv4 address or IPv6 /64, then `429` with `Retry-After` | `ratelimits` in `wrangler.mcp.toml`, `rateLimitKey` in `http.ts` |
-| No rate limiter available | `503` (fails closed: binding missing or erroring) | `http.ts` |
-| Request body | 256 kB, then `413` (checked while reading, not only from `Content-Length`) | `DEFAULT_MAX_BODY_BYTES` in `http.ts` |
-| String arguments | 20,000 characters | `REMOTE_MAX_STRING_LENGTH` in `http.ts` |
-| Messages per request | one; JSON-RPC batches are refused with `400` | `http.ts` |
-| Methods | `POST` only (`OPTIONS` for CORS); `GET`/`DELETE` answer `405` | `http.ts` |
-
-A tool call is synchronous and cannot be interrupted from inside the Worker, so
-the CPU limit is the backstop behind the input limits: the slowest call measured
-at the remote limits is about a quarter of the budget.
-
-How it was checked: `src/mcp/http.test.ts` covers every row above except the CPU
-limit and drives the endpoint with the SDK's own HTTP client;
-`scripts/mcp-worker-smoke.mjs` (CI) runs the built Worker in workerd with the
-production config and confirms tool calls, the size and batch limits and a real
-`429` from the rate-limit binding. The whole catalog test suite also passes
-against the Worker: `MCP_ENDPOINT=http://localhost:8787/mcp pnpm exec vitest run
-src/mcp/catalog.test.ts` (raise the rate limit in a local copy of the config
-first). That run is what found that the default build of the hashing library
-compiles WebAssembly at runtime, which Workers forbid; the Worker bundle uses
-its pure-JS build instead (`vite.mcp.config.ts`).
-
-Before going live:
-
-- **Workers Paid plan.** `limits.cpu_ms` needs it; the Free plan has a fixed
-  10 ms CPU budget, which is too little for the larger inputs.
-- **The CPU limit is not enforced by local tooling**, so it has not been seen
-  to trigger. After the first deploy, send a slow call with the limit
-  temporarily lowered and confirm error 1102.
-- **Rate limits are approximate and per Cloudflare location** (that is how the
-  binding works). For a strict or global cap, add a WAF rate limiting rule on
-  the route as well.
-- **No authentication, by design**: the tools are pure functions and hold no
-  data. Do not add a tool that reads anything private without adding auth
-  first.
-- The deploy itself is manual (`pnpm cf:mcp:deploy`); nothing in CI or Workers
-  Builds deploys this Worker.
+History: until December 2026 there was a remote MCP endpoint, first meant to run
+the catalog on a Cloudflare Worker and then reduced to a tool directory. It was
+never deployed and was removed: running tools on a server is against what
+IT-Tools is for, and the pieces above serve the same need on the device.
 
 ## Add a tool to the catalog
 

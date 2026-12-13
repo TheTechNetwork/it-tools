@@ -302,16 +302,19 @@ pnpm run script:create:tool my-tool-name
 
 It will create a directory in `src/tools` with the correct files, and a the import in `src/tools/index.ts`. You will just need to add the imported tool in the proper category and develop the tool.
 
-### MCP server
+### AI agents
 
-A subset of the tools is also available to AI assistants through a local [Model Context Protocol](https://modelcontextprotocol.io) server (stdio, no network access):
+The tools always run on your device. AI agents can use them in two ways:
+
+- **In the browser** (on by default): where the browser supports [WebMCP](https://github.com/webmachinelearning/webmcp), its built-in agent can find and run the tools in the page. You can turn this off on the About page.
+- **On your computer**: build the local [Model Context Protocol](https://modelcontextprotocol.io) server (stdio, no network access) and add it to your AI client. It is off unless you set it up:
 
 ```sh
 pnpm mcp:build
 claude mcp add it-tools -- node "$(pwd)/dist-mcp/it-tools-mcp.mjs"
 ```
 
-A remote variant (a rate-limited Cloudflare Worker) is built and tested in the repository but not deployed.
+There is no hosted MCP endpoint, so nothing you give a tool is sent to a server. For assistants that only read the site, it publishes [`/llms.txt`](https://llmstxt.org) and `/llms-full.txt`, and structured data on every tool page.
 
 See [docs/mcp.md](docs/mcp.md) for how it works, its limits, and how to expose another tool.
 

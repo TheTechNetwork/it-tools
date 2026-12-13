@@ -3,24 +3,41 @@ import type { Tool } from '@/tools/tools.types';
 import { useHead } from '@unhead/vue';
 
 import { useRoute } from 'vue-router';
+import { toJsonLd, toolPageStructuredData } from '@/ai/structured-data';
 import FavoriteButton from '@/components/FavoriteButton.vue';
 import BaseLayout from './base.layout.vue';
 
 const route = useRoute();
 
-const head = computed(() => ({
-  title: `${route.meta.name} - IT Tools`,
-  meta: [
-    {
-      name: 'description',
-      content: route.meta?.description as string,
-    },
-    {
-      name: 'keywords',
-      content: ((route.meta.keywords ?? []) as string[]).join(','),
-    },
-  ],
-}));
+const head = computed(() => {
+  const title = `${route.meta.name} - IT Tools`;
+  const description = route.meta?.description as string;
+  const keywords = (route.meta.keywords ?? []) as string[];
+  // Canonical and og:url are set for every page in App.vue.
+  const url = new URL(route.path, window.location.origin).href;
+
+  return {
+    title,
+    meta: [
+      { name: 'description', content: description },
+      { name: 'keywords', content: keywords.join(',') },
+      { property: 'og:title', content: title },
+      { property: 'og:description', content: description },
+    ],
+    script: [
+      {
+        type: 'application/ld+json' as const,
+        innerHTML: toJsonLd(toolPageStructuredData({
+          name: String(route.meta.name),
+          description,
+          url,
+          keywords,
+          category: route.meta.category as string | undefined,
+        })),
+      },
+    ],
+  };
+});
 useHead(head);
 const { t } = useI18n();
 

@@ -1,33 +1,13 @@
-import process from 'node:process';
 import { describe, expect, it } from 'vitest';
 import { mcpCatalog } from './catalog';
 import { createToolHandlers } from './server';
 
 const handlers = createToolHandlers({ tools: mcpCatalog });
 
-// Set MCP_ENDPOINT (e.g. http://localhost:8787/mcp from `pnpm cf:mcp:dev`) to
-// run the same cases against a live remote endpoint instead of in-process.
-// That is how the catalog is checked on the Workers runtime; see docs/mcp.md.
-const endpoint = process.env.MCP_ENDPOINT;
-
 interface CallResult { content: { text: string }[]; isError?: boolean }
 
 async function callRunTool(name: string, args: Record<string, unknown>): Promise<CallResult> {
-  const params = { name: 'run_tool', arguments: { name, arguments: args } };
-  if (!endpoint) {
-    return handlers.callTool(params)!;
-  }
-
-  const response = await fetch(endpoint, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', 'accept': 'application/json, text/event-stream' },
-    body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params }),
-  });
-  const body = await response.text();
-  if (!response.ok) {
-    throw new Error(`${endpoint} answered ${response.status}: ${body.slice(0, 300)}`);
-  }
-  return JSON.parse(body).result;
+  return handlers.callTool({ name: 'run_tool', arguments: { name, arguments: args } })!;
 }
 
 async function run(name: string, args: Record<string, unknown>) {
