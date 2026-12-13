@@ -18,8 +18,8 @@ import Components from 'unplugin-vue-components/vite';
 import markdown from 'unplugin-vue-markdown/vite';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
-import svgLoader from 'vite-svg-loader';
 import { configDefaults } from 'vitest/config';
+import { compileTemplate } from 'vue/compiler-sfc';
 import { renderLlmsFullTxt, renderLlmsTxt } from './src/ai/llms';
 import { buildDirectory } from './src/ai/tool-directory';
 
@@ -104,6 +104,30 @@ function llmsTxt(): Plugin {
   };
 }
 
+// `import Icon from './icon.svg?component'` gives a Vue component that renders
+// the SVG inline (so it can use currentColor). The SVG files are kept already
+// optimized; this only compiles them. Replaces vite-svg-loader, whose svgo
+// dependency tree carried advisories and did nothing the files now don't need.
+function svgComponent(): Plugin {
+  return {
+    name: 'it-tools:svg-component',
+    enforce: 'pre',
+    load(id) {
+      const [path, query] = id.split('?', 2);
+      if (!path.endsWith('.svg') || query !== 'component') {
+        return;
+      }
+      // compileTemplate would drop a <style> element; keep it as a component.
+      const source = readFileSync(path, 'utf8').replace(/<style/g, '<component is="style"').replace(/<\/style/g, '</component');
+      const { code, errors } = compileTemplate({ id: JSON.stringify(id), source, filename: path, transformAssetUrls: false });
+      if (errors.length > 0) {
+        throw new Error(`Cannot compile ${path}: ${errors.map(String).join('; ')}`);
+      }
+      return `${code}\nexport default { render }`;
+    },
+  };
+}
+
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [
@@ -151,7 +175,7 @@ export default defineConfig({
     }),
     vueJsx(),
     markdown(),
-    svgLoader(),
+    svgComponent(),
     VitePWA({
       // 'prompt' lets a new service worker wait until the user chooses to
       // reload (surfaced by <PwaReloadPrompt />), instead of silently

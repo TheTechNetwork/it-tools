@@ -628,7 +628,7 @@ tools:
 - `unplugin-icons`: Icon components
 - `vite-plugin-pwa`: PWA manifest and service worker
 - `vite-plugin-vue-markdown`: Markdown support
-- `vite-svg-loader`: SVG as components
+- `svgComponent` (in-repo, `vite.config.ts`): `*.svg?component` as Vue components
 - `unocss/vite`: Utility CSS
 
 ### Auto-imports
