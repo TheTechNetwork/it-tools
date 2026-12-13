@@ -21,9 +21,8 @@ afterEach(() => {
 });
 
 describe('useWebMcp', () => {
-  it('is off by default', () => {
-    expect(webMcpEnabled.value).toBe(false);
-    expect(localStorage.getItem('ai--webmcp-enabled')).not.toBe('true');
+  it('is on by default', () => {
+    expect(webMcpEnabled.value).toBe(true);
   });
 
   it('reports whether the browser has WebMCP', () => {

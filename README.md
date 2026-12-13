@@ -304,10 +304,10 @@ It will create a directory in `src/tools` with the correct files, and a the impo
 
 ### AI agents
 
-The tools always run on your device. AI agents can use them in two ways, both off by default:
+The tools always run on your device. AI agents can use them in two ways:
 
-- **In the browser**: turn on "Let AI agents in this browser use these tools" on the About page. Where the browser supports [WebMCP](https://github.com/webmachinelearning/webmcp), its built-in agent can then find and run the tools in that tab.
-- **On your computer**: build the local [Model Context Protocol](https://modelcontextprotocol.io) server (stdio, no network access) and add it to your AI client:
+- **In the browser** (on by default): where the browser supports [WebMCP](https://github.com/webmachinelearning/webmcp), its built-in agent can find and run the tools in the page. You can turn this off on the About page.
+- **On your computer**: build the local [Model Context Protocol](https://modelcontextprotocol.io) server (stdio, no network access) and add it to your AI client. It is off unless you set it up:
 
 ```sh
 pnpm mcp:build

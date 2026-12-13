@@ -1116,16 +1116,18 @@ const value = useVModel(props, 'value', emit);
 Tools run on the user's device, never on a server: there is deliberately **no
 hosted MCP endpoint** (one was built and removed in December 2026). Do not add
 one, or anything else that sends tool input to a server. `docs/mcp.md` is the
-reference. Two ways to give AI agents the tools, both **off by default**:
+reference. Two ways to give AI agents the tools:
 
 - **Local MCP server (stdio)** - `src/mcp/main.ts`; `pnpm mcp:build` ->
   `dist-mcp/it-tools-mcp.mjs`, `pnpm mcp:smoke` to check it. The user builds it
-  and adds it to their AI client; it is not published or started for them.
-- **WebMCP** - `src/ai/webmcp.ts` + `src/ai/use-webmcp.ts`: when the visitor
-  turns on the switch on the About page (local storage `ai--webmcp-enabled`,
-  default `false`) and the browser has `document.modelContext`, the page
-  registers the same `search_tools` / `run_tool` over the same catalog, run in
-  the tab. The catalog is a lazy chunk, loaded only once it is on.
+  and adds it to their AI client; it is not published or started for them,
+  so it is **off unless they set it up**. It makes no network requests.
+- **WebMCP, on by default** - `src/ai/webmcp.ts` + `src/ai/use-webmcp.ts`:
+  when the browser has `document.modelContext`, the page registers the same
+  `search_tools` / `run_tool` over the same catalog, run in the tab. The visitor
+  can turn it off with the switch on the About page (local storage
+  `ai--webmcp-enabled`, default `true`). The catalog is a lazy chunk, loaded
+  only in browsers with the API while the setting is on.
 
 The site is also **AI-readable**: `/llms.txt` and `/llms-full.txt` are built by
 the `it-tools:llms-txt` plugin in `vite.config.ts` from the tools' source text

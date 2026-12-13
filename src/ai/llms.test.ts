@@ -17,7 +17,7 @@ describe('llms.txt', () => {
     expect(text).toContain('## Converter\n\n- [Base64 string encoder/decoder](/base64-string-converter): Encode and decode base64.\n');
     expect(text.indexOf('## Crypto')).toBeLessThan(text.indexOf('## Converter'));
     expect(text).toContain('## Optional\n\n- [Full tool list](/llms-full.txt)');
-    expect(text).toContain('off by default');
+    expect(text).toContain('A visitor can turn this off on the About page');
   });
 
   it('makes links absolute when given a site URL', () => {

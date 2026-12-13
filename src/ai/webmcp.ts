@@ -1,7 +1,7 @@
 // WebMCP (https://github.com/webmachinelearning/webmcp): lets an AI agent built
 // into the visitor's browser use the site's tools in the page itself, so the
-// input never leaves the device. Off by default: the visitor turns it on in the
-// About page (see ./use-webmcp.ts), and nothing is registered in browsers
+// input never leaves the device. On by default; the visitor can turn it off on
+// the About page (see ./use-webmcp.ts). Nothing is registered in browsers
 // without the API.
 //
 // The page offers the same two tools as the local MCP server (search_tools and

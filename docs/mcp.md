@@ -7,17 +7,18 @@ server doubles as a way to exercise the tools' logic without a browser.
 
 **Tools run on your device, never on our server.** That is the whole point of
 IT-Tools, and there is deliberately no hosted MCP endpoint. Two ways to give an
-AI agent the tools, both off by default:
+AI agent the tools:
 
 - The **local server** (this page) speaks MCP over stdio. You build it from this
   repository and add it to your AI client, which starts it on your own machine
   and runs the tools there. It is not published as a package and nothing
-  installs or starts it for you.
-- **WebMCP in the browser.** On the site's About page, a visitor can turn on
-  "Let AI agents in this browser use these tools". Where the browser supports
-  [WebMCP](https://github.com/webmachinelearning/webmcp), the page then offers
-  the same `search_tools` and `run_tool` to the browser's built-in agent, and
-  they run in that tab. See [WebMCP](#webmcp).
+  installs or starts it for you, so it is off unless you set it up.
+  It makes no network requests either: the tools run in that local process.
+- **WebMCP in the browser, on by default.** Where the browser supports
+  [WebMCP](https://github.com/webmachinelearning/webmcp), every page offers the
+  same `search_tools` and `run_tool` to the browser's built-in agent, and they
+  run in that tab. A visitor can turn it off on the About page ("Let AI agents
+  in this browser use these tools"). See [WebMCP](#webmcp).
 
 For AI assistants that only read the site, it also publishes `/llms.txt` and
 `/llms-full.txt` and structured data on every tool page; see [AI-readable
@@ -182,7 +183,7 @@ without a reply). That is why it is never exposed on a network.
 `document.modelContext.registerTool()` (or `navigator.modelContext` in early
 previews), from the same `createToolHandlers()` as the local server, so the same
 input and output limits apply. `src/ai/use-webmcp.ts` keeps the visitor's
-choice in local storage (`ai--webmcp-enabled`, default `false`), registers the
+choice in local storage (`ai--webmcp-enabled`, default `true`), registers the
 tools while it is on, and aborts the registration's signal, which unregisters
 them, as soon as it is turned off. In a browser without the API nothing is
 registered and the About page says so. The tools run in the page: the browser

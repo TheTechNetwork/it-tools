@@ -38,7 +38,7 @@ about:
   aiAgents:
     title: AI agents
     toggle: Let AI agents in this browser use these tools
-    description: When this is on, an AI agent built into your browser can find and run the tools on this page, through WebMCP. The tools run in this tab, so nothing you give them is sent to a server. It is off by default and the setting is kept in this browser only.
+    description: When this is on, an AI agent built into your browser can find and run the tools on this page, through WebMCP. The tools run in this tab, so nothing you give them is sent to a server. It is on by default; turn it off here if you prefer. The setting is kept in this browser only.
     unsupported: Your browser does not support WebMCP yet, so this setting has no effect here.
     local: You can also run the tools from an AI app on your own computer with the local MCP server. It is not installed or enabled by default; see the source repository's docs/mcp.md to build it.
   content: >

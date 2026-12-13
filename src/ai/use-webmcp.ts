@@ -2,15 +2,16 @@ import { useStorage } from '@vueuse/core';
 import { watch } from 'vue';
 import { getModelContext, registerWebMcpTools } from './webmcp';
 
-// The visitor's choice, kept in this browser only. Off by default.
-export const webMcpEnabled = useStorage('ai--webmcp-enabled', false);
+// The visitor's choice, kept in this browser only. On by default: the tools run
+// in the page, so an agent using them sends nothing anywhere.
+export const webMcpEnabled = useStorage('ai--webmcp-enabled', true);
 
 export function isWebMcpSupported(): boolean {
   return getModelContext() !== undefined;
 }
 
 // Called once from App.vue: registers the tools while the setting is on, and
-// unregisters them as soon as it is turned off.
+// unregisters them as soon as the visitor turns it off on the About page.
 export function useWebMcp() {
   let controller: AbortController | undefined;
 
