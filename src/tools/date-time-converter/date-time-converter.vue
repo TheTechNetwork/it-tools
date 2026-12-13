@@ -1,102 +1,18 @@
 <script setup lang="ts">
-import type { DateFormat, ToDateMapper } from './date-time-converter.types';
-import {
-  formatISO,
-  formatISO9075,
-  formatRFC3339,
-  formatRFC7231,
-  fromUnixTime,
-  getTime,
-  getUnixTime,
-  isDate,
-  isValid,
-  parseISO,
-  parseJSON,
-} from 'date-fns';
+import type { DateFormat } from './date-time-converter.types';
+import { isDate, isValid } from 'date-fns';
 import { useValidation } from '@/composable/validation';
 import { withDefaultOnError } from '@/utils/defaults';
-import {
-  dateToExcelFormat,
-  excelFormatToDate,
-  isExcelFormat,
-  isISO8601DateTimeString,
-  isISO9075DateString,
-  isMongoObjectId,
-  isRFC3339DateString,
-  isRFC7231DateString,
-  isTimestamp,
-  isUnixTimestamp,
-  isUTCDateString,
-} from './date-time-converter.models';
+import { dateFormats } from './date-time-converter.service';
 
 const { t } = useI18n();
 
 const inputDate = ref('');
 
-const toDate: ToDateMapper = date => new Date(date);
-
-const formats = computed<DateFormat[]>(() => [
-  {
-    name: t('tools.date-converter.formats.jsLocale'),
-    fromDate: date => date.toString(),
-    toDate,
-    formatMatcher: () => false,
-  },
-  {
-    name: t('tools.date-converter.formats.iso8601'),
-    fromDate: formatISO,
-    toDate: parseISO,
-    formatMatcher: date => isISO8601DateTimeString(date),
-  },
-  {
-    name: t('tools.date-converter.formats.iso9075'),
-    fromDate: formatISO9075,
-    toDate: parseISO,
-    formatMatcher: date => isISO9075DateString(date),
-  },
-  {
-    name: t('tools.date-converter.formats.rfc3339'),
-    fromDate: formatRFC3339,
-    toDate,
-    formatMatcher: date => isRFC3339DateString(date),
-  },
-  {
-    name: t('tools.date-converter.formats.rfc7231'),
-    fromDate: formatRFC7231,
-    toDate,
-    formatMatcher: date => isRFC7231DateString(date),
-  },
-  {
-    name: t('tools.date-converter.formats.unixTimestamp'),
-    fromDate: date => String(getUnixTime(date)),
-    toDate: sec => fromUnixTime(+sec),
-    formatMatcher: date => isUnixTimestamp(date),
-  },
-  {
-    name: t('tools.date-converter.formats.timestamp'),
-    fromDate: date => String(getTime(date)),
-    toDate: ms => parseJSON(ms),
-    formatMatcher: date => isTimestamp(date),
-  },
-  {
-    name: t('tools.date-converter.formats.utc'),
-    fromDate: date => date.toUTCString(),
-    toDate,
-    formatMatcher: date => isUTCDateString(date),
-  },
-  {
-    name: t('tools.date-converter.formats.mongoObjectId'),
-    fromDate: date => `${Math.floor(date.getTime() / 1000).toString(16)}0000000000000000`,
-    toDate: objectId => new Date(Number.parseInt(objectId.substring(0, 8), 16) * 1000),
-    formatMatcher: date => isMongoObjectId(date),
-  },
-  {
-    name: t('tools.date-converter.formats.excel'),
-    fromDate: date => dateToExcelFormat(date),
-    toDate: excelFormatToDate,
-    formatMatcher: isExcelFormat,
-  },
-]);
+const formats = computed<DateFormat[]>(() => dateFormats.map(format => ({
+  ...format,
+  name: t(`tools.date-converter.formats.${format.key}`),
+})));
 
 const formatIndex = ref(6);
 const now = useNow();

@@ -1,55 +1,50 @@
 <script setup lang="ts">
 import type { Colord } from 'colord';
-import { colord, extend } from 'colord';
-import cmykPlugin from 'colord/plugins/cmyk';
-import hwbPlugin from 'colord/plugins/hwb';
-import lchPlugin from 'colord/plugins/lch';
-import namesPlugin from 'colord/plugins/names';
+import { colord } from 'colord';
 import { buildColorFormat } from './color-converter.models';
+import { colorFormatters } from './color-converter.service';
 
 const { t } = useI18n();
-
-extend([cmykPlugin, hwbPlugin, namesPlugin, lchPlugin]);
 
 const formats = {
   picker: buildColorFormat({
     label: t('tools.color-converter.colorPicker'),
-    format: (v: Colord) => v.toHex(),
+    format: colorFormatters.hex,
     type: 'color-picker',
   }),
   hex: buildColorFormat({
     label: 'hex',
-    format: (v: Colord) => v.toHex(),
+    format: colorFormatters.hex,
     placeholder: t('tools.color-converter.hexPlaceholder'),
   }),
   rgb: buildColorFormat({
     label: 'rgb',
-    format: (v: Colord) => v.toRgbString(),
+    format: colorFormatters.rgb,
     placeholder: t('tools.color-converter.rgbPlaceholder'),
   }),
   hsl: buildColorFormat({
     label: 'hsl',
-    format: (v: Colord) => v.toHslString(),
+    format: colorFormatters.hsl,
     placeholder: t('tools.color-converter.hslPlaceholder'),
   }),
   hwb: buildColorFormat({
     label: 'hwb',
-    format: (v: Colord) => v.toHwbString(),
+    format: colorFormatters.hwb,
     placeholder: t('tools.color-converter.hwbPlaceholder'),
   }),
   lch: buildColorFormat({
     label: 'lch',
-    format: (v: Colord) => v.toLchString(),
+    format: colorFormatters.lch,
     placeholder: t('tools.color-converter.lchPlaceholder'),
   }),
   cmyk: buildColorFormat({
     label: 'cmyk',
-    format: (v: Colord) => v.toCmykString(),
+    format: colorFormatters.cmyk,
     placeholder: t('tools.color-converter.cmykPlaceholder'),
   }),
   name: buildColorFormat({
     label: t('tools.color-converter.name'),
-    format: (v: Colord) => v.toName({ closest: true }) ?? t('tools.color-converter.unknown'),
+    format: (v: Colord) => colorFormatters.name(v) ?? t('tools.color-converter.unknown'),
     placeholder: t('tools.color-converter.namePlaceholder'),
   }),
 };

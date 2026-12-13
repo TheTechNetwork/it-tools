@@ -46,49 +46,36 @@ export function getDefaultCountryCode({
   return (lookup.byIso(countryCode)?.iso2 ?? defaultCode) as CountryCode;
 }
 
-export function parsePhoneNumberDetails({ phoneNumber, defaultCountryCode }: { phoneNumber: string; defaultCountryCode?: CountryCode }) {
+export function getPhoneNumberInfo({ phoneNumber, defaultCountryCode }: { phoneNumber: string; defaultCountryCode?: CountryCode }) {
   const parsed = parsePhoneNumber(phoneNumber, defaultCountryCode);
 
+  return {
+    countryCode: parsed.country,
+    country: getFullCountryName(parsed.country),
+    countryCallingCode: parsed.countryCallingCode,
+    isValid: parsed.isValid(),
+    isPossible: parsed.isPossible(),
+    type: formatTypeToHumanReadable(parsed.getType()),
+    international: parsed.formatInternational(),
+    national: parsed.formatNational(),
+    e164: parsed.format('E.164'),
+    rfc3966: parsed.format('RFC3966'),
+  };
+}
+
+export function parsePhoneNumberDetails(args: { phoneNumber: string; defaultCountryCode?: CountryCode }) {
+  const info = getPhoneNumberInfo(args);
+
   return [
-    {
-      label: 'Country',
-      value: parsed.country,
-    },
-    {
-      label: 'Country',
-      value: getFullCountryName(parsed.country),
-    },
-    {
-      label: 'Country calling code',
-      value: parsed.countryCallingCode,
-    },
-    {
-      label: 'Is valid?',
-      value: booleanToHumanReadable(parsed.isValid()),
-    },
-    {
-      label: 'Is possible?',
-      value: booleanToHumanReadable(parsed.isPossible()),
-    },
-    {
-      label: 'Type',
-      value: formatTypeToHumanReadable(parsed.getType()),
-    },
-    {
-      label: 'International format',
-      value: parsed.formatInternational(),
-    },
-    {
-      label: 'National format',
-      value: parsed.formatNational(),
-    },
-    {
-      label: 'E.164 format',
-      value: parsed.format('E.164'),
-    },
-    {
-      label: 'RFC3966 format',
-      value: parsed.format('RFC3966'),
-    },
+    { label: 'Country', value: info.countryCode },
+    { label: 'Country', value: info.country },
+    { label: 'Country calling code', value: info.countryCallingCode },
+    { label: 'Is valid?', value: booleanToHumanReadable(info.isValid) },
+    { label: 'Is possible?', value: booleanToHumanReadable(info.isPossible) },
+    { label: 'Type', value: info.type },
+    { label: 'International format', value: info.international },
+    { label: 'National format', value: info.national },
+    { label: 'E.164 format', value: info.e164 },
+    { label: 'RFC3966 format', value: info.rfc3966 },
   ];
 }

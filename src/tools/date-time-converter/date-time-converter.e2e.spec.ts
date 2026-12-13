@@ -31,4 +31,15 @@ test.describe('Date time converter - json to yaml', () => {
     expect((await page.getByTestId('Mongo ObjectID').inputValue()).trim()).toEqual('64371e400000000000000000');
     expect((await page.getByTestId('Excel date/time').inputValue()).trim()).toEqual('45028.88222222222');
   });
+
+  test('A timestamp in milliseconds is read with the default format', async ({ page }) => {
+    await page.getByTestId('date-time-converter-input').fill('1681333824000');
+
+    const format = await page.getByTestId('date-time-converter-format-select').innerText();
+    expect(format.trim()).toEqual('Timestamp');
+
+    expect((await page.getByTestId('UTC format').inputValue()).trim()).toEqual('Wed, 12 Apr 2023 21:10:24 GMT');
+    expect((await page.getByTestId('Unix timestamp').inputValue()).trim()).toEqual('1681333824');
+    expect((await page.getByTestId('Mongo ObjectID').inputValue()).trim()).toEqual('64371e400000000000000000');
+  });
 });

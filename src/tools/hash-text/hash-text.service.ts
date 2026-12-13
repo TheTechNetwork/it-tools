@@ -1,4 +1,5 @@
-import { bytesToHex } from '@awasm/noble/utils.js';
+import { keccak_512, md5, ripemd160, sha1, sha224, sha256, sha384, sha512 } from '@awasm/noble';
+import { bytesToHex, utf8ToBytes } from '@awasm/noble/utils.js';
 
 export type Encoding = 'Bin' | 'Hex' | 'Base64' | 'Base64url';
 
@@ -31,4 +32,23 @@ export function formatBytes(bytes: Uint8Array, encoding: Encoding): string {
   return encoding === 'Base64url'
     ? base64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
     : base64;
+}
+
+export const hashAlgorithms = {
+  MD5: md5,
+  SHA1: sha1,
+  SHA256: sha256,
+  SHA224: sha224,
+  SHA512: sha512,
+  SHA384: sha384,
+  // crypto-js's "SHA3" was actually Keccak (the pre-NIST padding); keccak_512
+  // reproduces the exact output the tool has always shown for the "SHA3" row.
+  SHA3: keccak_512,
+  RIPEMD160: ripemd160,
+} as const;
+
+export type HashAlgorithm = keyof typeof hashAlgorithms;
+
+export function hashText({ text, algorithm, encoding = 'Hex' }: { text: string; algorithm: HashAlgorithm; encoding?: Encoding }): string {
+  return formatBytes(hashAlgorithms[algorithm](utf8ToBytes(text)), encoding);
 }

@@ -1,22 +1,20 @@
 <script setup lang="ts">
 import type { CKeyValueListItems } from '@/ui/c-key-value-list/c-key-value-list.types';
-import { extractIBAN, friendlyFormatIBAN, isQRIBAN, validateIBAN } from 'ibantools';
-import { getFriendlyErrors } from './iban-validator-and-parser.service';
+import { friendlyFormatIBAN } from 'ibantools';
+import { normalizeIban, parseIban } from './iban-validator-and-parser.service';
 
 const { t } = useI18n();
 
 const rawIban = ref('');
 
 const ibanInfo = computed<CKeyValueListItems>(() => {
-  const iban = rawIban.value.toUpperCase().replace(/\s/g, '').replace(/-/g, '');
+  const iban = normalizeIban(rawIban.value);
 
   if (iban === '') {
     return [];
   }
 
-  const { valid: isIbanValid, errorCodes } = validateIBAN(iban);
-  const { countryCode, bban } = extractIBAN(iban);
-  const errors = getFriendlyErrors(errorCodes);
+  const { isValid: isIbanValid, errors, isQrIban, countryCode, bban, friendlyFormat } = parseIban(iban);
 
   return [
 
@@ -33,7 +31,7 @@ const ibanInfo = computed<CKeyValueListItems>(() => {
     },
     {
       label: t('tools.iban-validator-and-parser.isQrIban'),
-      value: isQRIBAN(iban),
+      value: isQrIban,
       showCopyButton: false,
     },
     {
@@ -46,7 +44,7 @@ const ibanInfo = computed<CKeyValueListItems>(() => {
     },
     {
       label: t('tools.iban-validator-and-parser.friendlyFormat'),
-      value: friendlyFormatIBAN(iban),
+      value: friendlyFormat,
     },
   ];
 });
