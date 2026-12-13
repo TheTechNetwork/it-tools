@@ -3,6 +3,7 @@ import type { SignatureInfo } from './pdf-signature-checker.types';
 import verifyPDF from 'pdf-signature-reader';
 import { formatBytes } from '@/utils/convert';
 import PdfSignatureDetails from './components/pdf-signature-details.vue';
+import { getSignatureProblems } from './pdf-signature-checker.status';
 
 const { t } = useI18n();
 
@@ -16,9 +17,10 @@ async function onVerifyClicked(uploadedFile: File) {
 
   status.value = 'loading';
   try {
+    // On a parse failure the reader returns { verified: false, message } without signatures.
     const { signatures: parsedSignatures } = verifyPDF(fileBuffer);
-    signatures.value = parsedSignatures;
-    status.value = 'parsed';
+    signatures.value = parsedSignatures ?? [];
+    status.value = parsedSignatures ? 'parsed' : 'error';
   }
   catch {
     signatures.value = [];
@@ -55,6 +57,15 @@ async function onVerifyClicked(uploadedFile: File) {
       <div mb-2 font-bold>
         {{ t('tools.pdf-signature-checker.signatureCertificates', { number: index + 1 }) }}
       </div>
+
+      <n-alert v-if="getSignatureProblems(signature).length" type="error" mb-2 data-test-id="signature-problems">
+        <div v-for="problem of getSignatureProblems(signature)" :key="problem">
+          {{ t(`tools.pdf-signature-checker.status.${problem}`) }}
+        </div>
+      </n-alert>
+      <n-alert v-else type="success" mb-2 data-test-id="signature-verified">
+        {{ t('tools.pdf-signature-checker.status.verified') }}
+      </n-alert>
 
       <PdfSignatureDetails :signature="signature" />
     </div>

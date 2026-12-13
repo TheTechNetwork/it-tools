@@ -1,6 +1,7 @@
+import type { Ref } from 'vue';
 import { useStorage } from '@vueuse/core';
 import { useRouteQuery } from '@vueuse/router';
-import { computed } from 'vue';
+import { computed, ref, watch } from 'vue';
 
 const transformers = {
   number: {
@@ -47,16 +48,16 @@ export function useQueryParamOrStorage<T>({ name, storageName, defaultValue }: {
   const proxyDefaultValue = transformer.toQuery(defaultValue as never);
   const proxy = useRouteQuery(name, proxyDefaultValue);
 
-  const r = ref(defaultValue);
+  // A value from the URL is shown, but only saved once the user changes it:
+  // a shared link must not change what later visits start with.
+  const r = ref((proxy.value && proxy.value !== proxyDefaultValue
+    ? transformer.fromQuery(proxy.value) as unknown as T
+    : storageRef.value as T)) as Ref<T>;
 
   watch(r, (value) => {
     proxy.value = transformer.toQuery(value as never);
     storageRef.value = value as never;
   }, { deep: true });
-
-  r.value = (proxy.value && proxy.value !== proxyDefaultValue
-    ? transformer.fromQuery(proxy.value) as unknown as T
-    : storageRef.value as T) as never;
 
   return r;
 }

@@ -263,10 +263,10 @@ export default defineConfig({
       // get locked in as the new floor. Commit the bumped values.
       thresholds: {
         autoUpdate: true,
-        lines: 98.65,
-        statements: 98.67,
+        lines: 98.68,
+        statements: 98.69,
         functions: 99.37,
-        branches: 97.77,
+        branches: 97.84,
       },
     },
   },

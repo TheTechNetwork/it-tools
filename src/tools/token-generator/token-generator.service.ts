@@ -1,3 +1,5 @@
+export const MAX_TOKEN_LENGTH = 512;
+
 export function createToken({
   withUppercase = true,
   withLowercase = true,
@@ -24,7 +26,9 @@ export function createToken({
     return '';
   }
 
-  return Array.from({ length }, () => allAlphabet.charAt(randomIndex(allAlphabet.length))).join('');
+  // The length can come from a shared link (?length=), so it is clamped.
+  const size = Number.isFinite(length) ? Math.min(MAX_TOKEN_LENGTH, Math.max(0, Math.trunc(length))) : 0;
+  return Array.from({ length: size }, () => allAlphabet.charAt(randomIndex(allAlphabet.length))).join('');
 }
 
 // Uniformly pick an integer in [0, max) using the crypto RNG. Rejection sampling

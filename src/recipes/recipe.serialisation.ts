@@ -20,6 +20,9 @@ export function encodeRecipe(recipe: Recipe): string {
     .replace(/=+$/, '');
 }
 
+// A recipe can arrive in a shared link and runs as soon as it loads.
+export const MAX_RECIPE_STEPS = 100;
+
 export function decodeRecipe(encoded: string): Recipe {
   const base64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
   const binary = atob(base64.padEnd(Math.ceil(base64.length / 4) * 4, '='));
@@ -28,6 +31,9 @@ export function decodeRecipe(encoded: string): Recipe {
 
   if (!Array.isArray(parsed)) {
     throw new TypeError('A recipe must be a list of steps');
+  }
+  if (parsed.length > MAX_RECIPE_STEPS) {
+    throw new RangeError(`A recipe can have at most ${MAX_RECIPE_STEPS} steps`);
   }
 
   return parsed.map((step, index) => {

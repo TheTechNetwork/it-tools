@@ -190,4 +190,22 @@ describe('useQueryParamOrStorage', () => {
     expect(result.value).toBe('raw-string');
     wrapper.unmount();
   });
+
+  it('does not save a value that came from the query until the user changes it', async () => {
+    window.localStorage.setItem('test-storage-g', 'from-storage');
+
+    const { result, wrapper } = await withSetup(
+      () => useQueryParamOrStorage({ name: 'p', storageName: 'test-storage-g', defaultValue: 'fallback' }),
+      { initialQuery: { p: 'from-a-shared-link' } },
+    );
+    await flushRouteWrites();
+
+    expect(result.value).toBe('from-a-shared-link');
+    expect(window.localStorage.getItem('test-storage-g')).toBe('from-storage');
+
+    result.value = 'typed';
+    await flushRouteWrites();
+    expect(window.localStorage.getItem('test-storage-g')).toBe('typed');
+    wrapper.unmount();
+  });
 });

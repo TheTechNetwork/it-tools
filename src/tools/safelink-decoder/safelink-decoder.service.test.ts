@@ -18,4 +18,16 @@ describe('safelink-decoder', () => {
       });
     });
   });
+
+  it('refuses a link whose host is not a SafeLinks host', () => {
+    for (const url of [
+      'https://evil.example/?x=.safelinks.protection.outlook.com&url=https%3A%2F%2Fbank.example',
+      'https://evil.example/aus01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fbank.example',
+      'https://aus01.safelinks.protection.outlook.com.evil.example/?url=https%3A%2F%2Fbank.example',
+      'http://aus01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fbank.example',
+      'not a url',
+    ]) {
+      expect(() => decodeSafeLinksURL(url), url).toThrow('Invalid SafeLinks URL provided');
+    }
+  });
 });

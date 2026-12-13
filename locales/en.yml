@@ -994,6 +994,12 @@ tools:
     dragDrop: Drag and drop a PDF file here, or click to select a file
     noSignatures: No signatures found in the provided file.
     signatureCertificates: 'Signature {number} certificates :'
+    status:
+      verified: The signature verified, and the file has not been changed since it was signed.
+      integrity: The file was changed after it was signed, or the signature does not match it.
+      authenticity: The signing certificate could not be traced to a trusted authority.
+      expired: A certificate of this signature has expired.
+      unverified: The signature could not be verified.
     details:
       validityPeriod: Validity period
       issuedBy: Issued by
