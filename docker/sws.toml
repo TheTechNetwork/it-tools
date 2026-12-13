@@ -20,14 +20,18 @@ security-headers = false
 
 [advanced]
 # Security headers on every response. SWS merges headers from all matching
-# `source` globs, so the more specific /assets and /index.html rules below add
-# their Cache-Control on top of these rather than replacing them.
+# `source` globs, so the more specific /assets rule below adds its
+# Cache-Control on top of these. SWS matches globs against the requested path,
+# not the file served, so a deep link answered by the SPA fallback (say
+# /base64-string-converter) only matches `**`: the no-cache here is what keeps
+# that shell from being cached, as nginx does via `location = /index.html`.
 [[advanced.headers]]
 source = "**"
 [advanced.headers.headers]
 X-Content-Type-Options = "nosniff"
 X-Frame-Options = "SAMEORIGIN"
 Referrer-Policy = "strict-origin-when-cross-origin"
+Cache-Control = "no-cache"
 Permissions-Policy = "camera=(self), microphone=(self), geolocation=()"
 # Matches the nginx variants' CSP. The only allowed origin beyond 'self' is the
 # first-party OCR asset host (assets.thetech.network), which serves the
@@ -36,14 +40,9 @@ Permissions-Policy = "camera=(self), microphone=(self), geolocation=()"
 # worker/blob (Monaco) are the only other relaxations.
 Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-eval' https://assets.thetech.network; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://assets.thetech.network; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
 
-# Content-hashed assets can be cached for a year.
+# Content-hashed assets can be cached for a year. Listed after `**`, so its
+# Cache-Control replaces the no-cache above.
 [[advanced.headers]]
 source = "/assets/**"
 [advanced.headers.headers]
 Cache-Control = "public, max-age=31536000, immutable"
-
-# The SPA shell must always be revalidated so new asset hashes are picked up.
-[[advanced.headers]]
-source = "/index.html"
-[advanced.headers.headers]
-Cache-Control = "no-cache"
