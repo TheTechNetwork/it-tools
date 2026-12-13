@@ -110,12 +110,17 @@ the first two in CI):
   - The YAML parser is quadratic on unclosed quotes: 100,000 `"` characters
     took 8 seconds. The two YAML inputs are capped at 20,000 characters.
 
+  The tools added later (text hashing, text statistics, string obfuscation,
+  date-time, color, IBAN and phone-number parsing, SVG placeholders) were timed
+  the same way: the slowest call is 14 ms at 100,000 characters, and the parsers
+  among them only accept 100 characters.
+
   With that, the slowest call at the remote limit (20,000 characters) is about
   0.26 seconds (YAML), and at the local limit (100,000) about 0.8 seconds.
 - **Dependencies**: the bundle contains only what the exposed services import
-  (parsers and formatters such as `yaml`, `smol-toml`, `json5`, `sql-formatter`,
+  (parsers and formatters such as `yaml`, `smol-toml`, `json5`,
   `xml-js`, `ua-parser-js`, plus `uuid`, `jose`, `netmask`, `cronstrue`,
-  `colord`, `fuse.js`, `mime`, ...); `pnpm audit --prod` reports no known
+  `colord`, `fuse.js`, `mime`, `date-fns`, `ibantools`, `libphonenumber-js`, ...); `pnpm audit --prod` reports no known
   vulnerabilities. The only package added for the server is the MCP SDK.
 - **No side effects**: catalog tools are pure computations. The server opens no
   sockets or files and logs nothing, so arguments (which may be secrets, e.g. an

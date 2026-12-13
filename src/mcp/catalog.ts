@@ -5,16 +5,20 @@ import { mcpTools as bip39Generator } from '@/tools/bip39-generator/bip39-genera
 import { mcpTools as caseConverter } from '@/tools/case-converter/case-converter.mcp';
 import { mcpTools as chmodCalculator } from '@/tools/chmod-calculator/chmod-calculator.mcp';
 import { mcpTools as colorContrastChecker } from '@/tools/color-contrast-checker/color-contrast-checker.mcp';
+import { mcpTools as colorConverter } from '@/tools/color-converter/color-converter.mcp';
 import { mcpTools as crontabGenerator } from '@/tools/crontab-generator/crontab-generator.mcp';
 import { mcpTools as cssUnitConverter } from '@/tools/css-unit-converter/css-unit-converter.mcp';
 import { mcpTools as csvToJson } from '@/tools/csv-to-json/csv-to-json.mcp';
 import { mcpTools as dataStorageConverter } from '@/tools/data-storage-converter/data-storage-converter.mcp';
+import { mcpTools as dateTimeConverter } from '@/tools/date-time-converter/date-time-converter.mcp';
 import { mcpTools as dockerRunToDockerComposeConverter } from '@/tools/docker-run-to-docker-compose-converter/docker-run-to-docker-compose-converter.mcp';
 import { mcpTools as durationConverter } from '@/tools/duration-converter/duration-converter.mcp';
 import { mcpTools as emailNormalizer } from '@/tools/email-normalizer/email-normalizer.mcp';
+import { mcpTools as hashText } from '@/tools/hash-text/hash-text.mcp';
 import { mcpTools as hmacGenerator } from '@/tools/hmac-generator/hmac-generator.mcp';
 import { mcpTools as htmlEntities } from '@/tools/html-entities/html-entities.mcp';
 import { mcpTools as httpStatusCodes } from '@/tools/http-status-codes/http-status-codes.mcp';
+import { mcpTools as ibanValidatorAndParser } from '@/tools/iban-validator-and-parser/iban-validator-and-parser.mcp';
 import { mcpTools as integerBaseConverter } from '@/tools/integer-base-converter/integer-base-converter.mcp';
 import { mcpTools as ipv4AddressConverter } from '@/tools/ipv4-address-converter/ipv4-address-converter.mcp';
 import { mcpTools as ipv4RangeExpander } from '@/tools/ipv4-range-expander/ipv4-range-expander.mcp';
@@ -39,13 +43,17 @@ import { mcpTools as numeronymGenerator } from '@/tools/numeronym-generator/nume
 import { mcpTools as otpCodeGeneratorAndValidator } from '@/tools/otp-code-generator-and-validator/otp-code-generator-and-validator.mcp';
 import { mcpTools as passwordStrengthAnalyser } from '@/tools/password-strength-analyser/password-strength-analyser.mcp';
 import { mcpTools as percentageCalculator } from '@/tools/percentage-calculator/percentage-calculator.mcp';
+import { mcpTools as phoneParserAndFormatter } from '@/tools/phone-parser-and-formatter/phone-parser-and-formatter.mcp';
 import { mcpTools as randomPortGenerator } from '@/tools/random-port-generator/random-port-generator.mcp';
 import { mcpTools as romanNumeralConverter } from '@/tools/roman-numeral-converter/roman-numeral-converter.mcp';
 import { mcpTools as safelinkDecoder } from '@/tools/safelink-decoder/safelink-decoder.mcp';
 import { mcpTools as slugifyString } from '@/tools/slugify-string/slugify-string.mcp';
 import { mcpTools as stringEscape } from '@/tools/string-escape/string-escape.mcp';
+import { mcpTools as stringObfuscator } from '@/tools/string-obfuscator/string-obfuscator.mcp';
+import { mcpTools as svgPlaceholderGenerator } from '@/tools/svg-placeholder-generator/svg-placeholder-generator.mcp';
 import { mcpTools as temperatureConverter } from '@/tools/temperature-converter/temperature-converter.mcp';
 import { mcpTools as textLineTools } from '@/tools/text-line-tools/text-line-tools.mcp';
+import { mcpTools as textStatistics } from '@/tools/text-statistics/text-statistics.mcp';
 import { mcpTools as textToBinary } from '@/tools/text-to-binary/text-to-binary.mcp';
 import { mcpTools as textToNatoAlphabet } from '@/tools/text-to-nato-alphabet/text-to-nato-alphabet.mcp';
 import { mcpTools as textToUnicode } from '@/tools/text-to-unicode/text-to-unicode.mcp';
@@ -72,29 +80,33 @@ export const mcpCatalog: McpTool[] = [
   caseConverter,
   chmodCalculator,
   colorContrastChecker,
+  colorConverter,
   crontabGenerator,
   cssUnitConverter,
   csvToJson,
   dataStorageConverter,
+  dateTimeConverter,
   dockerRunToDockerComposeConverter,
   durationConverter,
   emailNormalizer,
+  hashText,
   hmacGenerator,
   htmlEntities,
   httpStatusCodes,
+  ibanValidatorAndParser,
   integerBaseConverter,
   ipv4AddressConverter,
   ipv4RangeExpander,
   ipv4SubnetCalculator,
   ipv6UlaGenerator,
   jsonMinify,
+  jsonpathQuery,
   jsonSortKeys,
   jsonToCsv,
   jsonToToml,
   jsonToTypescript,
   jsonToXml,
   jsonToYamlConverter,
-  jsonpathQuery,
   jwtParser,
   listConverter,
   loremIpsumGenerator,
@@ -106,13 +118,17 @@ export const mcpCatalog: McpTool[] = [
   otpCodeGeneratorAndValidator,
   passwordStrengthAnalyser,
   percentageCalculator,
+  phoneParserAndFormatter,
   randomPortGenerator,
   romanNumeralConverter,
   safelinkDecoder,
   slugifyString,
   stringEscape,
+  stringObfuscator,
+  svgPlaceholderGenerator,
   temperatureConverter,
   textLineTools,
+  textStatistics,
   textToBinary,
   textToNatoAlphabet,
   textToUnicode,

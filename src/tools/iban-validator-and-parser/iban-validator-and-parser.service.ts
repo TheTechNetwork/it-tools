@@ -1,4 +1,4 @@
-import { ValidationErrorsIBAN } from 'ibantools';
+import { extractIBAN, friendlyFormatIBAN, isQRIBAN, validateIBAN, ValidationErrorsIBAN } from 'ibantools';
 
 const ibanErrorToMessage = {
   [ValidationErrorsIBAN.NoIBANProvided]: 'No IBAN provided',
@@ -13,4 +13,24 @@ const ibanErrorToMessage = {
 
 export function getFriendlyErrors(errorCodes: ValidationErrorsIBAN[]) {
   return errorCodes.map(errorCode => ibanErrorToMessage[errorCode]).filter(Boolean);
+}
+
+export function normalizeIban(rawIban: string) {
+  return rawIban.toUpperCase().replace(/\s/g, '').replace(/-/g, '');
+}
+
+export function parseIban(rawIban: string) {
+  const iban = normalizeIban(rawIban);
+  const { valid, errorCodes } = validateIBAN(iban);
+  const { countryCode, bban } = extractIBAN(iban);
+
+  return {
+    iban,
+    isValid: valid,
+    errors: getFriendlyErrors(errorCodes),
+    isQrIban: isQRIBAN(iban),
+    countryCode,
+    bban,
+    friendlyFormat: friendlyFormatIBAN(iban),
+  };
 }
