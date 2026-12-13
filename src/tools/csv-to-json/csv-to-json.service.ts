@@ -82,7 +82,15 @@ export function parseCsv(csv: string, { delimiter = ',' }: { delimiter?: string 
   return rows;
 }
 
-export function convertCsvToJson(csv: string, { delimiter = ',', header = true }: ParseOptions = {}): string {
+// With a header row every record repeats every column name, so a wide header
+// over many short rows gives a result far longer than the CSV. This is the
+// length of the pretty-printed result, give or take the escaping of quotes.
+export function estimateCsvToJsonLength(headerRow: string[], dataRows: string[][]): number {
+  const perRow = headerRow.reduce((total, key) => total + key.length + 12, 10);
+  return dataRows.reduce((total, cells) => total + perRow + cells.slice(0, headerRow.length).reduce((sum, cell) => sum + cell.length, 0), 4);
+}
+
+export function convertCsvToJson(csv: string, { delimiter = ',', header = true, maxOutputLength = Number.POSITIVE_INFINITY }: ParseOptions & { maxOutputLength?: number } = {}): string {
   const rows = parseCsv(csv.trim(), { delimiter });
 
   if (rows.length === 0) {
@@ -93,6 +101,9 @@ export function convertCsvToJson(csv: string, { delimiter = ',', header = true }
 
   if (header) {
     const [headerRow, ...dataRows] = rows;
+    if (estimateCsvToJsonLength(headerRow, dataRows) > maxOutputLength) {
+      throw new RangeError(`The JSON would be longer than ${maxOutputLength} characters. Use a smaller input.`);
+    }
     result = dataRows.map(cells =>
       Object.fromEntries(headerRow.map((key, index) => [key, cells[index] ?? ''])),
     );

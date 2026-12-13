@@ -1,6 +1,7 @@
 import type { McpTool } from './mcp.types';
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { CallToolRequestSchema, ErrorCode, ListToolsRequestSchema, McpError } from '@modelcontextprotocol/sdk/types.js';
+import { MAX_OUTPUT_LENGTH } from './bounds';
 import { MAX_STRING_LENGTH, McpInputError, toJsonSchema, validateArguments } from './schema';
 
 // The protocol itself (lifecycle, version negotiation, JSON-RPC framing,
@@ -9,7 +10,7 @@ import { MAX_STRING_LENGTH, McpInputError, toJsonSchema, validateArguments } fro
 // client turn thousands of tokens); clients search it and then run a tool by
 // name.
 
-export const MAX_OUTPUT_LENGTH = 1_000_000;
+export { MAX_OUTPUT_LENGTH };
 export const MAX_ERROR_LENGTH = 500;
 const MAX_SEARCH_RESULTS = 20;
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { generateToc, slugify } from './markdown-toc-generator.service';
+import { generateToc, slugify, stripClosingHashes } from './markdown-toc-generator.service';
 
 describe('markdown-toc-generator', () => {
   describe('slugify', () => {
@@ -52,5 +52,22 @@ describe('markdown-toc-generator', () => {
     it('strips trailing hashes from closed ATX headings', () => {
       expect(generateToc('# Title #')).toBe('- [Title](#title)');
     });
+  });
+});
+
+describe('stripClosingHashes', () => {
+  it('removes a closing sequence only when whitespace comes before it', () => {
+    expect(stripClosingHashes('Title ##')).toBe('Title ');
+    expect(stripClosingHashes('C#')).toBe('C#');
+    expect(stripClosingHashes('##')).toBe('##');
+    expect(stripClosingHashes('  #')).toBe('  ');
+    expect(stripClosingHashes('Title')).toBe('Title');
+  });
+
+  it('runs in linear time on a long run of whitespace', () => {
+    const start = performance.now();
+    stripClosingHashes(`${' '.repeat(100_000)}x`);
+    generateToc(`# ${' '.repeat(100_000)}x`);
+    expect(performance.now() - start).toBeLessThan(500);
   });
 });

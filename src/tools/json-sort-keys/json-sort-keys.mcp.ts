@@ -1,4 +1,6 @@
 import type { McpTool } from '@/mcp/mcp.types';
+import JSON5 from 'json5';
+import { assertJsonOutputBounded } from '@/mcp/bounds';
 import { sortJsonKeys } from './json-sort-keys.service';
 
 export const mcpTools: McpTool[] = [
@@ -15,6 +17,9 @@ export const mcpTools: McpTool[] = [
       },
       required: ['json'],
     },
-    run: ({ json, order, indent }: { json: string; order: 'asc' | 'desc'; indent: number }) => sortJsonKeys(json, { order, indent }),
+    run: ({ json, order, indent }: { json: string; order: 'asc' | 'desc'; indent: number }) => {
+      assertJsonOutputBounded(JSON5.parse(json), { indent });
+      return sortJsonKeys(json, { order, indent });
+    },
   },
 ];

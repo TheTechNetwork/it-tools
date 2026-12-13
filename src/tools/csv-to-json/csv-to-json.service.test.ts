@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { convertCsvToJson, parseCsv } from './csv-to-json.service';
+import { convertCsvToJson, estimateCsvToJsonLength, parseCsv } from './csv-to-json.service';
 
 describe('csv-to-json', () => {
   describe('parseCsv', () => {
@@ -63,5 +63,19 @@ describe('csv-to-json', () => {
     it('returns an empty array for empty input', () => {
       expect(convertCsvToJson('')).toBe('[]');
     });
+  });
+});
+
+describe('convertCsvToJson output limit', () => {
+  it('refuses a header-keyed result estimated over maxOutputLength, before building it', () => {
+    const csv = `${'a,'.repeat(4000)}a${'\nx'.repeat(5000)}`;
+    expect(() => convertCsvToJson(csv, { maxOutputLength: 1_000_000 })).toThrow(/longer than 1000000/);
+  });
+
+  it('never under-estimates the result', () => {
+    const csv = 'name,age\nAlice,30\n"B, ""quoted""",\nCarl';
+    const length = convertCsvToJson(csv).length;
+    expect(estimateCsvToJsonLength(['name', 'age'], [['Alice', '30'], ['B, "quoted"', ''], ['Carl']])).toBeGreaterThanOrEqual(length);
+    expect(convertCsvToJson(csv, { maxOutputLength: length + 20 })).toBe(convertCsvToJson(csv));
   });
 });

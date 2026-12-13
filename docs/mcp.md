@@ -118,6 +118,24 @@ the first two in CI):
   grows with the square of the nesting depth (76 ms at 1,000 levels): `diff_json`
   refuses documents nested more than 100 levels deep.
 
+  A security audit (December 2026) found that length caps do not bound every
+  result: a short input can describe a huge one (deep nesting pretty-printed
+  with indentation, a long key repeated for each array item in XML, a header
+  repeated in every CSV record, YAML aliases, chained `..` in JSONPath), and
+  the output cap is only checked once the result exists. Tools that can do
+  this now check the parsed input first with the helpers in
+  `src/mcp/bounds.ts`: nesting is limited to 100 levels and the estimated
+  result to the 1,000,000-character output cap, before anything is built
+  (`sort_json_keys`, `yaml_to_json`, `json_to_xml`, `csv_to_json`,
+  `decode_jwt`, `format_xml`, `json_to_typescript`). `yaml_to_json` allows 10
+  aliases per anchor, JSONPath stops at 100,000 nodes per step, and
+  `json_to_typescript` accepts at most 500 objects (naming its interfaces
+  costs about the cube of that: 800 objects took 0.66 s). A heading regex in
+  the Markdown table of contents backtracked quadratically on long runs of
+  spaces and is now a loop. A new tool whose result can outgrow its input
+  should use the same helpers; the hostile cases are in the "fails cleanly"
+  list of `src/mcp/catalog.test.ts`.
+
   With that, the slowest call at the remote limit (20,000 characters) is about
   0.26 seconds (YAML), and at the local limit (100,000) about 0.8 seconds.
 - **Dependencies**: the bundle contains only what the exposed services import

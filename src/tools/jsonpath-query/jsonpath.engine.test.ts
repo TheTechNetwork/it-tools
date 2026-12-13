@@ -242,3 +242,19 @@ describe('jsonpath.engine', () => {
     });
   });
 });
+
+describe('evaluateJsonPath work limit', () => {
+  it('stops when chained recursive descent matches too many nodes', () => {
+    const json = JSON.parse(`${'['.repeat(1000)}${']'.repeat(1000)}`);
+    expect(() => evaluateJsonPath({ path: '$..*..*..*', json })).toThrow(/more than 100000 nodes/);
+  });
+
+  it('stops when one recursive descent alone visits too many nodes', () => {
+    expect(() => evaluateJsonPath({ path: '$..a', json: Array.from({ length: 100_001 }).fill(0) })).toThrow(/more than 100000 nodes/);
+  });
+
+  it('still walks deep documents without recursion', () => {
+    const json = JSON.parse(`${'['.repeat(5000)}1${']'.repeat(5000)}`);
+    expect(evaluateJsonPath({ path: '$..*', json })).toHaveLength(5000);
+  });
+});

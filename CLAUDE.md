@@ -1141,6 +1141,10 @@ touching it:
   `docs/mcp.md` lists the exclusions and why. Before exposing a tool that
   parses text, time it on hostile input (unclosed quotes/brackets, deep
   nesting): `format_sql` was removed after 1,000 open parentheses took 27 s.
+  If the result can be much longer than the input (pretty-printed nesting,
+  repeated keys, aliases), check the parsed value with `src/mcp/bounds.ts`
+  before building it: the output cap in `server.ts` only runs on the finished
+  result.
 - **Remote limits live in `http.ts` and `wrangler.mcp.toml`**: platform CPU
   limit per request, per-client rate limit (fails closed without the binding),
   body size cap, no batches, POST only. Do not loosen one without re-measuring;
