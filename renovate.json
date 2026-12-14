@@ -53,6 +53,14 @@
       "rangeStrategy": "replace"
     },
     {
+      "description": "Never pin pnpm overrides: they are floors for transitive security fixes (see pnpm-workspace.yaml), and Renovate's pin step skips minimumReleaseAge (renovatebot/renovate#40288), so it pinned versions a day old that pnpm's release-age gate then rejected on every deploy. Lock file maintenance moves them within range, with the age gate.",
+      "matchDepTypes": [
+        "pnpm-workspace.overrides",
+        "pnpm.overrides"
+      ],
+      "rangeStrategy": "replace"
+    },
+    {
       "description": "Resolve aquasecurity/trivy-action versions from GitHub Releases instead of tags. Renovate's default github-tags lookup for this action intermittently returns no-result (its tags were unavailable to the API during the action's supply-chain incident remediation). The action cuts a GitHub Release for every version, so github-releases is a more reliable source; digest pinning is unaffected.",
       "matchPackageNames": [
         "aquasecurity/trivy-action"
