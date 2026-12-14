@@ -135,7 +135,7 @@
     "@vue/tsconfig": "0.9.1",
     "consola": "3.4.2",
     "eslint": "10.16.0",
-    "jsdom": "31.0.1",
+    "jsdom": "31.1.0",
     "less": "4.9.1",
     "prettier": "3.10.2",
     "typescript": "6.0.3",
