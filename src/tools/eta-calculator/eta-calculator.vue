@@ -1,11 +1,11 @@
 <script setup lang="ts">
 // Duplicate issue with sub directory
 
-import { addMilliseconds, formatRelative } from 'date-fns';
+import { formatRelative } from 'date-fns';
 
 import { enGB } from 'date-fns/locale';
 
-import { formatMsDuration } from './eta-calculator.service';
+import { computeEta, formatMsDuration } from './eta-calculator.service';
 
 const { t } = useI18n();
 
@@ -23,14 +23,14 @@ const timeSpan = ref(5);
 const timeSpanUnitMultiplier = ref(60000);
 const startedAt = ref(Date.now());
 
-const durationMs = computed(() => {
-  const timeSpanMs = timeSpan.value * timeSpanUnitMultiplier.value;
-
-  return unitCount.value / (unitPerTimeSpan.value / timeSpanMs);
-});
-const endAt = computed(() =>
-  formatRelative(addMilliseconds(startedAt.value, durationMs.value), Date.now(), { locale: enGB }),
-);
+const eta = computed(() => computeEta({
+  unitCount: unitCount.value,
+  unitsPerTimeSpan: unitPerTimeSpan.value,
+  timeSpanMs: timeSpan.value * timeSpanUnitMultiplier.value,
+  startedAt: startedAt.value,
+}));
+const durationMs = computed(() => eta.value.durationMs);
+const endAt = computed(() => formatRelative(eta.value.endAt, Date.now(), { locale: enGB }));
 </script>
 
 <template>

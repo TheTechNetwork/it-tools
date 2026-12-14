@@ -169,7 +169,9 @@ the math evaluator (expression evaluation), bcrypt and RSA key generation (CPU
 cost by design), the X.509 certificate parser (it verifies the certificate's own
 signature, so the caller picks the RSA modulus and exponent and with them the
 cost), the JWT generator (signing is asynchronous, and the caller picks the key
-size), the SQL formatter (parser cost grows with nesting, see above), Markdown/HTML rendering, anything that fetches data, and the
+size), the SQL formatter (parser cost grows with nesting, see above), Markdown/HTML rendering, the HTML to Markdown converter (its HTML parser
+is quadratic on unclosed tags: 20,000 unclosed `<b>` took 16 s), anything that
+fetches data, and the
 file, image, camera and OCR tools.
 
 The local stdio server has no authentication, rate limiting or CPU budget,

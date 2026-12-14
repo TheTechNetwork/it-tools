@@ -14,6 +14,7 @@ import { mcpTools as dateTimeConverter } from '@/tools/date-time-converter/date-
 import { mcpTools as dockerRunToDockerComposeConverter } from '@/tools/docker-run-to-docker-compose-converter/docker-run-to-docker-compose-converter.mcp';
 import { mcpTools as durationConverter } from '@/tools/duration-converter/duration-converter.mcp';
 import { mcpTools as emailNormalizer } from '@/tools/email-normalizer/email-normalizer.mcp';
+import { mcpTools as etaCalculator } from '@/tools/eta-calculator/eta-calculator.mcp';
 import { mcpTools as hashText } from '@/tools/hash-text/hash-text.mcp';
 import { mcpTools as hmacGenerator } from '@/tools/hmac-generator/hmac-generator.mcp';
 import { mcpTools as htmlEntities } from '@/tools/html-entities/html-entities.mcp';
@@ -32,6 +33,7 @@ import { mcpTools as jsonToToml } from '@/tools/json-to-toml/json-to-toml.mcp';
 import { mcpTools as jsonToTypescript } from '@/tools/json-to-typescript/json-to-typescript.mcp';
 import { mcpTools as jsonToXml } from '@/tools/json-to-xml/json-to-xml.mcp';
 import { mcpTools as jsonToYamlConverter } from '@/tools/json-to-yaml-converter/json-to-yaml-converter.mcp';
+import { mcpTools as jsonViewer } from '@/tools/json-viewer/json-viewer.mcp';
 import { mcpTools as jsonpathQuery } from '@/tools/jsonpath-query/jsonpath-query.mcp';
 import { mcpTools as jwtParser } from '@/tools/jwt-parser/jwt-parser.mcp';
 import { mcpTools as listConverter } from '@/tools/list-converter/list-converter.mcp';
@@ -72,6 +74,7 @@ import { mcpTools as xmlFormatter } from '@/tools/xml-formatter/xml-formatter.mc
 import { mcpTools as xmlToJson } from '@/tools/xml-to-json/xml-to-json.mcp';
 import { mcpTools as yamlToJsonConverter } from '@/tools/yaml-to-json-converter/yaml-to-json-converter.mcp';
 import { mcpTools as yamlToToml } from '@/tools/yaml-to-toml/yaml-to-toml.mcp';
+import { mcpTools as yamlViewer } from '@/tools/yaml-viewer/yaml-viewer.mcp';
 
 // Opt-in: a tool is exposed over MCP only when its `.mcp.ts` is listed here.
 // Only pure computations belong in this list; see docs/mcp.md before adding one.
@@ -91,6 +94,7 @@ export const mcpCatalog: McpTool[] = [
   dockerRunToDockerComposeConverter,
   durationConverter,
   emailNormalizer,
+  etaCalculator,
   hashText,
   hmacGenerator,
   htmlEntities,
@@ -104,6 +108,7 @@ export const mcpCatalog: McpTool[] = [
   jsonDiff,
   jsonMinify,
   jsonpathQuery,
+  jsonViewer,
   jsonSortKeys,
   jsonToCsv,
   jsonToToml,
@@ -148,5 +153,6 @@ export const mcpCatalog: McpTool[] = [
   xmlFormatter,
   xmlToJson,
   yamlToJsonConverter,
+  yamlViewer,
   yamlToToml,
 ].flat();

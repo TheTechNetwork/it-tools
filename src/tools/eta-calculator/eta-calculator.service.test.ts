@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatMsDuration } from './eta-calculator.service';
+import { computeEta, formatMsDuration } from './eta-calculator.service';
 
 describe('eta-calculator', () => {
   describe('formatMsDuration', () => {
@@ -30,6 +30,14 @@ describe('eta-calculator', () => {
 
     it('handles durations larger than a day as hours', () => {
       expect(formatMsDuration(25 * 3600000)).toBe('25 hours');
+    });
+  });
+
+  describe('computeEta', () => {
+    it('computes the duration and the end from the rate', () => {
+      const { durationMs, endAt } = computeEta({ unitCount: 186, unitsPerTimeSpan: 3, timeSpanMs: 5 * 60_000, startedAt: new Date('2026-01-01T10:00:00Z') });
+      expect(durationMs).toBe(18_600_000);
+      expect(endAt.toISOString()).toBe('2026-01-01T15:10:00.000Z');
     });
   });
 });
