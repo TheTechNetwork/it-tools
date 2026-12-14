@@ -5,4 +5,5 @@ export type EmojiInfo = {
   emoji: string;
   codePoints: string | undefined;
   unicode: string;
+  keywords: string[];
 } & typeof emojiUnicodeData[string];

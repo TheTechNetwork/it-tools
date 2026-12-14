@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { escapeUnicode, getEmojiCodePoints } from './emoji-picker.service';
+import { buildEmojiInfos, escapeUnicode, getEmojiCodePoints, searchEmojis } from './emoji-picker.service';
 
 describe('emoji-picker', () => {
   describe('escapeUnicode', () => {
@@ -37,6 +37,40 @@ describe('emoji-picker', () => {
 
     it('returns undefined for empty input', () => {
       expect(getEmojiCodePoints({ emoji: '' })).toBeUndefined();
+    });
+  });
+
+  describe('buildEmojiInfos', () => {
+    it('lists every emoji with its title, keywords and escapes', () => {
+      const infos = buildEmojiInfos();
+      expect(infos.length).toBeGreaterThan(1500);
+      expect(infos.find(info => info.emoji === '🎉')).toMatchObject({ title: 'Party popper', codePoints: '0x1f389', unicode: '\\ud83c\\udf89', keywords: expect.arrayContaining(['party']) });
+    });
+  });
+
+  describe('searchEmojis', () => {
+    const emojis = (query: string, limit = 50) => searchEmojis({ query, limit }).map(({ emoji }) => emoji);
+
+    it('ranks an exact name first', () => {
+      expect(emojis('thumbs up')[0]).toBe('👍');
+      expect(emojis('Red Heart')[0]).toBe('❤️');
+    });
+
+    it('needs every word to start a word of the name, keywords or group', () => {
+      expect(emojis('flag fr')).toContain('🇫🇷');
+      expect(emojis('flag fr')).not.toContain('🇩🇪');
+      expect(emojis('art')).toEqual(expect.not.arrayContaining(['🎉']));
+    });
+
+    it('finds an emoji by itself or by its code point', () => {
+      expect(emojis('😀')).toEqual(['😀']);
+      expect(emojis('0x1F600')).toEqual(['😀']);
+    });
+
+    it('respects the limit and returns nothing for an empty or unknown query', () => {
+      expect(emojis('face', 3)).toHaveLength(3);
+      expect(emojis('   ')).toEqual([]);
+      expect(emojis('zzqxjvk')).toEqual([]);
     });
   });
 });
