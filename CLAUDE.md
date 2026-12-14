@@ -842,7 +842,10 @@ release workflow.
 
 Publishes the Tesseract OCR assets (engine + every supported language, `fast`
 and `best`) to the first-party R2 bucket behind `assets.thetech.network`, under a
-path versioned by the tesseract.js version (`tesseract/<version>/`). Because that
+path versioned by the tesseract.js and tesseract.js-core versions
+(`tesseract/<js>-core<core>/`, from `getAssetsVersion()` in
+`scripts/ocr-assets.config.mjs`, shared with `vite.config.ts`: a core update
+with the same tesseract.js version still gets a new path). Because that
 path is immutable, a version only needs publishing once: the workflow runs on
 manual dispatch and when the tesseract.js version or the asset scripts change on
 main, and a `check` step reads the published `manifest.json` and **skips prepare +

@@ -12,10 +12,18 @@ const status = ref<'idle' | 'parsed' | 'error' | 'loading'>('idle');
 const file = ref<File | null>(null);
 
 async function onVerifyClicked(uploadedFile: File) {
+  // Clear the previous verdict before the read, so it never shows under the
+  // new file's name while the read is pending.
   file.value = uploadedFile;
+  signatures.value = [];
+  status.value = 'loading';
   const fileBuffer = await uploadedFile.arrayBuffer();
 
-  status.value = 'loading';
+  // Another file was chosen while this one was being read: its verdict wins.
+  if (file.value !== uploadedFile) {
+    return;
+  }
+
   try {
     // On a parse failure the reader returns { verified: false, message } without signatures.
     const { signatures: parsedSignatures } = verifyPDF(fileBuffer);

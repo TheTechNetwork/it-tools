@@ -20,14 +20,16 @@ import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { configDefaults } from 'vitest/config';
 import { compileTemplate } from 'vue/compiler-sfc';
+import { getAssetsVersion } from './scripts/ocr-assets.config.mjs';
 import { renderLlmsFullTxt, renderLlmsTxt } from './src/ai/llms';
 import { buildDirectory } from './src/ai/tool-directory';
 
 const baseUrl = process.env.BASE_URL ?? '/';
 
 // The OCR tool's self-hosted assets live under a path versioned by the
-// tesseract.js version, so the engine can never drift from its WASM core.
-const tesseractVersion = createRequire(import.meta.url)('tesseract.js/package.json').version;
+// tesseract.js and tesseract.js-core versions, so the engine can never drift
+// from its WASM core (shared with the asset scripts).
+const tesseractVersion = getAssetsVersion();
 
 // The ascii-text-drawer tool loads figlet font definitions from the unpkg CDN at
 // runtime. Pin the URL to the installed figlet version so the fetched fonts never
@@ -345,9 +347,9 @@ export default defineConfig({
       thresholds: {
         autoUpdate: true,
         lines: 98.69,
-        statements: 98.7,
-        functions: 99.39,
-        branches: 97.91,
+        statements: 98.71,
+        functions: 99.4,
+        branches: 97.92,
       },
     },
   },

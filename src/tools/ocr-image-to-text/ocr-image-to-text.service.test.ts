@@ -21,8 +21,8 @@ beforeEach(() => {
 const { createRecognizer, getAssetsBaseUrl, recognizeText, resolveAssetsBase, SUPPORTED_LANGUAGES } = await import('./ocr-image-to-text.service');
 
 describe('ocr-image-to-text', () => {
-  it('exposes a same-origin asset base url versioned by the tesseract.js version', () => {
-    expect(getAssetsBaseUrl()).toMatch(/^\/tesseract\/\d+\.\d+\.\d+$/);
+  it('exposes a same-origin asset base url versioned by the tesseract.js and core versions', () => {
+    expect(getAssetsBaseUrl()).toMatch(/^\/tesseract\/\d+\.\d+\.\d+-core\d+\.\d+\.\d+$/);
   });
 
   it('resolves the asset base: CDN in production, same-origin otherwise, override always wins', () => {

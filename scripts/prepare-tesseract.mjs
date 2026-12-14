@@ -9,8 +9,9 @@
 // NOT need this. For an air-gapped self-host, run it with OCR_ALL_LANGS=1 and
 // point VITE_OCR_ASSETS_BASE_URL back to same-origin ('').
 //
-// The path is versioned by the installed tesseract.js version so the engine can
-// never drift from its WASM core. public/tesseract/ is git-ignored.
+// The path is versioned by the installed tesseract.js and tesseract.js-core
+// versions (getAssetsVersion) so the engine can never drift from its WASM core.
+// public/tesseract/ is git-ignored.
 import { Buffer } from 'node:buffer';
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
@@ -19,12 +20,12 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
-import { expectedSha256, getLanguages, getQualities, QUALITY_SOURCES } from './ocr-assets.config.mjs';
+import { expectedSha256, getAssetsVersion, getLanguages, getQualities, QUALITY_SOURCES } from './ocr-assets.config.mjs';
 
 const require = createRequire(import.meta.url);
 const root = path.resolve(fileURLToPath(import.meta.url), '../..');
 
-const version = require('tesseract.js/package.json').version;
+const version = getAssetsVersion();
 
 const outDir = path.join(root, 'public', 'tesseract', version);
 const coreDir = path.join(outDir, 'core');

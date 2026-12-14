@@ -2,7 +2,22 @@
 // sync-ocr-assets.mjs) so the language set and quality sources stay in lockstep,
 // and so the sync script can tell whether a version is already fully published.
 import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import process from 'node:process';
+
+// The directory the assets are published under: tesseract/<this>/. It names
+// both the tesseract.js version (worker.min.js) and the tesseract.js-core
+// version it resolves (the WASM engine), because the published path is
+// immutable and cached for a year: a core update with the same tesseract.js
+// version must get a new path, or it would never reach the asset host or the
+// browsers that cached the old files.
+export function getAssetsVersion() {
+  const requireHere = createRequire(import.meta.url);
+  const tesseractPkg = requireHere.resolve('tesseract.js/package.json');
+  const jsVersion = requireHere(tesseractPkg).version;
+  const coreVersion = createRequire(tesseractPkg)('tesseract.js-core/package.json').version;
+  return `${jsVersion}-core${coreVersion}`;
+}
 
 // The broad set uploaded to R2 / baked into the offline Docker image.
 export const ALL_LANGUAGES = [
