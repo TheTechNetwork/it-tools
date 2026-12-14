@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import lookup from 'country-code-lookup';
 import { getCountries, getCountryCallingCode } from 'libphonenumber-js/max';
 import { useValidation } from '@/composable/validation';
 import { withDefaultOnError } from '@/utils/defaults';
 import {
   getDefaultCountryCode,
+  getFullCountryName,
   parsePhoneNumberDetails,
 } from './phone-parser-and-formatter.service';
 
@@ -34,7 +34,7 @@ const parsedDetails = computed(() => {
 });
 
 const countriesOptions = getCountries().map(code => ({
-  label: `${lookup.byIso(code)?.country || code} (+${getCountryCallingCode(code)})`,
+  label: `${getFullCountryName(code) ?? code} (+${getCountryCallingCode(code)})`,
   value: code,
 }));
 </script>

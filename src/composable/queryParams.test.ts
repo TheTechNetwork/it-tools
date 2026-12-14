@@ -209,3 +209,60 @@ describe('useQueryParamOrStorage', () => {
     wrapper.unmount();
   });
 });
+
+describe('query param writes', () => {
+  it('sees a written value at once, before the navigation lands', async () => {
+    const { result, wrapper } = await withSetup(() => useQueryParam({ name: 'q', defaultValue: '' }));
+
+    result.value = 'typed';
+    expect(result.value).toBe('typed');
+    wrapper.unmount();
+  });
+
+  it('writes two params set in the same tick, neither overwriting the other', async () => {
+    const { result, router, wrapper } = await withSetup(() => ({
+      a: useQueryParam({ name: 'a', defaultValue: '' }),
+      b: useQueryParam({ name: 'b', defaultValue: '' }),
+    }), { initialQuery: { keep: 'yes' } });
+
+    result.a.value = 'one';
+    result.b.value = 'two';
+    await flushRouteWrites();
+
+    expect(router.currentRoute.value.query).toEqual({ keep: 'yes', a: 'one', b: 'two' });
+    wrapper.unmount();
+  });
+
+  it('removes the param from the URL when set back to the default', async () => {
+    const { result, router, wrapper } = await withSetup(
+      () => useQueryParam({ name: 'q', defaultValue: 'fallback' }),
+      { initialQuery: { q: 'custom' } },
+    );
+
+    result.value = 'fallback';
+    await flushRouteWrites();
+
+    expect(router.currentRoute.value.query).toEqual({});
+    wrapper.unmount();
+  });
+
+  it('reads the first value of a repeated param', async () => {
+    const { result, wrapper } = await withSetup(
+      () => useQueryParam({ name: 'q', defaultValue: '' }),
+      { initialQuery: { q: ['first', 'second'] } },
+    );
+
+    expect(result.value).toBe('first');
+    wrapper.unmount();
+  });
+
+  it('follows the URL when it changes', async () => {
+    const { result, router, wrapper } = await withSetup(() => useQueryParam({ name: 'q', defaultValue: '' }));
+
+    await router.replace({ query: { q: 'from-url' } });
+    await nextTick();
+
+    expect(result.value).toBe('from-url');
+    wrapper.unmount();
+  });
+});

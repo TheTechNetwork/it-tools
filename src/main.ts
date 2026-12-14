@@ -2,7 +2,6 @@ import { createHead } from '@unhead/vue/client';
 import { createPinia } from 'pinia';
 import { createApp } from 'vue';
 
-import shadow from 'vue-shadow-dom';
 import App from './App.vue';
 import { i18nPlugin } from './plugins/i18n.plugin';
 
@@ -28,6 +27,5 @@ app.use(createHead());
 app.use(i18nPlugin);
 app.use(router);
 app.use(naive);
-app.use(shadow);
 
 app.mount('#app');

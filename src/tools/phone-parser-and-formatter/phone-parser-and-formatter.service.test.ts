@@ -32,6 +32,10 @@ describe('phone-parser-and-formatter', () => {
       expect(getFullCountryName('')).toBe(undefined);
       expect(getFullCountryName('XX')).toBe(undefined);
     });
+
+    it('returns undefined for a code that is not a region code at all', () => {
+      expect(getFullCountryName('not a code')).toBe(undefined);
+    });
   });
 
   describe('getDefaultCountryCode', () => {

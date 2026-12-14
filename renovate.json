@@ -111,7 +111,6 @@
       "matchPackageNames": [
         "vite",
         "@vitejs/plugin-vue",
-        "@vitejs/plugin-vue-jsx",
         "vite-plugin-pwa",
         "vite-plugin-vue-markdown"
       ],
@@ -163,8 +162,7 @@
       "groupName": "VueUse",
       "matchPackageNames": [
         "@vueuse/core",
-        "@vueuse/head",
-        "@vueuse/router"
+        "@vueuse/head"
       ],
       "matchUpdateTypes": [
         "major",

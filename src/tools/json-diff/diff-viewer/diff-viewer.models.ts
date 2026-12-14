@@ -1,15 +1,15 @@
+import type { VNodeChild } from 'vue';
 import type { ArrayDifference, Difference, ObjectDifference } from '../json-diff.types';
+import { h } from 'vue';
 import { useCopy } from '@/composable/copy';
 
 export function DiffRootViewer({ diff }: { diff: Difference }) {
-  return (
-    <div class="diffs-viewer">
-      <ul>{DiffViewer({ diff, showKeys: false })}</ul>
-    </div>
-  );
+  return h('div', { class: 'diffs-viewer' }, [
+    h('ul', [DiffViewer({ diff, showKeys: false })]),
+  ]);
 }
 
-function DiffViewer({ diff, showKeys = true }: { diff: Difference; showKeys?: boolean }) {
+function DiffViewer({ diff, showKeys = true }: { diff: Difference; showKeys?: boolean }): VNodeChild {
   const { type, status } = diff;
 
   if (status === 'updated') {
@@ -27,42 +27,33 @@ function DiffViewer({ diff, showKeys = true }: { diff: Difference; showKeys?: bo
   return LineDiffViewer({ diff, showKeys });
 }
 
+// `key: ` before a value, or nothing when keys are hidden.
+function KeyLabel({ key, showKeys }: { key: unknown; showKeys?: boolean }): VNodeChild {
+  return showKeys && [h('span', { class: 'key' }, String(key)), ': '];
+}
+
 function LineDiffViewer({ diff, showKeys }: { diff: Difference; showKeys?: boolean }) {
   const { value, key, status, oldValue } = diff;
   const valueToDisplay = status === 'removed' ? oldValue : value;
 
-  return (
-    <li>
-      <span class={[status, 'result']}>
-        {showKeys && (
-          <>
-            <span class="key">{key}</span>
-            {': '}
-          </>
-        )}
-        {Value({ value: valueToDisplay, status })}
-      </span>
-      ,
-    </li>
-  );
+  return h('li', [
+    h('span', { class: [status, 'result'] }, [
+      KeyLabel({ key, showKeys }),
+      Value({ value: valueToDisplay, status }),
+    ]),
+    ',',
+  ]);
 }
 
 function ComparisonViewer({ diff, showKeys }: { diff: Difference; showKeys?: boolean }) {
   const { value, key, oldValue } = diff;
 
-  return (
-    <li class="updated-line">
-      {showKeys && (
-        <>
-          <span class="key">{key}</span>
-          {': '}
-        </>
-      )}
-      {Value({ value: oldValue, status: 'removed' })}
-      {Value({ value, status: 'added' })}
-      ,
-    </li>
-  );
+  return h('li', { class: 'updated-line' }, [
+    KeyLabel({ key, showKeys }),
+    Value({ value: oldValue, status: 'removed' }),
+    Value({ value, status: 'added' }),
+    ',',
+  ]);
 }
 
 function ChildrenViewer({
@@ -80,22 +71,14 @@ function ChildrenViewer({
 }) {
   const { children, key, status, type } = diff;
 
-  return (
-    <li>
-      <div class={[type, status]} style={{ display: 'inline-block' }}>
-        {showKeys && (
-          <>
-            <span class="key">{key}</span>
-            {': '}
-          </>
-        )}
-
-        {openTag}
-        {children.length > 0 && <ul>{children.map(diff => DiffViewer({ diff, showKeys: showChildrenKeys }))}</ul>}
-        {`${closeTag},`}
-      </div>
-    </li>
-  );
+  return h('li', [
+    h('div', { class: [type, status], style: { display: 'inline-block' } }, [
+      KeyLabel({ key, showKeys }),
+      openTag,
+      children.length > 0 && h('ul', children.map(diff => DiffViewer({ diff, showKeys: showChildrenKeys }))),
+      `${closeTag},`,
+    ]),
+  ]);
 }
 
 function formatValue(value: unknown) {
@@ -111,9 +94,5 @@ function Value({ value, status }: { value: unknown; status: string }) {
 
   const { copy } = useCopy({ source: formatedValue });
 
-  return (
-    <span class={['value', status]} onClick={() => copy()}>
-      {formatedValue}
-    </span>
-  );
+  return h('span', { class: ['value', status], onClick: () => copy() }, formatedValue);
 }

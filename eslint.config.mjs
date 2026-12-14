@@ -1,8 +1,10 @@
+import { readFileSync } from 'node:fs';
 import antfu from '@antfu/eslint-config';
-import { FlatCompat } from '@eslint/eslintrc';
 import unocss from '@unocss/eslint-config/flat';
 
-const compat = new FlatCompat();
+// Globals for unplugin-auto-import's auto-imported APIs (ref, computed, ...),
+// written by vite.config.ts in the legacy eslintrc shape `{ globals: {...} }`.
+const autoImportGlobals = JSON.parse(readFileSync(new URL('./.eslintrc-auto-import.json', import.meta.url), 'utf8')).globals;
 
 export default antfu(
   {
@@ -16,10 +18,10 @@ export default antfu(
     },
   },
 
-  // Legacy config for auto-import
-  ...compat.config({
-    extends: ['./.eslintrc-auto-import.json'],
-  }),
+  // Auto-imported APIs are globals
+  {
+    languageOptions: { globals: autoImportGlobals },
+  },
 
   // UnoCSS flat config
   unocss,
