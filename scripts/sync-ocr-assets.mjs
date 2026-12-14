@@ -1,6 +1,6 @@
 // Upload the Tesseract OCR assets (engine + every language) to the first-party
 // R2 bucket that backs assets.thetech.network, under a path versioned by the
-// tesseract.js version: `tesseract/<version>/`. The browser fetches them from
+// tesseract.js and tesseract.js-core versions: `tesseract/<js>-core<core>/`. The browser fetches them from
 // there at runtime (see src/tools/ocr-image-to-text/ocr-image-to-text.service.ts
 // and the CSP connect-src/script-src allowance for assets.thetech.network).
 //
@@ -21,15 +21,13 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { readdir } from 'node:fs/promises';
-import { createRequire } from 'node:module';
 import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
-import { expectedSha256, getLanguages, getQualities, QUALITY_SOURCES } from './ocr-assets.config.mjs';
+import { expectedSha256, getAssetsVersion, getLanguages, getQualities, QUALITY_SOURCES } from './ocr-assets.config.mjs';
 
-const require = createRequire(import.meta.url);
 const root = path.resolve(fileURLToPath(import.meta.url), '../..');
-const version = require('tesseract.js/package.json').version;
+const version = getAssetsVersion();
 
 const localDir = path.join(root, 'public', 'tesseract', version);
 const bucket = process.env.R2_BUCKET || 'thetechnetwork-assets';

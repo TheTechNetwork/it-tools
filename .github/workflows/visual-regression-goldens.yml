@@ -45,11 +45,15 @@ concurrency:
   group: visual-regression-goldens-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
-# contents: write lets the matrix push newly created goldens back to the PR
-# branch. The push step is additionally gated to same-repo PRs (a fork PR still
-# gets full validation, just no auto-commit — its head branch isn't writable).
+# Read-only by default. Only the goldens job gets contents: write, to push newly
+# created goldens back to the PR branch, and its checkout keeps no token: the
+# token is handed to the push step alone, after the install/build/test steps
+# (which run dependency code) are done. The push step is also gated to same-repo
+# PRs opened by someone with write access (or Renovate), never to the default
+# branch: anyone can open a PR whose head is an existing branch of this repo
+# (e.g. main), so "same repo" alone would let a read-only user aim the push.
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   # Pick the tools to test from the diff. Empty output when nothing relevant
@@ -65,6 +69,7 @@ jobs:
         with:
           fetch-depth: 0
           filter: blob:none
+          persist-credentials: false
 
       - name: Detect added/modified tools
         id: detect
@@ -133,6 +138,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - run: corepack enable
 
@@ -167,6 +174,8 @@ jobs:
     needs: [scope, build]
     if: needs.scope.outputs.run == 'true'
     runs-on: ubuntu-26.04
+    permissions:
+      contents: write
     timeout-minutes: 20
     strategy:
       fail-fast: false
@@ -182,6 +191,7 @@ jobs:
         # step below can push newly created goldens straight back to it.
         with:
           ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
+          persist-credentials: false
 
       - run: corepack enable
 
@@ -258,11 +268,25 @@ jobs:
       # Persist only *newly created* goldens (untracked files). An existing golden
       # is never rewritten here. Same-repo PRs only — a fork head isn't writable.
       - name: Commit newly created goldens
-        if: steps.validate.outcome == 'failure' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        if: >-
+          steps.validate.outcome == 'failure'
+          && github.event_name == 'pull_request'
+          && github.event.pull_request.head.repo.full_name == github.repository
+          && github.event.pull_request.head.ref != github.event.repository.default_branch
+          && (contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)
+              || github.event.pull_request.user.login == 'renovate[bot]')
         env:
           BRANCH: ${{ github.event.pull_request.head.ref }}
           DIR: src/visual-regression.e2e.spec.ts-snapshots/${{ matrix.project }}
+          GH_TOKEN: ${{ github.token }}
         run: |
+          # The checkout kept no token; pass it to these git calls only. Hooks
+          # and the global git config are ignored, so nothing the earlier
+          # dependency code wrote can run with the token.
+          export GIT_CONFIG_GLOBAL=/dev/null
+          AUTH="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          git_auth() { git -c core.hooksPath=/dev/null -c http.https://github.com/.extraheader="$AUTH" "$@"; }
           new_files=$(git ls-files --others --exclude-standard -- "$DIR")
           if [ -z "$new_files" ]; then
             echo "No new ${{ matrix.project }} goldens to commit."
@@ -274,17 +298,17 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # Stage only the untracked new files, never a modified existing golden.
           echo "$new_files" | xargs git add --
-          git commit -m "test(e2e): add ${{ matrix.project }} visual goldens for new tools [skip ci]"
+          git -c core.hooksPath=/dev/null commit -m "test(e2e): add ${{ matrix.project }} visual goldens for new tools [skip ci]"
           # The three legs push to the same branch; rebase our snapshot-only
           # commit onto the latest ref and retry on rejection. Disjoint
           # subfolders mean the rebase never conflicts.
           for attempt in 1 2 3 4 5; do
-            if git push origin "HEAD:$BRANCH"; then
+            if git_auth push origin "HEAD:$BRANCH"; then
               echo "Pushed ${{ matrix.project }} goldens on attempt $attempt."
               exit 0
             fi
             echo "Push rejected; rebasing onto latest $BRANCH (attempt $attempt)."
-            git pull --rebase origin "$BRANCH"
+            git_auth pull --rebase origin "$BRANCH"
           done
           echo "Failed to push ${{ matrix.project }} goldens after 5 attempts."
           exit 1

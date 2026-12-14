@@ -377,6 +377,9 @@ describe('mcp catalog', () => {
     ['format_xml', { xml: `${'<a>'.repeat(101)}${'</a>'.repeat(101)}` }],
     ['format_xml', { xml: `${'<a>'.repeat(100)}${'<b/>'.repeat(4000)}${'</a>'.repeat(100)}`, indent: 8 }],
     ['format_xml', { xml: '<a><!-- never closed' }],
+    ['xml_to_json', { xml: `${'<a>'.repeat(101)}${'</a>'.repeat(101)}` }],
+    ['yaml_to_toml', { yaml: `a: ${'{b: '.repeat(101)}1${'}'.repeat(101)}` }],
+    ['yaml_to_toml', { yaml: `x: &a [${'0, '.repeat(3000)}0]\ny: [${'*a, '.repeat(10)}*a]` }],
   ])('%s %j fails cleanly', async (name, args) => {
     const { text, isError } = await run(name, args);
     expect(isError).toBe(true);

@@ -140,21 +140,29 @@ Every published image (all variants, both registries) is signed with
 [cosign](https://docs.sigstore.dev/) using keyless
 [Sigstore](https://www.sigstore.dev/) signing — no long-lived keys, the
 signer's identity is the GitHub Actions workflow that built it, recorded in the
-public transparency log. Verify before pulling:
+public transparency log. Before pulling, verify the version you mean to run, with the identity pinned to that version's
+release tag (here `v2026.12.12`; replace both):
 
 ```sh
 cosign verify \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  --certificate-identity-regexp '(?i)^https://github\.com/thetechnetwork/it-tools/\.github/workflows/releases\.yml@refs/tags/v[0-9]+\.[0-9]+\.[0-9]+$' \
-  thetechnetwork/it-tools:latest
+  --certificate-identity-regexp '(?i)^https://github\.com/thetechnetwork/it-tools/\.github/workflows/releases\.yml@refs/tags/v2026\.12\.12$' \
+  thetechnetwork/it-tools:2026.12.12
 ```
 
-The identity names the release workflow at a version tag, so a signature made by
-any other workflow or branch of the repository does not pass. For the
-`:nightly*` images, use
-`'(?i)^https://github\.com/thetechnetwork/it-tools/\.github/workflows/docker-nightly-release\.yml@refs/heads/main$'`.
+The identity names the release workflow at that exact tag, so a signature made
+by any other workflow, branch or release does not pass. Pinning the version
+matters: every release is signed by the same workflow, so an identity that
+accepts any `v*.*.*` tag would also accept an older, still validly signed image
+if `:latest` were pointed back at it.
 
-A tag such as `:latest` or `:v2026.12.0` can be moved to point at another image;
+For the `:nightly*` images the identity is always
+`'(?i)^https://github\.com/thetechnetwork/it-tools/\.github/workflows/docker-nightly-release\.yml@refs/heads/main$'`,
+which every past nightly also matches. The certificate records the commit each
+nightly was built from: add `--certificate-github-workflow-sha <commit>` with a
+recent commit of `main` to accept only that build.
+
+A tag such as `:latest` or `:2026.12.12` can be moved to point at another image;
 a digest cannot. Verify the tag once, then deploy the digest that `cosign verify`
 printed (`thetechnetwork/it-tools@sha256:...`) so you keep running exactly the
 image you checked.
@@ -168,8 +176,8 @@ can verify (and pipe into a policy engine or vulnerability scanner):
 ```sh
 cosign verify-attestation --type cyclonedx \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  --certificate-identity-regexp '(?i)^https://github\.com/thetechnetwork/it-tools/\.github/workflows/releases\.yml@refs/tags/v[0-9]+\.[0-9]+\.[0-9]+$' \
-  thetechnetwork/it-tools:latest
+  --certificate-identity-regexp '(?i)^https://github\.com/thetechnetwork/it-tools/\.github/workflows/releases\.yml@refs/tags/v2026\.12\.12$' \
+  thetechnetwork/it-tools:2026.12.12
 ```
 
 ### OCR (Image to text) assets
@@ -180,7 +188,8 @@ processes **batches** of files, and offers a **Fast / Best** quality toggle
 (`tessdata_fast` vs the larger, more accurate `tessdata_best`). The engine (a few
 MB of WASM) and the per-language training data (~100 MB+ per quality for the full
 set) are too large to bundle into the app, so they are served separately, from a
-path **versioned by the tesseract.js version** (`tesseract/<version>/`) so the
+path **versioned by the tesseract.js and tesseract.js-core versions**
+(`tesseract/<js>-core<core>/`, e.g. `tesseract/7.0.0-core7.0.0/`) so the
 engine can never drift from its WASM core. Each quality has its own directory:
 `tessdata/` (fast) and `tessdata-best/` (best).
 
