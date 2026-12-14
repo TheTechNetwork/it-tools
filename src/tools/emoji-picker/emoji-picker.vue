@@ -1,23 +1,13 @@
 <script setup lang="ts">
 import type { EmojiInfo } from './emoji.types';
-import emojiKeywords from 'emojilib';
-import emojiUnicodeData from 'unicode-emoji-json';
 import useDebouncedRef from '@/composable/debouncedref';
 import { useFuzzySearch } from '@/composable/fuzzySearch';
 import { groupBy } from '@/utils/array';
-import { capitalize } from '@/utils/string';
-import { escapeUnicode, getEmojiCodePoints } from './emoji-picker.service';
+import { buildEmojiInfos, emojiSearchKeys } from './emoji-picker.service';
 
 const { t } = useI18n();
 
-const emojis = Object.entries(emojiUnicodeData).map(([emoji, emojiInfo]) => ({
-  ...emojiInfo,
-  emoji,
-  title: capitalize(emojiInfo.name),
-  keywords: emojiKeywords[emoji as keyof typeof emojiKeywords],
-  codePoints: getEmojiCodePoints({ emoji }),
-  unicode: escapeUnicode({ emoji }),
-}));
+const emojis = buildEmojiInfos();
 
 const emojisGroups: { emojiInfos: EmojiInfo[]; group: string }[] = Object.entries(groupBy(emojis, emoji => emoji.group))
   .map(([group, emojiInfos]) => ({ group, emojiInfos }));
@@ -28,7 +18,7 @@ const { searchResult } = useFuzzySearch({
   search: searchQuery,
   data: emojis,
   options: {
-    keys: ['group', { name: 'name', weight: 3 }, 'keywords', 'unicode', 'codePoints', 'emoji'],
+    keys: emojiSearchKeys,
     threshold: 0.3,
     useExtendedSearch: true,
     isCaseSensitive: false,

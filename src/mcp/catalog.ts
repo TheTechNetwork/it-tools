@@ -14,6 +14,7 @@ import { mcpTools as dateTimeConverter } from '@/tools/date-time-converter/date-
 import { mcpTools as dockerRunToDockerComposeConverter } from '@/tools/docker-run-to-docker-compose-converter/docker-run-to-docker-compose-converter.mcp';
 import { mcpTools as durationConverter } from '@/tools/duration-converter/duration-converter.mcp';
 import { mcpTools as emailNormalizer } from '@/tools/email-normalizer/email-normalizer.mcp';
+import { mcpTools as emojiPicker } from '@/tools/emoji-picker/emoji-picker.mcp';
 import { mcpTools as etaCalculator } from '@/tools/eta-calculator/eta-calculator.mcp';
 import { mcpTools as hashText } from '@/tools/hash-text/hash-text.mcp';
 import { mcpTools as hmacGenerator } from '@/tools/hmac-generator/hmac-generator.mcp';
@@ -70,6 +71,7 @@ import { mcpTools as urlEncoder } from '@/tools/url-encoder/url-encoder.mcp';
 import { mcpTools as urlParser } from '@/tools/url-parser/url-parser.mcp';
 import { mcpTools as userAgentParser } from '@/tools/user-agent-parser/user-agent-parser.mcp';
 import { mcpTools as uuidGenerator } from '@/tools/uuid-generator/uuid-generator.mcp';
+import { mcpTools as wifiQrCodeGenerator } from '@/tools/wifi-qr-code-generator/wifi-qr-code-generator.mcp';
 import { mcpTools as xmlFormatter } from '@/tools/xml-formatter/xml-formatter.mcp';
 import { mcpTools as xmlToJson } from '@/tools/xml-to-json/xml-to-json.mcp';
 import { mcpTools as yamlToJsonConverter } from '@/tools/yaml-to-json-converter/yaml-to-json-converter.mcp';
@@ -94,6 +96,7 @@ export const mcpCatalog: McpTool[] = [
   dockerRunToDockerComposeConverter,
   durationConverter,
   emailNormalizer,
+  emojiPicker,
   etaCalculator,
   hashText,
   hmacGenerator,
@@ -150,6 +153,7 @@ export const mcpCatalog: McpTool[] = [
   urlParser,
   userAgentParser,
   uuidGenerator,
+  wifiQrCodeGenerator,
   xmlFormatter,
   xmlToJson,
   yamlToJsonConverter,

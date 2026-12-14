@@ -170,9 +170,13 @@ cost by design), the X.509 certificate parser (it verifies the certificate's own
 signature, so the caller picks the RSA modulus and exponent and with them the
 cost), the JWT generator (signing is asynchronous, and the caller picks the key
 size), the SQL formatter (parser cost grows with nesting, see above), Markdown/HTML rendering, the HTML to Markdown converter (its HTML parser
-is quadratic on unclosed tags: 20,000 unclosed `<b>` took 16 s), anything that
-fetches data, and the
-file, image, camera and OCR tools.
+is quadratic on unclosed tags: 20,000 unclosed `<b>` took 16 s), text encryption
+(scrypt key derivation costs about 0.2 s and 32 MB per call, by design), anything that
+fetches data (the MAC address vendor lookup loads a 4 MB database, the ASCII art
+generator loads its fonts), the keycode tool (it reads a real key press), and the
+file, image, camera and OCR tools. The emoji search tool does not use the page's
+fuzzy search (Fuse took about a second for a 100-character query): it matches
+whole words, in linear time.
 
 The local stdio server has no authentication, rate limiting or CPU budget,
 because its only client is the process that started it, and the SDK's stdio
