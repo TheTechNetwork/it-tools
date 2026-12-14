@@ -15,6 +15,12 @@ describe('xml-to-json service', () => {
       );
     });
 
+    it('reports an unclosed element clearly', () => {
+      for (const xml of ['<a b="1">', '<a><b>', '<a><b>x</b>']) {
+        expect(() => convertXmlToJson(xml)).toThrow('The XML has an element that is never closed.');
+      }
+    });
+
     it('converts nested elements', () => {
       expect(convertXmlToJson('<root><child><grandchild>value</grandchild></child></root>')).toBe(
         JSON.stringify({ root: { child: { grandchild: { _text: 'value' } } } }, null, 2),

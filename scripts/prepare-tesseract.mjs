@@ -12,13 +12,14 @@
 // The path is versioned by the installed tesseract.js version so the engine can
 // never drift from its WASM core. public/tesseract/ is git-ignored.
 import { Buffer } from 'node:buffer';
+import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
-import { cp, mkdir, readdir, stat, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
-import { getLanguages, getQualities, QUALITY_SOURCES } from './ocr-assets.config.mjs';
+import { expectedSha256, getLanguages, getQualities, QUALITY_SOURCES } from './ocr-assets.config.mjs';
 
 const require = createRequire(import.meta.url);
 const root = path.resolve(fileURLToPath(import.meta.url), '../..');
@@ -77,15 +78,23 @@ async function fetchWithRetry(url, attempts = 3) {
   }
 }
 
+const sha256 = data => createHash('sha256').update(data).digest('hex');
+
 async function downloadLanguages({ base, destDir, name }) {
   await mkdir(destDir, { recursive: true });
   let downloaded = 0;
   for (const lang of languages) {
     const dest = path.join(destDir, `${lang}.traineddata`);
-    if (existsSync(dest) && (await stat(dest)).size > 0) {
+    const expected = expectedSha256(name, lang);
+    // A file left by an earlier run is kept only if it is the expected one.
+    if (existsSync(dest) && sha256(await readFile(dest)) === expected) {
       continue;
     }
     const data = await fetchWithRetry(`${base}/${lang}.traineddata`);
+    const actual = sha256(data);
+    if (actual !== expected) {
+      throw new Error(`${name}/${lang}.traineddata has SHA-256 ${actual}, expected ${expected}: refusing to use it`);
+    }
     await writeFile(dest, data);
     downloaded++;
     console.log(`  fetched ${name}/${lang}.traineddata (${(data.length / 1048576).toFixed(1)} MB)`);

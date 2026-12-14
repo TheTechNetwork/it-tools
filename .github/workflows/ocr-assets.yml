@@ -28,6 +28,7 @@ on:
       - 'scripts/prepare-tesseract.mjs'
       - 'scripts/sync-ocr-assets.mjs'
       - 'scripts/ocr-assets.config.mjs'
+      - 'scripts/ocr-assets.sha256.json'
       - '.github/workflows/ocr-assets.yml'
 
 concurrency:
