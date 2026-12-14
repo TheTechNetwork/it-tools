@@ -46,6 +46,26 @@ test.describe('WebMCP', () => {
     expect(run.content[0].text).toBe('{"a":2,"b":1}');
   });
 
+  test('runs the tools that load data: the vendor database and a font, never the input', async ({ page }) => {
+    // The font comes from the asset host in production; serve the installed
+    // figlet's copy so the test does not depend on the network.
+    const fontRequests: string[] = [];
+    await page.route('https://assets.thetech.network/figlet/**', async (route) => {
+      fontRequests.push(route.request().url());
+      const name = decodeURIComponent(new URL(route.request().url()).pathname.split('/').pop()!);
+      return route.fulfill({ body: readFileSync(new URL(`../../node_modules/figlet/fonts/${name}`, import.meta.url), 'utf8') });
+    });
+    await page.goto('/');
+    await expect.poll(() => page.evaluate(() => window.webMcpTools.size), { timeout: 15_000 }).toBe(2);
+
+    const vendor = await page.evaluate(() => window.webMcpTools.get('run_tool')!.execute({ name: 'lookup_mac_vendor', arguments: { address: '20:37:06:12:34:56' } })) as { content: { text: string }[] };
+    expect(JSON.parse(vendor.content[0].text)).toMatchObject({ prefix: '20:37:06', vendor: 'Cisco Systems, Inc' });
+
+    const art = await page.evaluate(() => window.webMcpTools.get('run_tool')!.execute({ name: 'draw_ascii_art', arguments: { text: 'Hi', font: 'Slant' } })) as { content: { text: string }[] };
+    expect(art.content[0].text).toContain('/_/ /_/_/');
+    expect(fontRequests).toEqual([expect.stringMatching(/\/figlet\/[^/]+\/fonts\/Slant\.flf$/)]);
+  });
+
   test('registers nothing once the visitor turns it off', async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem('ai--webmcp-enabled', 'false'));
     await page.goto('/');

@@ -1155,10 +1155,14 @@ matter when touching the catalog:
   `src/tools/<tool>/<tool>.mcp.ts` (exporting `mcpTools`) imported in
   `src/mcp/catalog.ts`, with at least one real call in `src/mcp/catalog.test.ts`
   (enforced by a test). `run` calls the existing service function.
-- **Only pure, bounded computations**: no network/DOM/files, numeric inputs
+- **Only pure, bounded computations**: no network/DOM/files (the one exception:
+  `lookup_mac_vendor` and `draw_ascii_art` load data the app ships - bundled
+  in the local server, the site's own static files in the browser, branched on
+  `import.meta.env.SSR`; `run` may then return a promise), numeric inputs
   carry a `minimum`/`maximum`, strings are capped (100k),
   output is capped (1M). Keep out anything whose cost the caller controls
-  (regex tester, math evaluator, bcrypt, RSA keygen, SQL formatter) -
+  (regex tester, math evaluator, bcrypt, RSA keygen, SQL formatter; text
+  encryption is in, because its scrypt cost is fixed) -
   `docs/mcp.md` lists the exclusions and why. Before exposing a tool that
   parses text, time it on hostile input (unclosed quotes/brackets, deep
   nesting): `format_sql` was removed after 1,000 open parentheses took 27 s.

@@ -2,9 +2,21 @@
 // sends, a call must return a well-formed result (never throw), tool failures
 // must surface as short `isError` results, and nothing may leak onto
 // Object.prototype. Protocol framing is the MCP SDK's job and is not fuzzed here.
-import { describe, expect, it } from 'vitest';
+import { sha256 } from '@noble/hashes/sha2.js';
+import { describe, expect, it, vi } from 'vitest';
 import { mcpCatalog } from './catalog';
 import { createToolHandlers } from './server';
+
+// scrypt costs about 0.2 s per encrypt_text call by design, a fixed cost that
+// no argument changes (src/mcp/catalog.test.ts runs it for real). Fuzzing is
+// about how inputs are handled, so it derives keys with a fast hash instead;
+// every other step of encryption and decryption still runs.
+vi.mock('@noble/hashes/scrypt.js', () => ({
+  scrypt: (password: Uint8Array, salt: Uint8Array) => sha256(new Uint8Array([...salt, ...password])),
+}));
+
+// As in the local MCP server: data-loading tools use their bundled data.
+vi.stubEnv('SSR', true);
 
 const handlers = createToolHandlers({ tools: mcpCatalog });
 
@@ -78,6 +90,7 @@ function expectCleanPrototype() {
 }
 
 const size = 20_000;
+const MAX_ENUM_VARIANTS = 16;
 const hostileStrings: string[] = [
   // Unclosed quotes and brackets are what made parsers go quadratic or worse
   // (see docs/mcp.md, "Worst-case cost").
@@ -108,10 +121,10 @@ function runTool(name: string, args: Record<string, unknown>) {
 }
 
 describe('mcp fuzzing', () => {
-  it('returns a well-formed result, or nothing, for any tools/call parameters', () => {
+  it('returns a well-formed result, or nothing, for any tools/call parameters', async () => {
     for (let i = 0; i < 20_000; i++) {
       const params = randomCall();
-      const result = handlers.callTool(params);
+      const result = await handlers.callTool(params);
       if (result === undefined) {
         continue;
       }
@@ -123,7 +136,7 @@ describe('mcp fuzzing', () => {
     expectCleanPrototype();
   });
 
-  it('survives hostile strings on every free-text argument of every tool', () => {
+  it('survives hostile strings on every free-text argument of every tool', async () => {
     for (const tool of mcpCatalog) {
       const baseline: Record<string, unknown> = {};
       for (const [key, schema] of Object.entries(tool.input.properties)) {
@@ -134,11 +147,14 @@ describe('mcp fuzzing', () => {
           baseline[key] = schema.type === 'boolean' ? true : schema.maximum;
         }
       }
-      // Each enum value in turn, so hostile text meets every mode of the tool.
+      // Each enum value in turn, so hostile text meets every mode of the tool
+      // (the baseline already has the first). A long list of interchangeable
+      // values (the ASCII art fonts) is sampled evenly instead.
       const variants = [baseline];
       for (const [key, schema] of Object.entries(tool.input.properties)) {
         if (schema.type === 'string' && schema.enum) {
-          variants.push(...schema.enum.map(value => ({ ...baseline, [key]: value })));
+          const step = Math.ceil(schema.enum.length / MAX_ENUM_VARIANTS);
+          variants.push(...schema.enum.filter((_, index) => index > 0 && index % step === 0).map(value => ({ ...baseline, [key]: value })));
         }
       }
 
@@ -148,7 +164,7 @@ describe('mcp fuzzing', () => {
         }
         for (const hostile of hostileStrings) {
           for (const variant of variants) {
-            const response = runTool(tool.name, { ...variant, [key]: hostile.slice(0, schema.maxLength ?? hostile.length) });
+            const response = await runTool(tool.name, { ...variant, [key]: hostile.slice(0, schema.maxLength ?? hostile.length) });
             const text = response.content[0].text;
             if (response.isError && text.length > 2000) {
               throw new Error(`${tool.name}: oversized error message (${text.length} chars): ${text.slice(0, 200)}`);

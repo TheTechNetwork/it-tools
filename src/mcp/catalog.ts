@@ -1,4 +1,5 @@
 import type { McpTool } from './mcp.types';
+import { mcpTools as asciiTextDrawer } from '@/tools/ascii-text-drawer/ascii-text-drawer.mcp';
 import { mcpTools as base64StringConverter } from '@/tools/base64-string-converter/base64-string-converter.mcp';
 import { mcpTools as basicAuthGenerator } from '@/tools/basic-auth-generator/basic-auth-generator.mcp';
 import { mcpTools as bip39Generator } from '@/tools/bip39-generator/bip39-generator.mcp';
@@ -15,6 +16,7 @@ import { mcpTools as dockerRunToDockerComposeConverter } from '@/tools/docker-ru
 import { mcpTools as durationConverter } from '@/tools/duration-converter/duration-converter.mcp';
 import { mcpTools as emailNormalizer } from '@/tools/email-normalizer/email-normalizer.mcp';
 import { mcpTools as emojiPicker } from '@/tools/emoji-picker/emoji-picker.mcp';
+import { mcpTools as encryption } from '@/tools/encryption/encryption.mcp';
 import { mcpTools as etaCalculator } from '@/tools/eta-calculator/eta-calculator.mcp';
 import { mcpTools as hashText } from '@/tools/hash-text/hash-text.mcp';
 import { mcpTools as hmacGenerator } from '@/tools/hmac-generator/hmac-generator.mcp';
@@ -40,6 +42,7 @@ import { mcpTools as jwtParser } from '@/tools/jwt-parser/jwt-parser.mcp';
 import { mcpTools as listConverter } from '@/tools/list-converter/list-converter.mcp';
 import { mcpTools as loremIpsumGenerator } from '@/tools/lorem-ipsum-generator/lorem-ipsum-generator.mcp';
 import { mcpTools as macAddressGenerator } from '@/tools/mac-address-generator/mac-address-generator.mcp';
+import { mcpTools as macAddressLookup } from '@/tools/mac-address-lookup/mac-address-lookup.mcp';
 import { mcpTools as markdownTocGenerator } from '@/tools/markdown-toc-generator/markdown-toc-generator.mcp';
 import { mcpTools as metaTagGenerator } from '@/tools/meta-tag-generator/meta-tag-generator.mcp';
 import { mcpTools as mimeTypes } from '@/tools/mime-types/mime-types.mcp';
@@ -81,6 +84,7 @@ import { mcpTools as yamlViewer } from '@/tools/yaml-viewer/yaml-viewer.mcp';
 // Opt-in: a tool is exposed over MCP only when its `.mcp.ts` is listed here.
 // Only pure computations belong in this list; see docs/mcp.md before adding one.
 export const mcpCatalog: McpTool[] = [
+  asciiTextDrawer,
   base64StringConverter,
   basicAuthGenerator,
   bip39Generator,
@@ -97,6 +101,7 @@ export const mcpCatalog: McpTool[] = [
   durationConverter,
   emailNormalizer,
   emojiPicker,
+  encryption,
   etaCalculator,
   hashText,
   hmacGenerator,
@@ -122,6 +127,7 @@ export const mcpCatalog: McpTool[] = [
   listConverter,
   loremIpsumGenerator,
   macAddressGenerator,
+  macAddressLookup,
   markdownTocGenerator,
   metaTagGenerator,
   mimeTypes,

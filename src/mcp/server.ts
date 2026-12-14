@@ -30,8 +30,8 @@ export function createMcpServer({ tools, version, maxStringLength }: ToolHandler
   );
 
   server.setRequestHandler(ListToolsRequestSchema, () => ({ tools: listTools() }));
-  server.setRequestHandler(CallToolRequestSchema, ({ params }) => {
-    const result = callTool(params);
+  server.setRequestHandler(CallToolRequestSchema, async ({ params }) => {
+    const result = await callTool(params);
     if (!result) {
       throw new McpError(ErrorCode.InvalidParams, 'Unknown tool. Available tools: search_tools, run_tool.');
     }
