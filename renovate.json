@@ -46,6 +46,13 @@
       "allowedVersions": "!/^3\\.3\\.14$/"
     },
     {
+      "description": "Hold TypeScript on 6.x. TypeScript 7 (the Go compiler) no longer ships the JavaScript compiler API: its package exports only its version (\"typescript\" -> lib/version.cjs) and an unstable API. vue-tsc 3.4.1 (pnpm typecheck) fails with ERR_PACKAGE_PATH_NOT_EXPORTED, and typescript-eslint 8.76 (pnpm lint) both fails to load and declares typescript <6.1.0. Checked 2026-12-14 against TypeScript 7.0.2. Lift this when vue-tsc and typescript-eslint support TypeScript 7.",
+      "matchPackageNames": [
+        "typescript"
+      ],
+      "allowedVersions": "<7.0.0"
+    },
+    {
       "description": "Never pin engines - .npmrc engine-strict and Vercel require a version range",
       "matchDepTypes": [
         "engines"
