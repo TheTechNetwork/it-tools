@@ -113,7 +113,7 @@
     "@eslint/eslintrc": "3.3.7",
     "@intlify/unplugin-vue-i18n": "11.2.9",
     "@modelcontextprotocol/sdk": "1.32.2",
-    "@playwright/test": "1.65.2",
+    "@playwright/test": "1.66.0",
     "@rushstack/eslint-patch": "1.16.1",
     "@tsconfig/node26": "26.0.2",
     "@types/jsdom": "30.0.0",
