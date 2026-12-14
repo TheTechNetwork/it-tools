@@ -1,7 +1,54 @@
 import type { Ref } from 'vue';
+import type { Router } from 'vue-router';
 import { useStorage } from '@vueuse/core';
-import { useRouteQuery } from '@vueuse/router';
-import { computed, ref, watch } from 'vue';
+import { computed, nextTick, ref, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+
+// Query changes made in the same tick, per router, written in one navigation:
+// two params set together must not overwrite each other.
+const pendingQueries = new WeakMap<Router, Record<string, string | undefined>>();
+
+function queueQueryChange(router: Router, name: string, value: string | undefined) {
+  let pending = pendingQueries.get(router);
+  if (!pending) {
+    const queue: Record<string, string | undefined> = {};
+    pending = queue;
+    pendingQueries.set(router, queue);
+    nextTick(() => {
+      pendingQueries.delete(router);
+      const { query, hash } = router.currentRoute.value;
+      // An undefined value removes the param from the URL.
+      router.replace({ query: { ...query, ...queue }, hash });
+    });
+  }
+  pending[name] = value;
+}
+
+// A query param as a string ref. The value is held locally so a read right
+// after a write sees it (the navigation that updates the URL is async), and it
+// follows the URL when that changes. The default is left out of the URL.
+function useRouteQuery(name: string, defaultValue: string): Ref<string> {
+  const route = useRoute();
+  const router = useRouter();
+
+  const read = () => {
+    const value = route.query[name];
+    return (Array.isArray(value) ? value[0] : value) ?? defaultValue;
+  };
+
+  const current = ref(read());
+  watch(() => route.query[name], () => {
+    current.value = read();
+  });
+
+  return computed({
+    get: () => current.value,
+    set(value) {
+      current.value = value;
+      queueQueryChange(router, name, value === defaultValue ? undefined : value);
+    },
+  });
+}
 
 const transformers = {
   number: {

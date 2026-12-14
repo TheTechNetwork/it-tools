@@ -622,7 +622,6 @@ tools:
 
 **Vite Plugins**:
 - `@vitejs/plugin-vue`: Vue 3 SFC support
-- `@vitejs/plugin-vue-jsx`: JSX support
 - `unplugin-auto-import`: Auto-import Vue APIs
 - `unplugin-vue-components`: Auto-import components
 - `unplugin-icons`: Icon components

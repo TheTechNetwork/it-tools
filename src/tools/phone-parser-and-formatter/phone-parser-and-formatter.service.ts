@@ -1,6 +1,5 @@
 import type { CountryCode, NumberType } from 'libphonenumber-js';
-import lookup from 'country-code-lookup';
-import { parsePhoneNumber } from 'libphonenumber-js/max';
+import { isSupportedCountry, parsePhoneNumber } from 'libphonenumber-js/max';
 import { booleanToHumanReadable } from '@/utils/boolean';
 
 const typeToLabel: Record<NonNullable<NumberType>, string> = {
@@ -25,12 +24,22 @@ export function formatTypeToHumanReadable(type: NumberType): string | undefined 
   return typeToLabel[type];
 }
 
+// The browser's own country names: `fallback: 'none'` gives undefined for an
+// unknown code instead of echoing it back.
+const regionNames = new Intl.DisplayNames(['en'], { type: 'region', fallback: 'none' });
+
 export function getFullCountryName(countryCode: string | undefined) {
   if (!countryCode) {
     return undefined;
   }
 
-  return lookup.byIso(countryCode)?.country;
+  try {
+    return regionNames.of(countryCode);
+  }
+  catch {
+    // A code that is not a well-formed region subtag throws a RangeError.
+    return undefined;
+  }
 }
 
 export function getDefaultCountryCode({
@@ -43,7 +52,7 @@ export function getDefaultCountryCode({
     return defaultCode;
   }
 
-  return (lookup.byIso(countryCode)?.iso2 ?? defaultCode) as CountryCode;
+  return isSupportedCountry(countryCode) ? countryCode : defaultCode;
 }
 
 export function getPhoneNumberInfo({ phoneNumber, defaultCountryCode }: { phoneNumber: string; defaultCountryCode?: CountryCode }) {

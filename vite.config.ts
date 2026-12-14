@@ -7,7 +7,6 @@ import { fileURLToPath, URL } from 'node:url';
 
 import VueI18n from '@intlify/unplugin-vue-i18n/vite';
 import vue from '@vitejs/plugin-vue';
-import vueJsx from '@vitejs/plugin-vue-jsx';
 import Unocss from 'unocss/vite';
 import AutoImport from 'unplugin-auto-import/vite';
 import { FileSystemIconLoader } from 'unplugin-icons/loaders';
@@ -175,7 +174,6 @@ export default defineConfig({
     vue({
       include: [/\.vue$/, /\.md$/],
     }),
-    vueJsx(),
     markdown(),
     svgComponent(),
     VitePWA({
@@ -346,10 +344,10 @@ export default defineConfig({
       // get locked in as the new floor. Commit the bumped values.
       thresholds: {
         autoUpdate: true,
-        lines: 98.7,
-        statements: 98.72,
-        functions: 99.4,
-        branches: 97.93,
+        lines: 98.73,
+        statements: 98.74,
+        functions: 99.41,
+        branches: 97.96,
       },
     },
   },

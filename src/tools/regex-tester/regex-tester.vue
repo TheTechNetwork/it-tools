@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { ShadowRootExpose } from 'vue-shadow-dom';
 import { render } from '@regexper/render';
 import { useQueryParamOrStorage } from '@/composable/queryParams';
 import { useValidation } from '@/composable/validation';
@@ -15,7 +14,11 @@ const multiline = ref(false);
 const dotAll = ref(true);
 const unicode = ref(true);
 const unicodeSets = ref(false);
-const visualizerSVG = ref<ShadowRootExpose>();
+const visualizerHost = ref<HTMLElement>();
+const visualizerShadowRoot = shallowRef<ShadowRoot>();
+onMounted(() => {
+  visualizerShadowRoot.value = visualizerHost.value?.attachShadow({ mode: 'open' });
+});
 
 const regexValidation = useValidation({
   source: regex,
@@ -66,7 +69,7 @@ watchEffect(
     const regexValue = regex.value;
     // shadow root is required:
     // @regexper/render append a <defs><style> that broke svg transparency of icons in the whole site
-    const visualizer = visualizerSVG.value?.shadow_root;
+    const visualizer = visualizerShadowRoot.value;
     if (visualizer) {
       while (visualizer.lastChild) {
         visualizer.removeChild(visualizer.lastChild);
@@ -178,9 +181,7 @@ watchEffect(
     </c-card>
 
     <c-card :title="t('tools.regex-tester.diagramTitle')" style="overflow-x: scroll;" mt-3>
-      <shadow-root ref="visualizerSVG">
-&#xa0;
-      </shadow-root>
+      <div ref="visualizerHost" />
     </c-card>
   </div>
 </template>
