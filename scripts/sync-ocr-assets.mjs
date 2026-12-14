@@ -18,13 +18,14 @@
 // expected languages/qualities (so the workflow can skip prepare + upload
 // entirely), else "not-synced". A successful sync writes that manifest.
 import { execFileSync } from 'node:child_process';
-import { existsSync, statSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { readdir } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
-import { getLanguages, getQualities } from './ocr-assets.config.mjs';
+import { expectedSha256, getLanguages, getQualities, QUALITY_SOURCES } from './ocr-assets.config.mjs';
 
 const require = createRequire(import.meta.url);
 const root = path.resolve(fileURLToPath(import.meta.url), '../..');
@@ -162,12 +163,31 @@ async function runCheck() {
   console.log(synced ? 'synced' : 'not-synced');
 }
 
+// Check every language file against its pinned SHA-256 before anything is
+// uploaded: the published path is immutable, so a bad file would stay served.
+function verifyTraineddata(files) {
+  const qualityOfDir = Object.fromEntries(Object.entries(QUALITY_SOURCES).map(([quality, { dir }]) => [dir, quality]));
+  for (const file of files.filter(f => f.endsWith('.traineddata'))) {
+    const [dir, name] = path.relative(localDir, file).split(path.sep);
+    const quality = qualityOfDir[dir];
+    if (!quality || !name) {
+      throw new Error(`Unexpected language file ${path.relative(localDir, file)}`);
+    }
+    const expected = expectedSha256(quality, name.replace(/\.traineddata$/, ''));
+    const actual = createHash('sha256').update(readFileSync(file)).digest('hex');
+    if (actual !== expected) {
+      throw new Error(`${quality}/${name} has SHA-256 ${actual}, expected ${expected}: refusing to upload`);
+    }
+  }
+}
+
 async function runSync() {
   if (!existsSync(localDir)) {
     throw new Error(`No assets at ${localDir} - run \`OCR_ALL_LANGS=1 pnpm script:ocr:assets\` first.`);
   }
 
   const files = await walk(localDir);
+  verifyTraineddata(files);
   console.log(`Syncing ${files.length} file(s) from public/tesseract/${version}/ to s3://${bucket}/${keyPrefix}/${dryRun ? ' (dry run)' : ''}`);
 
   if (!dryRun) {

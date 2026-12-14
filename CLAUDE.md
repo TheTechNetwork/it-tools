@@ -848,7 +848,7 @@ manual dispatch and when the tesseract.js version or the asset scripts change on
 main, and a `check` step reads the published `manifest.json` and **skips prepare +
 upload when the version is already complete** (so re-runs don't re-download
 ~200 MB of tessdata for nothing); a `force` dispatch input re-publishes anyway.
-The language set + quality sources live in `scripts/ocr-assets.config.mjs` (the sources are pinned to tessdata commits, never `@main`: the published path is immutable) (shared
+The language set + quality sources live in `scripts/ocr-assets.config.mjs` (the sources are pinned to tessdata commits, never `@main`: the published path is immutable; every language file's SHA-256 is in `scripts/ocr-assets.sha256.json`, checked by prepare after download and by sync before upload, so update the hashes together with a commit) (shared
 by prepare and sync so the manifest check stays in lockstep). It prepares the
 assets (`scripts/prepare-tesseract.mjs` with `OCR_ALL_LANGS=1 OCR_BEST=1`) and
 mirrors them with `scripts/sync-ocr-assets.mjs`, which shells out to the
