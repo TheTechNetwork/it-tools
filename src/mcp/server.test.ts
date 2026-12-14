@@ -38,6 +38,24 @@ const tools: McpTool[] = [
 
 const handlers = createToolHandlers({ tools });
 
+// Kept out of `tools`, whose size the listing tests check.
+const loadLater: McpTool = {
+
+  name: 'load_later',
+  title: 'Load later',
+  description: 'Answers asynchronously, like a tool that loads data first.',
+  input: { properties: { fail: { type: 'boolean', description: 'Reject instead.', default: false } } },
+  run: async ({ fail }: { fail: boolean }) => {
+    await Promise.resolve();
+    if (fail) {
+      throw new Error('could not load');
+    }
+    return { loaded: true };
+  },
+};
+const asyncTools = [...tools, loadLater];
+const asyncHandlers = createToolHandlers({ tools: asyncTools });
+
 function call(name: unknown, args?: unknown) {
   return handlers.callTool({ name, arguments: args }) as any;
 }
@@ -191,14 +209,38 @@ describe('mcp server', () => {
     });
   });
 
+  describe('asynchronous tools', () => {
+    it('awaits a tool that returns a promise', async () => {
+      const result = asyncHandlers.callTool({ name: 'run_tool', arguments: { name: 'load_later' } });
+      expect(result).toBeInstanceOf(Promise);
+      expect(await result).toEqual({ content: [{ type: 'text', text: JSON.stringify({ loaded: true }, null, 2) }] });
+    });
+
+    it('turns a rejected promise into an error result', async () => {
+      expect(await asyncHandlers.callTool({ name: 'run_tool', arguments: { name: 'load_later', arguments: { fail: true } } }))
+        .toEqual({ content: [{ type: 'text', text: 'load_later failed: could not load' }], isError: true });
+    });
+
+    it('answers over the protocol once the promise settles', async () => {
+      const client = new Client({ name: 'test', version: '1.0.0' });
+      const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
+      await createMcpServer({ tools: asyncTools, version: '1.0.0' }).connect(serverTransport);
+      await client.connect(clientTransport);
+      await expect(client.callTool({ name: 'run_tool', arguments: { name: 'load_later' } }))
+        .resolves
+        .toMatchObject({ content: [{ type: 'text', text: JSON.stringify({ loaded: true }, null, 2) }] });
+      await client.close();
+    });
+  });
+
   describe('limits', () => {
-    it('lets a server lower the string limit but never raise it', () => {
+    it('lets a server lower the string limit but never raise it', async () => {
       const lowered = createToolHandlers({ tools, maxStringLength: 5 });
-      expect(lowered.callTool({ name: 'run_tool', arguments: { name: 'echo_upper', arguments: { text: 'abcde' } } })!.isError).toBeUndefined();
-      expect(lowered.callTool({ name: 'run_tool', arguments: { name: 'echo_upper', arguments: { text: 'abcdef' } } })!.isError).toBe(true);
+      expect((await lowered.callTool({ name: 'run_tool', arguments: { name: 'echo_upper', arguments: { text: 'abcde' } } }))!.isError).toBeUndefined();
+      expect((await lowered.callTool({ name: 'run_tool', arguments: { name: 'echo_upper', arguments: { text: 'abcdef' } } }))!.isError).toBe(true);
 
       const raised = createToolHandlers({ tools, maxStringLength: 10_000_000 });
-      expect(raised.callTool({ name: 'run_tool', arguments: { name: 'echo_upper', arguments: { text: 'a'.repeat(100_001) } } })!.isError).toBe(true);
+      expect((await raised.callTool({ name: 'run_tool', arguments: { name: 'echo_upper', arguments: { text: 'a'.repeat(100_001) } } }))!.isError).toBe(true);
     });
 
     it('never validates client-supplied JSON Schema', () => {

@@ -70,4 +70,30 @@ describe('ascii-text-drawer', () => {
       expect(drawn).toBe('');
     });
   });
+
+  describe('font path', () => {
+    afterEach(() => {
+      vi.unstubAllEnvs();
+      vi.resetModules();
+    });
+
+    async function fontPathAfterImport() {
+      vi.resetModules();
+      const { default: freshFiglet } = await import('figlet');
+      freshFiglet.defaults({ fontPath: 'unset' });
+      await import('./ascii-text-drawer.service');
+      return freshFiglet.defaults().fontPath;
+    }
+
+    it('loads fonts from the first-party asset host in production', async () => {
+      vi.stubEnv('PROD', true);
+      vi.stubEnv('VITE_FIGLET_ASSETS_BASE_URL', undefined);
+      expect(await fontPathAfterImport()).toBe(`https://assets.thetech.network/figlet/${import.meta.env.FIGLET_VERSION}/fonts`);
+    });
+
+    it('leaves the font path alone in the local MCP server, which bundles its fonts', async () => {
+      vi.stubEnv('SSR', true);
+      expect(await fontPathAfterImport()).toBe('unset');
+    });
+  });
 });

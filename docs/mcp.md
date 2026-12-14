@@ -170,13 +170,33 @@ cost by design), the X.509 certificate parser (it verifies the certificate's own
 signature, so the caller picks the RSA modulus and exponent and with them the
 cost), the JWT generator (signing is asynchronous, and the caller picks the key
 size), the SQL formatter (parser cost grows with nesting, see above), Markdown/HTML rendering, the HTML to Markdown converter (its HTML parser
-is quadratic on unclosed tags: 20,000 unclosed `<b>` took 16 s), text encryption
-(scrypt key derivation costs about 0.2 s and 32 MB per call, by design), anything that
-fetches data (the MAC address vendor lookup loads a 4 MB database, the ASCII art
-generator loads its fonts), the keycode tool (it reads a real key press), and the
+is quadratic on unclosed tags: 20,000 unclosed `<b>` took 16 s), the keycode tool (it reads a real key press), and the
 file, image, camera and OCR tools. The emoji search tool does not use the page's
 fuzzy search (Fuse took about a second for a 100-character query): it matches
 whole words, in linear time.
+
+Three tools need more than their arguments, and are in the catalog anyway:
+
+- **Text encryption** (`encrypt_text`, `decrypt_text`): scrypt key derivation
+  costs about 0.2 s and 32 MB per call, by design. The cost is fixed (no
+  argument raises it), so it is bounded like any other tool. `decrypt_text`
+  rejects malformed input before deriving a key.
+- **MAC address vendor lookup** (`lookup_mac_vendor`) needs the 4 MB IEEE
+  vendor database, and **ASCII art** (`draw_ascii_art`) needs figlet's fonts.
+  The local server bundles both (the database and all fonts are in
+  `it-tools-mcp.mjs`), so it still makes no network requests. In the browser
+  (WebMCP) they are loaded the way the pages load them: the database is the
+  site's own static file, and fonts come from the first-party asset host
+  (`assets.thetech.network`, see `figlet-assets.yml`). Only the data is
+  fetched; the agent's input never leaves the tab. The branch is on
+  `import.meta.env.SSR`, so the web build has no bundled copy.
+  figlet re-joins a word for every letter and again to break it, so an
+  unbroken word costs about the square of its length (1,000 characters took
+  40 s in the "Doh" font, 100 took 1.2 s): `draw_ascii_art` accepts 80
+  characters, which takes at most 0.4 s in any font and width.
+
+Those tools return a promise, which `run_tool` awaits; every other tool answers
+synchronously.
 
 The local stdio server has no authentication, rate limiting or CPU budget,
 because its only client is the process that started it, and the SDK's stdio
@@ -193,7 +213,9 @@ choice in local storage (`ai--webmcp-enabled`, default `true`), registers the
 tools while it is on, and aborts the registration's signal, which unregisters
 them, as soon as it is turned off. In a browser without the API nothing is
 registered and the About page says so. The tools run in the page: the browser
-passes the agent's arguments to `execute`, and nothing goes over the network.
+passes the agent's arguments to `execute`, and the arguments never go over the
+network. The only requests are the data files two tools share with their pages
+(the MAC vendor database and figlet fonts, see above).
 
 ## AI-readable site
 
@@ -244,8 +266,11 @@ IT-Tools is for, and the pieces above serve the same need on the device.
 
 Only add a tool when all of these hold:
 
-- it is a pure, synchronous computation over its arguments (no network, DOM,
-  files, timers or global state);
+- it is a pure computation over its arguments (no network, DOM, files, timers
+  or global state). The one exception is loading data that ships with the app,
+  as `lookup_mac_vendor` and `draw_ascii_art` do: bundled in the local server,
+  the site's own static data in the browser, never a request that carries the
+  arguments. Such a tool returns a promise;
 - its cost is bounded by the input limits. Give counts and sizes a tight
   `maximum`, and keep out anything whose running time the caller controls
   (user-supplied regular expressions, expression evaluators, work factors);

@@ -85,7 +85,7 @@ export function createToolHandlers({ tools, maxStringLength: requestedMaxStringL
   const runToolDefinition = {
     name: 'run_tool',
     title: 'Run an IT-Tools tool',
-    description: 'Run one IT-Tools tool by name. Tools are pure local computations: no network access, no file access, nothing is stored. Get valid names and argument schemas from search_tools.',
+    description: 'Run one IT-Tools tool by name. Tools are local computations: the input is never sent anywhere, no file access, nothing is stored. Get valid names and argument schemas from search_tools.',
     inputSchema: {
       type: 'object' as const,
       properties: {
@@ -99,20 +99,30 @@ export function createToolHandlers({ tools, maxStringLength: requestedMaxStringL
 
   const annotations = { readOnlyHint: true, destructiveHint: false, idempotentHint: false, openWorldHint: false };
 
-  function runCatalogTool(tool: McpTool, rawArguments: unknown): ToolResult {
+  function errorResult(tool: McpTool, error: unknown): ToolResult {
+    // Library errors can echo the whole input back; keep the reason short.
+    const message = error instanceof Error ? error.message : String(error);
+    const reason = message.length > MAX_ERROR_LENGTH ? `${message.slice(0, MAX_ERROR_LENGTH)}...` : message;
+    const hint = error instanceof McpInputError ? ` Check the input schema from search_tools.` : '';
+    return textResult(`${tool.name} failed: ${reason}${hint}`, { isError: true });
+  }
+
+  // A tool that loads data first (a font, a lookup table) returns a promise;
+  // every other tool answers synchronously.
+  function runCatalogTool(tool: McpTool, rawArguments: unknown): ToolResult | Promise<ToolResult> {
     try {
-      return textResult(tool.run(validateArguments(tool.input, rawArguments ?? {}, maxStringLength)));
+      const output = tool.run(validateArguments(tool.input, rawArguments ?? {}, maxStringLength));
+      if (output instanceof Promise) {
+        return output.then(value => textResult(value), error => errorResult(tool, error));
+      }
+      return textResult(output);
     }
     catch (error) {
-      // Library errors can echo the whole input back; keep the reason short.
-      const message = error instanceof Error ? error.message : String(error);
-      const reason = message.length > MAX_ERROR_LENGTH ? `${message.slice(0, MAX_ERROR_LENGTH)}...` : message;
-      const hint = error instanceof McpInputError ? ` Check the input schema from search_tools.` : '';
-      return textResult(`${tool.name} failed: ${reason}${hint}`, { isError: true });
+      return errorResult(tool, error);
     }
   }
 
-  function callTool(params: unknown): ToolResult | undefined {
+  function callTool(params: unknown): ToolResult | Promise<ToolResult> | undefined {
     if (!isRecord(params) || typeof params.name !== 'string') {
       return undefined;
     }

@@ -1,6 +1,10 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { mcpCatalog } from './catalog';
 import { createToolHandlers } from './server';
+
+// As in the local MCP server: tools that load data (fonts, the MAC vendor
+// database) use their bundled copy instead of fetching it.
+vi.stubEnv('SSR', true);
 
 const handlers = createToolHandlers({ tools: mcpCatalog });
 
@@ -156,6 +160,18 @@ const calls: [string, Record<string, unknown>, string | ((text: string) => void 
   ['wifi_qr_payload', { ssid: 'Guest', encryption: 'nopass' }, 'WIFI:S:Guest;;'],
   ['wifi_qr_payload', { ssid: 'Hidden', password: 'secret', encryption: 'WEP', hidden: true }, 'WIFI:S:Hidden;T:WEP;P:secret;H:true;'],
   ['wifi_qr_payload', { ssid: 'Corp', password: 'pw', encryption: 'WPA2-EAP', eapMethod: 'PEAP', eapPhase2Method: 'MSCHAPV2', eapIdentity: 'alice' }, 'WIFI:S:Corp;T:WPA2-EAP;P:pw;E:PEAP;PH2:MSCHAPV2;I:alice;;'],
+  ['encrypt_text', { text: 'héllo wörld', secret: 'pässword' }, async text => expect(await ok('decrypt_text', { text, secret: 'pässword' })).toBe('héllo wörld')],
+  ['encrypt_text', { text: 'chacha', secret: 'pw', algorithm: 'ChaCha20-Poly1305' }, async (text) => {
+    expect(atob(text).charCodeAt(1)).toBe(1);
+    expect(await ok('decrypt_text', { text, secret: 'pw' })).toBe('chacha');
+  }],
+  ['decrypt_text', { text: '', secret: 'pw' }, ''],
+  ['lookup_mac_vendor', { address: '20:37:06:12:34:56' }, text => expect(JSON.parse(text)).toEqual({ prefix: '20:37:06', vendor: 'Cisco Systems, Inc', address: '80 West Tasman Drive, San Jose CA 94568, United States' })],
+  ['lookup_mac_vendor', { address: '2037.0612.3456' }, text => expect(JSON.parse(text).vendor).toBe('Cisco Systems, Inc')],
+  ['lookup_mac_vendor', { address: 'ff-ff-ff-00-00-00' }, text => expect(JSON.parse(text)).toEqual({ prefix: 'FF:FF:FF', vendor: null, address: null })],
+  ['draw_ascii_art', { text: 'Hi' }, ['  _   _ _ ', ' | | | (_)', ' | |_| | |', ' |  _  | |', ' |_| |_|_|', '          '].join('\n')],
+  ['draw_ascii_art', { text: 'Hi', font: 'Slant' }, ['    __  ___ ', '   / / / (_)', '  / /_/ / / ', ' / __  / /  ', '/_/ /_/_/   ', '            '].join('\n')],
+  ['draw_ascii_art', { text: 'one two three', width: 40 }, text => expect(text.split('\n').every(line => line.length <= 40)).toBe(true)],
   ['generate_uuid', {}, text => expect(JSON.parse(text)).toEqual([expect.stringMatching(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/)])],
   ['generate_uuid', { version: 'v7', count: 3 }, text => expect(new Set(JSON.parse(text)).size).toBe(3)],
   ['generate_uuid', { version: 'v5', namespace: '6ba7b810-9dad-11d1-80b4-00c04fd430c8', name: 'www.example.com' }, text => expect(JSON.parse(text)).toEqual(['2ed6657d-e927-568b-95e1-2665a8aea6a2'])],
@@ -322,6 +338,14 @@ describe('mcp catalog', () => {
     ['wifi_qr_payload', { ssid: '' }],
     ['wifi_qr_payload', { ssid: 'Home' }],
     ['wifi_qr_payload', { ssid: 'Corp', password: 'pw', encryption: 'WPA2-EAP' }],
+    ['decrypt_text', { text: 'not base64!', secret: 'pw' }],
+    ['decrypt_text', { text: 'AQDJZ2NIoYnYk/STSoRX9q4MopOCAyaNNUI4zNv+vOVy1f/5p7NRvFsNfxUr1HS4MW+f', secret: 'wrong' }],
+    ['encrypt_text', { text: 'x', secret: 'x'.repeat(1001) }],
+    ['lookup_mac_vendor', { address: 'zz:zz:zz' }],
+    ['lookup_mac_vendor', { address: '12:34' }],
+    ['draw_ascii_art', { text: 'x', font: 'Nope' }],
+    ['draw_ascii_art', { text: 'x', width: 9 }],
+    ['draw_ascii_art', { text: 'x'.repeat(81) }],
     ['generate_uuid', { version: 'v5', name: 'x' }],
     ['generate_uuid', { count: 101 }],
     ['convert_case', { text: 'x', to: 'sideways' }],
