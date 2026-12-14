@@ -1,4 +1,4 @@
-import { formatDuration } from 'date-fns';
+import { addMilliseconds, formatDuration } from 'date-fns';
 
 export function formatMsDuration(duration: number) {
   const ms = Math.floor(duration % 1000);
@@ -13,4 +13,16 @@ export function formatMsDuration(duration: number) {
       seconds: secs,
     }) + (ms > 0 ? ` ${ms} ms` : '')
   );
+}
+
+// Time to consume `unitCount` units at `unitsPerTimeSpan` units every
+// `timeSpanMs` milliseconds, and when that ends if it started at `startedAt`.
+export function computeEta({ unitCount, unitsPerTimeSpan, timeSpanMs, startedAt }: {
+  unitCount: number;
+  unitsPerTimeSpan: number;
+  timeSpanMs: number;
+  startedAt: number | Date;
+}): { durationMs: number; endAt: Date } {
+  const durationMs = unitCount / (unitsPerTimeSpan / timeSpanMs);
+  return { durationMs, endAt: addMilliseconds(startedAt, durationMs) };
 }
