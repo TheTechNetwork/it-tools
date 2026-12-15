@@ -4,6 +4,7 @@ import { darkTheme, NGlobalStyle, NMessageProvider, NNotificationProvider } from
 import { RouterView, useRoute } from 'vue-router';
 import { useWebMcp } from './ai/use-webmcp';
 import { layouts } from './layouts';
+import { setLocale } from './plugins/i18n.plugin';
 import { useStyleStore } from './stores/style.store';
 import { darkThemeOverrides, lightThemeOverrides } from './themes';
 
@@ -23,13 +24,14 @@ useHead(computed(() => {
 // Lets the browser's AI agent use the tools, only if the visitor turned it on.
 useWebMcp();
 
+// The chosen language persists in local storage; main.ts loads it before
+// the first render, and later changes (the locale selector) are saved here.
 const { locale } = useI18n();
-
-syncRef(
-  locale,
-  useStorage('locale', locale),
-  { transform: { ltr: left => left, rtl: right => right ?? '' } },
-);
+const storedLocale = useStorage('locale', locale.value);
+watch(locale, (value) => {
+  storedLocale.value = value;
+});
+watch(storedLocale, value => setLocale(value));
 </script>
 
 <template>

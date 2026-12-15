@@ -347,7 +347,7 @@ export default defineConfig({
       // get locked in as the new floor. Commit the bumped values.
       thresholds: {
         autoUpdate: true,
-        lines: 98.78,
+        lines: 98.81,
         statements: 98.79,
         functions: 99.44,
         branches: 98.02,
@@ -376,9 +376,14 @@ export default defineConfig({
           if (!id.includes('node_modules')) {
             return undefined;
           }
-          if (id.includes('naive-ui') || id.includes('/css-render/') || id.includes('/@css-render/')
+          // naive-ui's shared internals and helper libraries, used on every
+          // page. Its components are left out: each goes with the pages that
+          // use it, so tool-only ones (data table, date picker with date-fns,
+          // color picker, upload...) no longer load on startup.
+          if (/\/naive-ui\/es\/(?:_internal|_utils|_mixins|_styles|styles|config-provider)\//.test(id)
+            || id.includes('/css-render/') || id.includes('/@css-render/')
             || id.includes('/vooks/') || id.includes('/vdirs/') || id.includes('/seemly/')
-            || id.includes('/treemate/') || id.includes('/evtd/')) {
+            || id.includes('/treemate/') || id.includes('/evtd/') || id.includes('/vueuc/')) {
             return 'vendor-naive-ui';
           }
           if (id.includes('/vue/') || id.includes('/@vue/') || id.includes('/vue-router/')

@@ -36,3 +36,9 @@ declare module 'pdf-signature-reader' {
 
   export default verifySignature;
 }
+
+// Locale files, compiled by @intlify/unplugin-vue-i18n (see i18n.plugin.ts).
+declare module '*.yml' {
+  const messages: Record<string, unknown>;
+  export default messages;
+}

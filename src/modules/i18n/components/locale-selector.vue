@@ -1,5 +1,11 @@
 <script setup lang="ts">
-const { availableLocales, locale } = useI18n();
+import { setLocale, supportedLocales } from '@/plugins/i18n.plugin';
+
+const { locale } = useI18n();
+const selectedLocale = computed({
+  get: () => locale.value,
+  set: value => setLocale(value),
+});
 
 const localesLong: Record<string, string> = {
   en: 'English',
@@ -15,7 +21,7 @@ const localesLong: Record<string, string> = {
 };
 
 const localeOptions = computed(() =>
-  availableLocales.map(locale => ({
+  supportedLocales.map(locale => ({
     label: localesLong[locale] ?? locale,
     value: locale,
   })),
@@ -24,7 +30,7 @@ const localeOptions = computed(() =>
 
 <template>
   <c-select
-    v-model:value="locale"
+    v-model:value="selectedLocale"
     :options="localeOptions"
     placeholder="Select a language"
     w-100px

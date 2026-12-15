@@ -1,13 +1,16 @@
 <script setup lang="ts">
 import { IconDragDrop, IconHeart } from '@tabler/icons-vue';
 import { useHead } from '@unhead/vue';
-import { ref, watch } from 'vue';
-import { VueDraggable } from 'vue-draggable-plus';
+import { defineAsyncComponent, ref, watch } from 'vue';
 import ColoredCard from '../components/ColoredCard.vue';
 import ToolCard from '../components/ToolCard.vue';
 import { useToolStore } from '@/tools/tools.store';
 import { toJsonLd, websiteStructuredData } from '@/ai/structured-data';
 import { config } from '@/config';
+
+// Drag-and-drop is only for reordering favorites: load it when that section
+// first appears, not for every visit to the home page.
+const VueDraggable = defineAsyncComponent(() => import('vue-draggable-plus').then(m => m.VueDraggable));
 
 const toolStore = useToolStore();
 
