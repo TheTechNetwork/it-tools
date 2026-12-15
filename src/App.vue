@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { useHead } from '@unhead/vue';
-import { darkTheme, NGlobalStyle, NMessageProvider, NNotificationProvider } from 'naive-ui';
+import { NGlobalStyle, NMessageProvider, NNotificationProvider } from 'naive-ui';
 import { RouterView, useRoute } from 'vue-router';
 import { useWebMcp } from './ai/use-webmcp';
 import { layouts } from './layouts';
+import { darkTheme, loadDarkTheme } from './plugins/dark-theme';
 import { setLocale } from './plugins/i18n.plugin';
 import { useStyleStore } from './stores/style.store';
 import { darkThemeOverrides, lightThemeOverrides } from './themes';
@@ -12,7 +13,13 @@ const route = useRoute();
 const layout = computed(() => route?.meta?.layout ?? layouts.base);
 const styleStore = useStyleStore();
 
-const theme = computed(() => (styleStore.isDarkTheme ? darkTheme : null));
+// The dark theme is fetched on demand (see plugins/dark-theme.ts).
+watch(() => styleStore.isDarkTheme, (isDark) => {
+  if (isDark) {
+    loadDarkTheme();
+  }
+}, { immediate: true });
+const theme = computed(() => (styleStore.isDarkTheme ? darkTheme.value : null));
 const themeOverrides = computed(() => (styleStore.isDarkTheme ? darkThemeOverrides : lightThemeOverrides));
 
 // Canonical URL of every page: this host and the route's path, no query or hash.
