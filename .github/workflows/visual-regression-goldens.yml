@@ -7,7 +7,8 @@
 #
 #   * It runs only when tool code (or the visual harness itself) changes, and
 #     tests only the added/modified tools (derived from the PR diff), across
-#     Chromium + Firefox + WebKit.
+#     Chromium + Firefox + WebKit. A change to the sidebar's own files (menu,
+#     layout, themes) also runs the app-shell snapshots (`app-shell-*`).
 #   * For each such tool: validate against its golden; only if that fails, create
 #     any missing golden (--update-snapshots=missing, which never rewrites an
 #     existing one) and re-validate. That re-validate is the gate — a brand-new
@@ -27,6 +28,10 @@ on:
     branches: [ "main" ]
     paths:
       - 'src/tools/**'
+      - 'src/components/CollapsibleToolMenu.vue'
+      - 'src/components/MenuLayout.vue'
+      - 'src/layouts/base.layout.vue'
+      - 'src/themes.ts'
       - 'src/visual-regression.e2e.spec.ts'
       - 'playwright.config.ts'
       - 'package.json'
@@ -35,6 +40,10 @@ on:
   pull_request:
     paths:
       - 'src/tools/**'
+      - 'src/components/CollapsibleToolMenu.vue'
+      - 'src/components/MenuLayout.vue'
+      - 'src/layouts/base.layout.vue'
+      - 'src/themes.ts'
       - 'src/visual-regression.e2e.spec.ts'
       - 'playwright.config.ts'
       - 'package.json'
@@ -116,8 +125,13 @@ jobs:
             [ -d "src/tools/$n" ] && selected+=("$n")
           done
 
+          # The app shell's snapshots (the sidebar), when its own files changed.
+          if echo "$changed" | grep -qE '^(src/components/(CollapsibleToolMenu|MenuLayout)\.vue|src/layouts/base\.layout\.vue|src/themes\.ts)$'; then
+            selected+=("app-shell-")
+          fi
+
           if [ ${#selected[@]} -eq 0 ]; then
-            echo "No added/modified tools → nothing to do."
+            echo "No added/modified tools or app shell → nothing to do."
             echo "run=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
