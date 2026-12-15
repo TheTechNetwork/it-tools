@@ -1,33 +1,46 @@
+pwa:
+  newContent: En ny versjon er tilgjengelig.
+  reload: Last inn på nytt
+  dismiss: Lukk
+  offlineReady: Appen er klar til å brukes uten nett.
 home:
   categories:
     newestTools: Nyeste verktøy
-    favoriteTools: 'Dine favoritt verktøy'
-    allTools: 'Alle verktøyene'
-    favoritesDndToolTip: 'Dra og slipp for å omordne favoritter'
-  subtitle: 'Nyttige verktøy for utviklere'
-  toggleMenu: 'Vekslemenmy'
+    favoriteTools: Dine favoritt verktøy
+    allTools: Alle verktøyene
+    favoritesDndToolTip: Dra og slipp for å omordne favoritter
+  subtitle: Nyttige verktøy for utviklere
+  toggleMenu: Vekslemenmy
+  skipToContent: Hopp til innhold
+  toolsNavigation: Verktøynavigasjon
   home: Hjem
-  uiLib: 'UI Bib'
-  support: 'Støtt utviklingen av IT-Tools'
-  buyMeACoffee: 'Kjøp en kaffe til meg'
+  uiLib: UI Bib
+  support: Støtt utviklingen av IT-Tools
+  buyMeACoffee: Kjøp en kaffe til meg
   follow:
-    title: 'Liker du it-tools?'
-    p1: 'Gi oss en stjerne på'
-    githubRepository: 'IT-Tools GitHub-depotet'
-    p2: 'eller følg oss på'
-    twitterXAccount: 'IT-Tools sin X konto'
-    thankYou: 'Tusen takk!'
+    title: Liker du it-tools?
+    p1: Gi oss en stjerne på
+    githubRepository: IT-Tools GitHub-depotet
+    p2: eller følg oss på
+    twitterXAccount: IT-Tools sin X konto
+    thankYou: Tusen takk!
   nav:
-    github: 'GitHub-depot'
-    githubRepository: 'IT-Tools GitHub-depot'
-    twitterX: 'X konto'
-    twitterXAccount: 'IT Tools X konto'
-    about: 'Om  IT-Tools'
-    aboutLabel: 'Om'
-    darkMode: 'Mørk modus'
-    lightMode: 'Lys modus'
-    mode: 'Veksle mørk/lys modus'
+    github: GitHub-depot
+    githubRepository: IT-Tools GitHub-depot
+    twitterX: X konto
+    twitterXAccount: IT Tools X konto
+    about: Om  IT-Tools
+    aboutLabel: Om
+    darkMode: Mørk modus
+    lightMode: Lys modus
+    mode: Veksle mørk/lys modus
 about:
+  aiAgents:
+    title: KI-agenter
+    toggle: La KI-agenter i denne nettleseren bruke disse verktøyene
+    description: Når dette er på, kan en KI-agent innebygd i nettleseren din finne og kjøre verktøyene på denne siden via WebMCP. Verktøyene kjører i denne fanen, så ingenting du gir dem sendes til en server. Det er på som standard; slå det av her hvis du foretrekker det. Innstillingen lagres kun i denne nettleseren.
+    unsupported: Nettleseren din støtter ikke WebMCP ennå, så denne innstillingen har ingen effekt her.
+    local: Du kan også kjøre verktøyene fra en KI-app på din egen datamaskin med den lokale MCP-serveren. Den er ikke installert eller aktivert som standard; se docs/mcp.md i kildekoderepositoriet for hvordan du bygger den.
   content: >
     # Om IT-Tools
 
@@ -44,51 +57,61 @@ about:
     Hvis du trenger et verktøy som foreløpig ikke er tilgjengelig her, og du tenker det kan være nyttig for andre, så er du velkommen til å legge til en funksjonsforespørsel i [problem seksjonen](https://github.com/CorentinTh/it-tools/issues/new/choose) i github-depotet.
 
     Og hvis du har funnet en feil, eller noe ikke oppfører seg som forventet, vennligst send inn en feilrapport i [problem seksjonen](https://github.com/CorentinTh/it-tools/issues/new/choose) i github-depotet.
-
-404:
-  notFound: '404 ikke funnet'
-  sorry: 'Beklager, denne siden ser ikke ut til å eksistere'
-  maybe: 'Kanskje informasjonskapslene oppfører seg rart, prøvd en tvungen oppfriskning?'
-  backHome: 'Tilbake til start'
+'404':
+  notFound: 404 ikke funnet
+  sorry: Beklager, denne siden ser ikke ut til å eksistere
+  maybe: Kanskje informasjonskapslene oppfører seg rart, prøvd en tvungen oppfriskning?
+  backHome: Tilbake til start
 favoriteButton:
-  remove: 'Fjern fra favoritter'
-  add: 'Legg til favoritter'
+  remove: Fjern fra favoritter
+  add: Legg til favoritter
 toolCard:
   new: Ny
 search:
   label: Søk
+formatTransformer:
+  importFile: Importer fil
+  download: Last ned
 tools:
   categories:
-    favorite-tools: 'Dine favoritt verktøy'
+    favorite-tools: Dine favoritt verktøy
     crypto: Krypto
     converter: Konvertering
     web: Web
-    images and videos: 'Bilder & Videoer'
+    images and videos: Bilder & Videoer
     development: Utvikling
     network: Nettverk
     math: Matte
     measurement: Måling
     text: Tekst
     data: Data
-
   password-strength-analyser:
     title: Analyseverktøy for passordstyrke
     description: Oppdag styrken av passordet ditt med dette kun-klient-maskin passordstyrke analyse verktøyet og se den estimerte knekketiden.
-
+    passwordPlaceholder: Skriv inn et passord...
+    crackDuration: Tid det tar å knekke dette passordet med brute force
+    passwordLength: 'Passordlengde:'
+    entropy: 'Entropi:'
+    charsetSize: 'Størrelse på tegnsett:'
+    score: 'Poengsum:'
+    note: 'Merk: '
+    noteText: Den beregnede styrken er basert på tiden det ville tatt å knekke passordet med brute force. Den tar ikke hensyn til muligheten for et ordbokangrep.
   chronometer:
     title: Kronometer
     description: Overvåk varigheten av noe. I bunn og grunn et kronometer med enkle funksjoner.
-
+    button:
+      start: Start
+      stop: Stopp
+      reset: Nullstill
   token-generator:
     title: Token generator
     description: Generer en tilfeldig streng med store og/eller små bokstaver, siffer og/eller symboler.
-
     uppercase: Store bokstaver (ABC...)
     lowercase: Små bokstaver (abc...)
     numbers: Siffer (123...)
     symbols: Symboler (!-;...)
     length: Lengde
-    tokenPlaceholder: 'Tokenet...'
+    tokenPlaceholder: Tokenet...
     copied: Tokenet er kopiert til utklippstavlen.
     button:
       copy: Kopier
@@ -96,299 +119,1370 @@ tools:
   percentage-calculator:
     title: Prosent kalkulator
     description: Beregn enkelt prosenter fra en verdi til en annen, eller fra en prosent til en verdi.
-
+    whatIs: Hva er
+    percentOf: '% av'
+    placeholderX: X
+    placeholderY: Y
+    placeholderResult: Resultat
+    xIsWhatPercentOfY: X er hvor mange prosent av Y
+    isWhatPercentOf: er hvor mange prosent av
+    increaseDecrease: Hva er den prosentvise økningen/nedgangen
+    placeholderFrom: Fra
+    placeholderTo: Til
   svg-placeholder-generator:
     title: SVG plassholder generator
     description: Generer svg bilder til å bruke som plassholder i applikasjonen din.
-
+    width: Bredde (i px)
+    widthPlaceholder: SVG-bredde...
+    background: Bakgrunn
+    height: Høyde (i px)
+    heightPlaceholder: SVG-høyde...
+    textColor: Tekstfarge
+    fontSize: Skriftstørrelse
+    fontSizePlaceholder: Skriftstørrelse...
+    customText: Egendefinert tekst
+    customTextPlaceholder: Standard er {width}x{height}
+    useExactSize: Bruk nøyaktig størrelse
+    svgHtmlElement: SVG HTML-element
+    svgInBase64: SVG i Base64
+    copySvg: Kopier SVG
+    copyBase64: Kopier Base64
+    downloadSvg: Last ned SVG
+    imageAlt: Bilde
   json-to-csv:
     title: JSON til CSV
     description: Konverter JSON til CSV med automatisk oppdagelse av headeren.
-
+    inputLabel: Din rå JSON
+    inputPlaceholder: Lim inn din rå JSON her...
+    outputLabel: CSV-versjon av JSON-en din
   camera-recorder:
     title: Kameraopptak
     description: Ta et bilde eller spill inn en video med webkamera eller kameraet ditt.
-
+    notSupported: Nettleseren din støtter ikke videoopptak fra kamera
+    needPermission: Du må gi tillatelse til å bruke kameraet og mikrofonen
+    permissionBlocked: Nettleseren din har blokkert forespørselen om tillatelse eller støtter den ikke. Du må gi tillatelse manuelt i nettleserinnstillingene (vanligvis via hengelåsikonet i adressefeltet).
+    grantPermission: Gi tillatelse
+    videoLabel: 'Video:'
+    selectCamera: Velg kamera
+    audioLabel: 'Lyd:'
+    selectMicrophone: Velg mikrofon
+    startWebcam: Start webkamera
+    takeScreenshot: Ta skjermbilde
+    startRecording: Start opptak
+    pause: Pause
+    resume: Fortsett
+    stop: Stopp
+    recordingNotSupported: Videoopptak støttes ikke i nettleseren din
+    screenshot: Skjermbilde
+    video: Video
   keycode-info:
     title: Tastekode info
     description: Finn javascript tastekode, kode, plassering og modifikatorer av hvilken som helst tast.
-
+    key: 'Tast:'
+    keyPlaceholder: Tastenavn...
+    keycode: 'Tastekode:'
+    keycodePlaceholder: Tastekode...
+    code: 'Kode:'
+    codePlaceholder: Kode...
+    location: 'Plassering:'
+    modifiers: 'Modifikatorer:'
+    modifiersPlaceholder: Ingen
+    prompt: Trykk på tasten på tastaturet du vil ha informasjon om
   emoji-picker:
     title: Emoji velger
     description: Klipp og lim emojis og få unicode og kode verdien av hver emoji.
-
+    searchPlaceholder: Søk etter emojier (f.eks. 'smile')...
+    noResults: Ingen resultater
+    searchResult: Søkeresultat
+    emojiCopied: Emoji {emoji} kopiert til utklippstavlen
+    codePointsCopied: Kodepunkter '{codePoints}' kopiert til utklippstavlen
+    unicodeCopied: Unicode '{unicode}' kopiert til utklippstavlen
   color-converter:
     title: Farge konverter
     description: Konverter farger mellom de forskjellige formatene (hex, rgb, hsl og css navn).
-
+    colorPicker: fargevelger
+    name: navn
+    unknown: Ukjent
+    hexPlaceholder: 'f.eks. #ff0000'
+    rgbPlaceholder: f.eks. rgb(255, 0, 0)
+    hslPlaceholder: f.eks. hsl(0, 100%, 50%)
+    hwbPlaceholder: f.eks. hwb(0, 0%, 0%)
+    lchPlaceholder: f.eks. lch(53.24, 104.55, 40.85)
+    cmykPlaceholder: f.eks. cmyk(0, 100%, 100%, 0)
+    namePlaceholder: f.eks. red
+  x509-certificate-parser:
+    title: X.509-sertifikatparser
+    description: Pars og dekod et X.509-sertifikat (PEM) for å se subjekt, utsteder, gyldighet, utvidelser, offentlig nøkkel og fingeravtrykk.
+    inputLabel: PEM-sertifikat
+    inputPlaceholder: Lim inn PEM-sertifikatet ditt her (-----BEGIN CERTIFICATE-----)...
+    parseError: Kunne ikke parse sertifikatet. Sørg for at det er et gyldig PEM-kodet X.509-sertifikat.
+    subject: Subjekt
+    issuer: Utsteder
+    validity: Gyldighet
+    subjectAltNames: Alternative subjektnavn (SAN)
+    details: Detaljer
+    fingerprints: Fingeravtrykk
+    commonName: Fellesnavn (CN)
+    organization: Organisasjon (O)
+    organizationalUnit: Organisasjonsenhet (OU)
+    locality: Sted (L)
+    state: Fylke / provins (ST)
+    country: Land (C)
+    notBefore: Ikke før
+    notAfter: Ikke etter
+    valid: Gyldig
+    expired: Utløpt
+    notYetValid: Ikke gyldig ennå
+    version: Versjon
+    serialNumber: Serienummer
+    signatureAlgorithm: Signaturalgoritme
+    publicKey: Offentlig nøkkel
+    isCa: Sertifiseringsinstans (CA)
+    selfSigned: Selvsignert
+    yes: Ja
+    no: Nei
   bcrypt:
     title: Bcrypt
     description: Hash og sammenlign tekst ved hjelp av bcrypt. Bcrypt er en passord-hashings funksjon basert på Blowfish cipher.
-
+    hash:
+      title: Hash
+      stringLabel: 'Din streng: '
+      stringPlaceholder: Strengen din som skal bcryptes...
+      saltCount: 'Salt-runder: '
+      saltCountPlaceholder: Salt-runder...
+      copyHash: Kopier hash
+    copied: Hashet streng kopiert til utklippstavlen
+    compare:
+      title: Sammenlign streng med hash
+      stringLabel: 'Din streng: '
+      stringPlaceholder: Strengen din som skal sammenlignes...
+      hashLabel: 'Din hash: '
+      hashPlaceholder: Hashen din som skal sammenlignes...
+      doTheyMatch: 'Stemmer de overens? '
+      matchYes: Ja
+      matchNo: Nei
   crontab-generator:
     title: Crontab generator
     description: Verifiser og generer crontab og få den mennesklig leselige beskrivelsen av cron timeplanen.
-
+    validation:
+      invalid: Dette cron-uttrykket er ugyldig
+    form:
+      verbose: Detaljert
+      use24Hour: Bruk 24-timers format
+      daysStartAtZero: Dager starter på 0
+    table:
+      symbol: Symbol
+      meaning: Betydning
+      example: Eksempel
+      equivalent: Tilsvarer
+    helpers:
+      anyValue: Hvilken som helst verdi
+      rangeOfValues: Verdiområde
+      listOfValues: Liste med verdier
+      stepValues: Trinnverdier
+      yearly: Én gang i året ved midnatt 1. januar
+      annually: Samme som {'@'}yearly
+      monthly: Én gang i måneden ved midnatt den første dagen
+      weekly: Én gang i uken ved midnatt natt til søndag
+      daily: Én gang om dagen ved midnatt
+      midnight: Samme som {'@'}daily
+      hourly: Én gang i timen ved starten av timen
+      reboot: Kjør ved oppstart
+    equivalent:
+      everyMinute: Hvert minutt
+      minutes1Through10: Minutt 1 til og med 10
+      atMinutes1And10: Ved minutt 1 og 10
+      every10Minutes: Hvert 10. minutt
   http-status-codes:
     title: HTTP status koder
     description: Liste over alle HTTP status koder, navnet dems, og betydningen.
-
+    searchResults: Søkeresultater
+    searchPlaceholder: Søk etter HTTP-status...
+    forType: For {type}.
   sql-prettify:
     title: SQL forskjønning and format
     description: Formater og forskjønn SQL spørringene dine (den støtter forskjellige SQL dialekter).
-
+    dialectLabel: Dialekt
+    dialect:
+      bigquery: GCP BigQuery
+      db2: IBM DB2
+      hive: Apache Hive
+      mariadb: MariaDB
+      mysql: MySQL
+      n1ql: Couchbase N1QL
+      plsql: Oracle PL/SQL
+      postgresql: PostgreSQL
+      redshift: Amazon Redshift
+      spark: Spark
+      sql: Standard SQL
+      sqlite: sqlite
+      tsql: SQL Server Transact-SQL
+    keywordCaseLabel: Store/små bokstaver i nøkkelord
+    keywordCase:
+      upper: STORE BOKSTAVER
+      lower: små bokstaver
+      preserve: Behold
+    indentStyleLabel: Innrykksstil
+    indentStyle:
+      standard: Standard
+      tabularLeft: Tabell venstre
+      tabularRight: Tabell høyre
+    queryLabel: Din SQL-spørring
+    queryPlaceholder: Lim inn SQL-spørringen din her...
+    outputLabel: Formatert versjon av spørringen din
   benchmark-builder:
     title: Bygg en referansemåler
     description: Sammenlign enkelt kjøretiden av oppgaver med denne enkle referansemåls byggeren.
-
+    header:
+      position: Plassering
+      suite: Suite
+      samples: Målinger
+      mean: Gjennomsnitt
+      variance: Varians
+    suiteName: Navn på suite
+    suiteNamePlaceholder: Navn på suite...
+    suiteValues: Verdier i suite
+    deleteSuite: Slett suite
+    addSuite: Legg til suite
+    unit: Enhet
+    unitPlaceholder: Enhet (f.eks. ms)
+    resetSuites: Nullstill suiter
+    copyAsMarkdown: Kopier som Markdown-tabell
+    copyAsBulletList: Kopier som punktliste
+    measurePlaceholder: Angi målingen din...
+    deleteValue: Slett denne verdien
+    addMeasure: Legg til en måling
   git-memo:
     title: Git jukselapp
     description: Git er en desentralisert versjons håndterings programvare. Med denne jukselappen vil du få kjapp tilgang til de vanligste kommandoene.
-
   slugify-string:
     title: Slugify streng
     description: Lag en trygg url, filbane eller id.
-
+    yourString: Strengen din som skal gjøres om til slug
+    stringPlaceholder: Skriv inn strengen din her (f.eks. My file path)
+    yourSlug: Din slug
+    slugPlaceholder: Slugen din genereres her (f.eks. my-file-path)
+    separator: 'Skilletegn:'
+    lowercase: 'Små bokstaver:'
+    copySlug: Kopier slug
+    copied: Slug kopiert til utklippstavlen
   encryption:
     title: Krypter / decrypter tekst
     description: Krypter klartekst og dekrypter ciphertekst ved bruk av krypteringsalgoritmer som AES, TripleDES, Rabbit eller RC4.
-
+    secretKey: 'Din hemmelige nøkkel:'
+    algorithm: 'Krypteringsalgoritme:'
+    outputPlaceholder: Din streng-hash
+    aeadNote: Nøkkelen utledes fra passfrasen din med scrypt, og chifferteksten er autentisert — en feil nøkkel eller endret tekst gir feil ved dekryptering i stedet for å returnere søppel. Alt kjører lokalt i nettleseren din. Merk at algoritmen oppdages automatisk ved dekryptering, og dette formatet er ikke kompatibelt med chiffertekst fra eldre AES/TripleDES/RC4-verktøy.
+    encrypt:
+      title: Krypter
+      textLabel: 'Din tekst:'
+      textPlaceholder: Strengen som skal krypteres
+      outputLabel: 'Din krypterte tekst:'
+    decrypt:
+      title: Dekrypter
+      textLabel: 'Din krypterte tekst:'
+      outputLabel: 'Din dekrypterte tekst:'
+      errorTitle: Feil under dekryptering
+    unableToDecrypt: Kunne ikke dekryptere teksten din
   random-port-generator:
     title: Tilfeldig port generator
     description: Generer tilfeldige portnumre utenfor scopet av "kjente" porter (0-1023).
-
+    copy: Kopier
+    refresh: Oppfrisk
+    copied: Port kopiert til utklippstavlen
   yaml-prettify:
     title: YAML forskjønning og formatering
     description: Forskjønn YAML strengene dine til et lettlest format.
-
+    validation:
+      invalid: Oppgitt YAML er ikke gyldig.
+    sortKeys: 'Sorter nøkler:'
+    indentSize: 'Innrykksstørrelse:'
+    rawYamlLabel: Din rå YAML
+    rawYamlPlaceholder: Lim inn din rå YAML her...
+    prettifiedLabel: Formatert versjon av YAML-en din
   eta-calculator:
     title: ETA kalkulator
     description: En ETA (Estimert Tid for Ankomst) kalkulator for å anslå den sannsynelige slutt tiden for en oppgave, for eksempel, slutttiden og varigheten av en filnedlastning.
-
+    units:
+      milliseconds: millisekunder
+      seconds: sekunder
+      minutes: minutter
+      hours: timer
+      days: dager
+    example: 'Et konkret eksempel: Hvis du vasker 5 tallerkener på 3 minutter og har 500 tallerkener å vaske, vil det ta deg 5 timer å vaske alle.'
+    amountToConsume: Antall elementer som skal behandles
+    consumptionStartedAt: Behandlingen startet
+    amountConsumedByTimeSpan: Antall enheter behandlet per tidsrom
+    in: på
+    totalDuration: Total varighet
+    itWillEnd: 'Det avsluttes '
   roman-numeral-converter:
     title: Romertall konverter
     description: Konverter romertall til tall eller konverter tall til romertall.
-
+    arabicToRoman:
+      title: Arabisk til romersk
+      rangeError: Vi kan bare konvertere tall mellom {min} og {max}
+    romanToArabic:
+      title: Romersk til arabisk
+      invalidError: Det du skrev inn er ikke et gyldig romertall
+    button:
+      copy: Kopier
+    romanCopied: Romertall kopiert til utklippstavlen
+    arabicCopied: Arabisk tall kopiert til utklippstavlen
   hmac-generator:
     title: Hmac generator
     description: Beregn en hash-basert meldings authentiserings kode (HMAC) ved bruk av en hemmelig nøkkel og din foretrukne hashings funksjon.
-
+    plainTextLabel: Klartekst det skal beregnes hash av
+    plainTextPlaceholder: Klartekst det skal beregnes hash av...
+    secretLabel: Hemmelig nøkkel
+    secretPlaceholder: Skriv inn den hemmelige nøkkelen...
+    hashingFunction: Hashfunksjon
+    hashingFunctionPlaceholder: Velg en hashfunksjon...
+    outputEncoding: Utdatakoding
+    outputEncodingPlaceholder: Velg koding for resultatet...
+    encoding:
+      binary: Binær (base 2)
+      hexadecimal: Heksadesimal (base 16)
+      base64: Base64 (base 64)
+      base64url: Base64-url (base 64 med URL-sikre tegn)
+    hmacLabel: HMAC av teksten din
+    hmacPlaceholder: Resultatet av HMAC...
+    copyHmac: Kopier HMAC
   bip39-generator:
     title: BIP39 nøkkelords generator
     description: Generer et BIP39 nøkkelord fra en eksisterende eller tilfeldig huskesetning, eller få ut en huskesetning fra nøkkelordet.
-
+    language: 'Språk:'
+    entropy: 'Entropi (seed):'
+    entropyPlaceholder: Din streng...
+    passphrase: 'Passfrase (mnemonic):'
+    passphrasePlaceholder: Din mnemonic...
+    entropyLengthError: Entropilengden må være >= 16, <= 32 og et multiplum av 4
+    entropyHexError: Entropien må være en heksadesimal streng
+    invalidMnemonic: Ugyldig mnemonic
+    entropyCopied: Entropi kopiert til utklippstavlen
+    passphraseCopied: Passfrase kopiert til utklippstavlen
   base64-file-converter:
     title: Base64 fil konverter
     description: Konverter en base64 streng til fil eller en fil, bilde til en base64 representasjon.
-
+    base64ToFile: Base64 til fil
+    fileName: Filnavn
+    fileNamePlaceholder: Filnavn for nedlasting
+    extension: Filtype
+    extensionPlaceholder: Filtype
+    base64InputPlaceholder: Lim inn Base64-filstrengen din her...
+    invalidBase64: Ugyldig Base64-streng
+    previewImage: Forhåndsvis bilde
+    downloadFile: Last ned fil
+    fileToBase64: Fil til Base64
+    fileUploadTitle: Dra og slipp en fil her, eller klikk for å velge en fil
+    fileBase64Placeholder: Filen i Base64 vises her
+    copy: Kopier
+    base64Copied: Base64-streng kopiert til utklippstavlen
   list-converter:
     title: Liste konverterer
     description: Dette verktøyet kan prosessere kolonnebasert data og foreta forskjellige endringer (transposering, legge til prefix og suffix, reversere lister, sortere lister, gjøre om til små bokstaver, trunkere verdier) på hver rad.
-
+    inputLabel: Dine inndata
+    inputPlaceholder: Lim inn inndataene dine her...
+    outputLabel: Dine transformerte data
   base64-string-converter:
     title: Base64 string kode/dekoder
     description: Enkelt kode eller dekode en tekststreng til base64 representasjonen av strengen.
-
+    sections:
+      stringToBase64: Streng til Base64
+      base64ToString: Base64 til streng
+    encodeUrlSafe: URL-sikker koding
+    decodeUrlSafe: URL-sikker dekoding
+    input:
+      label: Streng som skal kodes
+      placeholder: Skriv inn strengen din her...
+    output:
+      label: Base64 av strengen
+      placeholder: Base64-kodingen av strengen din vises her
+    b64input:
+      label: Base64-streng som skal dekodes
+      placeholder: Din Base64-streng...
+    decoded:
+      label: Dekodet streng
+      placeholder: Den dekodede strengen vises her
+    button:
+      copyBase64: Kopier Base64
+      copyDecoded: Kopier dekodet streng
+    copied:
+      base64: Base64-streng kopiert til utklippstavlen
+      string: Streng kopiert til utklippstavlen
+    validation:
+      invalid: Ugyldig Base64-streng
   toml-to-yaml:
     title: TOML til YAML
     description: Parser og konverter TOML til YAML.
-
+    inputLabel: Din TOML
+    inputPlaceholder: Lim inn TOML-en din her...
+    outputLabel: YAML fra TOML-en din
   math-evaluator:
     title: Matematikkevaluator
     description: En Kalkulator for å evaluere matematiske uttrykk. Du kan bruke funksjoner som sqrt, cos, sin, abs, etc.
-
+    expressionPlaceholder: Ditt matematiske uttrykk (f.eks. 2*sqrt(6) )...
+    result: 'Resultat '
   json-to-yaml-converter:
     title: JSON til YAML konverterer
     description: Enkelt konverter JSON til YAML med dette verktøyet.
-
+    inputLabel: Din JSON
+    inputPlaceholder: Lim inn JSON-en din her...
+    outputLabel: YAML fra JSON-en din
   url-parser:
     title: URL analyse
     description: Parsere en URL ned til bestanddelene (protokoll, opprinnelse, parametre, port, brukernavn-passord, ...).
-
+    invalidUrl: Ugyldig URL
+    properties:
+      protocol: Protokoll
+      username: Brukernavn
+      password: Passord
+      hostname: Vertsnavn
+      port: Port
+      path: Sti
+      params: Parametere
+    input:
+      label: 'URL-en du vil parse:'
+      placeholder: URL-en du vil parse...
   iban-validator-and-parser:
     title: IBAN validering og analysering
     description: Valider og parser IBAN numre. Sjekk om et IBAN er gyldig og få landet, BBAN, om det er en QR-IBAN og IBAN i et vennlig format.
-
+    inputPlaceholder: Skriv inn en IBAN for å sjekke gyldigheten...
+    isValid: Er IBAN-en gyldig?
+    errors: IBAN-feil
+    isQrIban: Er IBAN-en en QR-IBAN?
+    countryCode: Landkode
+    bban: BBAN
+    friendlyFormat: IBAN i lesbart format
+    examplesTitle: Eksempler på gyldige IBAN-er
   user-agent-parser:
     title: User-agent analysering
     description: Detekter og parser nettleser, motor, OS, CPU, og enhet type/modell fra en user-agent tekst streng.
-
+    uaLabel: User agent-streng
+    uaPlaceholder: Lim inn user agent-strengen din her...
+    sections:
+      browser: Nettleser
+      engine: Motor
+      os: OS
+      device: Enhet
+      cpu: CPU
+    labels:
+      name: Navn
+      version: Versjon
+      model: Modell
+      type: Type
+      vendor: Produsent
+      architecture: Arkitektur
+    fallback:
+      browserName: Ingen nettlesernavn tilgjengelig
+      browserVersion: Ingen nettleserversjon tilgjengelig
+      engineName: Ingen motornavn tilgjengelig
+      engineVersion: Ingen motorversjon tilgjengelig
+      osName: Ingen OS-navn tilgjengelig
+      osVersion: Ingen OS-versjon tilgjengelig
+      deviceModel: Ingen enhetsmodell tilgjengelig
+      deviceType: Ingen enhetstype tilgjengelig
+      deviceVendor: Ingen enhetsprodusent tilgjengelig
+      cpuArchitecture: Ingen CPU-arkitektur tilgjengelig
   numeronym-generator:
     title: Numeronym generator
     description: Et numeronym er et ord hvor et nummer er brukt til å lage en forkortelse. For eksempel, "i18n" er et numeronym for "internasjonalisering" hvor 18 står for antall bokstaver mellom første bokstaven i og den siste bokstaven n i ordet.
-
+    wordPlaceholder: Skriv inn et ord, f.eks. 'internationalization'
+    numeronymPlaceholder: Numeronymet ditt vises her, f.eks. 'i18n'
   case-converter:
     title: Bokstavkonvertering
     description: Formater bokstavene med store eller små bokstaver, samt andre format.
-
+    yourString: 'Din streng:'
+    placeholder: Din streng...
+    lowercase: 'Små bokstaver:'
+    uppercase: 'Store bokstaver:'
+    camelcase: 'Camelcase:'
+    capitalcase: 'Capitalcase:'
+    constantcase: 'Constantcase:'
+    dotcase: 'Dotcase:'
+    traincase: 'Traincase:'
+    nocase: 'Nocase:'
+    kebabcase: 'Kebabcase:'
+    pascalcase: 'Pascalcase:'
+    pascalsnakecase: 'Pascal snake case:'
+    pathcase: 'Pathcase:'
+    sentencecase: 'Sentencecase:'
+    snakecase: 'Snakecase:'
+    mockingcase: 'Mockingcase:'
   html-entities:
     title: HTML streng rensing
     description: Rens bort eller omsvøp HTML entiteter (erstatt tegn som <,>, &, " and \' med deres HTML versjon).
-
+    escape:
+      title: Escape HTML-entiteter
+      inputLabel: 'Din streng:'
+      inputPlaceholder: Strengen som skal escapes
+      outputLabel: 'Din escapede streng:'
+      outputPlaceholder: Din escapede streng
+    unescape:
+      title: Unescape HTML-entiteter
+      inputLabel: 'Din escapede streng:'
+      inputPlaceholder: Strengen som skal unescapes
+      outputLabel: 'Din unescapede streng:'
+      outputPlaceholder: Din unescapede streng
+    button:
+      copy: Kopier
   json-prettify:
     title: JSON forskjønning og formatering
     description: Forskjønn JSON strenger til et lettlest format.
-
+    invalidJson: Oppgitt JSON er ikke gyldig.
+    sortKeysLabel: 'Sorter nøkler:'
+    indentSizeLabel: 'Innrykksstørrelse:'
+    rawJsonLabel: Din rå JSON
+    rawJsonPlaceholder: Lim inn din rå JSON her...
+    prettifiedLabel: Formatert versjon av JSON-en din
   docker-run-to-docker-compose-converter:
     title: Docker run til Docker compose konverter
     description: Konverter "docker run" kommandoer til docker-compose filer!
-
+    input:
+      label: 'Din docker run-kommando:'
+      placeholder: docker run-kommandoen du vil konvertere...
+    button:
+      download: Last ned docker-compose.yml
+    alert:
+      notComposable: Disse alternativene kan ikke oversettes til docker-compose
+      notImplemented: Disse alternativene er ikke implementert ennå og har derfor ikke blitt oversatt til docker-compose
+      errors: Følgende feil oppstod
   mac-address-lookup:
     title: MAC address oppslagsverk
     description: Finn forhandler og produsent basert på MAC adressen.
-
+    macAddress:
+      label: 'MAC-adresse:'
+      placeholder: Skriv inn en MAC-adresse
+    vendorInfo: 'Produsentinfo:'
+    loading: Laster produsentdatabase…
+    unknownVendor: Ukjent produsent for denne adressen
+    button:
+      copy: Kopier produsentinfo
+    copied: Produsentinfo kopiert til utklippstavlen
   mime-types:
     title: MIME typer
     description: Konverter MIME typer til fil utvidelser og visa-versa.
-
+    mimeToExtensionTitle: MIME-type til filtype
+    mimeToExtensionDescription: Finn ut hvilke filtyper som hører til en MIME-type
+    mimeTypePlaceholder: Velg MIME-typen din her... (f.eks. application/pdf)
+    extensionsOfFiles: Filtyper for filer med
+    mimeTypeSuffix: 'MIME-typen:'
+    extensionToMimeTitle: Filtype til MIME-type
+    extensionToMimeDescription: Finn ut hvilken MIME-type som hører til en filtype
+    mimeTypeAssociated: MIME-type knyttet til filtypen
+    fileExtensionSuffix: 'filtype:'
+    mimeTypesColumn: MIME-typer
+    extensionsColumn: Filtyper
   toml-to-json:
     title: TOML til JSON
     description: Parser og konverter TOML til JSON.
-
+    inputLabel: Din TOML
+    inputPlaceholder: Lim inn TOML-en din her...
+    outputLabel: JSON fra TOML-en din
   lorem-ipsum-generator:
     title: Lorem ipsum generator
     description: Lorem ipsum er brukt som plassholder tekst, vanligvis brukt til å demonstrere den visuelle formen av et dokument eller font-type uten å måtte ha meningsfult innhold.
-
+    copied: Lorem ipsum kopiert til utklippstavlen
+    paragraphs: Avsnitt
+    sentencesPerParagraph: Setninger per avsnitt
+    wordsPerSentence: Ord per setning
+    startWithLoremIpsum: Start med lorem ipsum?
+    asHtml: Som HTML?
+    outputPlaceholder: Din lorem ipsum...
+    copy: Kopier
+    refresh: Oppfrisk
   qrcode-generator:
     title: QR Kode generator
     description: Generer og last ned en QR kode til en URL (eller ren tekst), og tilpass bakgrunns og forgrunns farger.
-
+    text: 'Tekst:'
+    textPlaceholder: Lenken eller teksten din...
+    foregroundColor: 'Forgrunnsfarge:'
+    backgroundColor: 'Bakgrunnsfarge:'
+    errorResistance: 'Feilkorrigering:'
+    download: Last ned QR-kode
   wifi-qrcode-generator:
     title: WiFi QR Kode generator
     description: Generer og last ned QR koder for rask tilkobling til wifi nettverket.
-
+    encryptionMethod: Krypteringsmetode
+    noPassword: Ingen passord
+    wpaWpa2: WPA/WPA2
+    wep: WEP
+    wpa2Eap: WPA2-EAP
+    ssid: 'SSID:'
+    ssidPlaceholder: WiFi-SSID-en din...
+    hiddenSsid: Skjult SSID
+    password: 'Passord:'
+    passwordPlaceholder: WiFi-passordet ditt...
+    eapMethod: EAP-metode
+    identity: 'Identitet:'
+    identityPlaceholder: EAP-identiteten din...
+    anonymous: Anonym?
+    eapPhase2Method: EAP fase 2-metode
+    foregroundColor: 'Forgrunnsfarge:'
+    backgroundColor: 'Bakgrunnsfarge:'
+    downloadQrCode: Last ned QR-kode
   xml-formatter:
     title: XML formaterer
     description: Forskjønn en XML streng til et lettlest format.
-
+    inputLabel: Din XML
+    inputPlaceholder: Lim inn XML-en din her...
+    outputLabel: Formatert XML fra XML-en din
   temperature-converter:
     title: Temperatur konverter
     description: Temperatur konversjoner mellom Kelvin, Celsius, Fahrenheit, Rankine, Delisle, Newton, Réaumur, og Rømer.
-
+    kelvin: Kelvin
+    celsius: Celsius
+    fahrenheit: Fahrenheit
+    rankine: Rankine
+    delisle: Delisle
+    newton: Newton
+    reaumur: Réaumur
+    romer: Rømer
   chmod-calculator:
     title: Chmod kalkulator
     description: Beregn chmod tillatelser og kommandoer med denne chmod kalkulatoren.
-
+    scopes:
+      read: Les (4)
+      write: Skriv (2)
+      execute: Kjør (1)
+    headers:
+      owner: Eier (u)
+      group: Gruppe (g)
+      public: Andre (o)
   rsa-key-pair-generator:
     title: RSA nøkkelpar generator
     description: Generer et nytt tilfeldig RSA privat og offentlig pem sertifikat nøkkel par.
-
+    bits: 'Bits:'
+    bitsError: Bits må være mellom 256 og 16384 og et multiplum av 8
+    refresh: Generer nytt nøkkelpar
+    publicKey: Offentlig nøkkel
+    privateKey: Privat nøkkel
   html-wysiwyg-editor:
     title: HTML WYSIWYG editor
     description: Online, funksjonsrik WYSIWYG HTML editor som genererer kildekoden for innholdet øyeblikkelig.
-
+    bold: Fet
+    italic: Kursiv
+    strike: Gjennomstreket
+    inlineCode: Innebygd kode
+    heading1: Overskrift 1
+    heading2: Overskrift 2
+    heading3: Overskrift 3
+    heading4: Overskrift 4
+    bulletList: Punktliste
+    orderedList: Nummerert liste
+    codeBlock: Kodeblokk
+    blockquote: Sitat
+    hardBreak: Linjeskift
+    clearFormat: Fjern formatering
+    undo: Angre
+    redo: Gjør om
   yaml-to-toml:
     title: YAML til TOML
     description: Parser og konverter YAML til TOML.
-
+    inputLabel: Din YAML
+    inputPlaceholder: Lim inn YAML-en din her...
+    outputLabel: TOML fra YAML-en din
   mac-address-generator:
     title: MAC adresse generator
     description: Sett inn antall og prefix. MAC addressene blir generert i ønsket format
-
+    quantity: 'Antall:'
+    prefix: 'MAC-adresseprefiks:'
+    prefixPlaceholder: Angi et prefiks, f.eks. 64:16:7F
+    case: 'Store/små bokstaver:'
+    uppercase: Store bokstaver
+    lowercase: Små bokstaver
+    separator: 'Skilletegn:'
+    separatorNone: Ingen
+    refresh: Oppfrisk
+    copy: Kopier
+    copied: MAC-adresser kopiert til utklippstavlen
   json-diff:
     title: JSON diff
     description: Sammenlign to JSON objekter og finn forskjellene mellom dem.
-
+    invalidJson: Ugyldig JSON-format
+    firstJson:
+      label: Din første JSON
+      placeholder: Lim inn den første JSON-en din her...
+    compareJson:
+      label: JSON-en du vil sammenligne
+      placeholder: Lim inn JSON-en du vil sammenligne her...
+    onlyShowDifferences: Vis bare forskjeller
+    jsonAreTheSame: De oppgitte JSON-ene er like
   jwt-parser:
     title: JWT parser
     description: Parse og dekode et JSON Web Token (jwt) og vis innholdet.
-
+    sections:
+      header: Header
+      payload: Payload
+    validation:
+      invalid: Ugyldig JWT
+    jwtLabel: JWT som skal dekodes
+    jwtPlaceholder: Lim inn tokenet ditt her...
   date-converter:
     title: Dato-tid konverter
     description: Konverter dato og tid til forskjellige formater.
-
+    formats:
+      jsLocale: JS-datostreng (locale)
+      iso8601: ISO 8601
+      iso9075: ISO 9075
+      rfc3339: RFC 3339
+      rfc7231: RFC 7231
+      unixTimestamp: Unix-tidsstempel
+      timestamp: Tidsstempel
+      utc: UTC-format
+      mongoObjectId: Mongo ObjectID
+      excel: Excel-dato/-tid
+    invalidDate: Denne datoen er ugyldig for dette formatet
+    inputPlaceholder: Skriv inn datostrengen din her...
+    invalidDatePlaceholder: Ugyldig dato...
   phone-parser-and-formatter:
     title: Telefon format og parserer
     description: Parser, valider og formater telefon numre. få innformasjonen om telefon nummeret, slik som landskoden, type etc.
-
+    validation:
+      invalid: Ugyldig telefonnummer
+    countryCodeLabel: 'Standard landkode:'
+    phonePlaceholder: Skriv inn et telefonnummer
+    phoneLabel: 'Telefonnummer:'
+    unknown: Ukjent
   ipv4-subnet-calculator:
     title: IPv4 subnet kalkulator
     description: Parser IPv4 CIDR blokker of åf all info du trenger om subnettet.
-
+    cannotParse: Vi kan ikke parse denne adressen, sjekk formatet
+    sections:
+      netmask: Nettmaske
+      networkAddress: Nettverksadresse
+      networkMask: Nettverksmaske
+      networkMaskBinary: Nettverksmaske i binær
+      cidrNotation: CIDR-notasjon
+      wildcardMask: Wildcard-maske
+      networkSize: Nettverksstørrelse
+      firstAddress: Første adresse
+      lastAddress: Siste adresse
+      broadcastAddress: Kringkastingsadresse
+      ipClass: IP-klasse
+    noBroadcast: Ingen kringkastingsadresse med denne masken
+    unknownClass: Ukjent klassetype
+    inputLabel: En IPv4-adresse med eller uten maske
+    inputPlaceholder: IPv4-adressen...
+    previousBlock: Forrige blokk
+    nextBlock: Neste blokk
   og-meta-generator:
     title: Open graph meta generator
     description: Generer open-graph og SoMe HTML meta tagger til nettsiden din.
-
+    metaTagsLabel: Dine meta-tagger
   ipv6-ula-generator:
     title: IPv6 ULA generator
     description: Generer din egen lokale, ikke-rutbare IP adresse til nettverket ditt i henhold til RFC4193.
-
+    alert:
+      title: Info
+      text: 'Dette verktøyet bruker den første metoden foreslått av IETF: gjeldende tidsstempel pluss MAC-adressen hashes med SHA-1, og de nederste 40 bitene brukes til å generere din tilfeldige ULA.'
+    result:
+      ula: 'IPv6 ULA:'
+      firstBlock: 'Første rutbare blokk:'
+      lastBlock: 'Siste rutbare blokk:'
+    macAddress:
+      placeholder: Skriv inn en MAC-adresse
+      label: 'MAC-adresse:'
   hash-text:
     title: Hash tekst
     description: 'Hash en tekst streng med en av algoritmene : MD5, SHA1, SHA256, SHA224, SHA512, SHA384, SHA3 eller RIPEMD160'
-
+    textLabel: 'Teksten du vil hashe:'
+    textPlaceholder: Strengen du vil hashe...
+    digestEncoding: Digest-koding
+    encoding:
+      binary: Binær (base 2)
+      hexadecimal: Heksadesimal (base 16)
+      base64: Base64 (base 64)
+      base64url: Base64url (base 64 med URL-sikre tegn)
+  file-hash:
+    title: Fil-hash / sjekksum
+    description: Beregn MD5-, SHA-1-, SHA-256- og SHA-512-sjekksummene til en fil, helt i nettleseren din, og verifiser den mot en forventet hash.
+    dragAndDrop: Dra og slipp en fil her, eller klikk for å velge en fil
+    localOnly: Filen din forlater aldri enheten din — den hashes lokalt i nettleseren, og ingenting lastes opp til noen server.
+    hashing: Hasher…
+    compareTitle: Verifiser mot en sjekksum
+    compareHint: Lim inn sjekksummen som er publisert sammen med nedlastingen for å bekrefte at filen kom frem uskadd — du trenger ikke velge algoritme, verktøyet finner ut hvilken som passer.
+    comparePlaceholder: Lim inn en forventet hash for å sjekke den mot filen…
+    matches: ✓ Samsvarer med filens {algo}-sjekksum
+    noMatch: ✗ Ingen algoritme samsvarer med denne hashen
   json-to-toml:
     title: JSON til TOML
     description: Parser og konverter JSON til TOML.
-
+    inputLabel: Din JSON
+    inputPlaceholder: Lim inn JSON-en din her...
+    outputLabel: TOML fra JSON-en din
   device-information:
     title: Enhets informasjon
     description: Få informasjon om din nåværende enhet (skjermstørrelse, piksel-forhold, user agent, etc.)
-
+    sections:
+      screen: Skjerm
+      device: Enhet
+    screen:
+      size: Skjermstørrelse
+      orientation: Orientering
+      orientationAngle: Orienteringsvinkel
+      colorDepth: Fargedybde
+      pixelRatio: Pikselforhold
+      windowSize: Vindusstørrelse
+    device:
+      browserVendor: Nettleserprodusent
+      languages: Språk
+      platform: Plattform
+      userAgent: User agent
+    unknownValue: ukjent
   pdf-signature-checker:
     title: PDF signatur sjekker
     description: Bekreft signaturen til en PDF fil. En signert PDF fil inneholder en eller flere signaturer som kan bli brukt til å bestemme om en fil har blitt endret etter at den var signert.
-
+    dragDrop: Dra og slipp en PDF-fil her, eller klikk for å velge en fil
+    noSignatures: Ingen signaturer funnet i den oppgitte filen.
+    signatureCertificates: 'Sertifikater for signatur {number}:'
+    status:
+      verified: Signaturen ble verifisert, og filen er ikke endret siden den ble signert.
+      integrity: Filen ble endret etter at den ble signert, eller signaturen samsvarer ikke med den.
+      authenticity: Signeringssertifikatet kunne ikke spores tilbake til en klarert instans.
+      expired: Et sertifikat i denne signaturen er utløpt.
+      unverified: Signaturen kunne ikke verifiseres.
+    details:
+      validityPeriod: Gyldighetsperiode
+      issuedBy: Utstedt av
+      issuedTo: Utstedt til
+      pemCertificate: PEM-sertifikat
+      certificateName: Sertifikat {number}
+      notBefore: Ikke før
+      notAfter: Ikke etter
+      commonName: Fellesnavn
+      organizationName: Organisasjonsnavn
+      countryName: Land
+      localityName: Sted
+      organizationalUnitName: Organisasjonsenhet
+      stateOrProvinceName: Fylke eller provins
+      viewPemCert: Vis PEM-sertifikat
   json-minify:
     title: JSON minifiser
     description: Minifiser og komprimer JSON ved å fjerne unødvendige mellomrom.
-
+    inputLabel: Din rå JSON
+    inputPlaceholder: Lim inn din rå JSON her...
+    outputLabel: Minifisert versjon av JSON-en din
+  jsonpath-query:
+    title: JSONPath-spørring
+    description: Spør etter og hent ut data fra et JSON-dokument med JSONPath-uttrykk.
+    inputLabel: Din JSON
+    inputPlaceholder: Lim inn JSON-en din her...
+    queryLabel: JSONPath-uttrykk
+    queryPlaceholder: f.eks. $.store.books[*].title
+    resultLabel: Resultat
+    invalidJson: Oppgitt JSON er ikke gyldig.
   ulid-generator:
     title: ULID generator
     description: Generer tilfeldig Universell Unik Leksikografisk Sorterbar Identifikator (ULID).
-
+    quantity: 'Antall:'
+    format: 'Format: '
+    formats:
+      raw: Rå
+      json: JSON
+    refresh: Oppfrisk
+    copy: Kopier
+    copied: ULID-er kopiert til utklippstavlen
   string-obfuscator:
     title: Streng obfuskator
     description: Obfusker en streng (som en hemmelighet, en IBAN, eller et token) og gjør den delbar og identifiserbar uten å vise innholdet.
-
+    inputPlaceholder: Skriv inn strengen som skal tilsløres
+    inputLabel: 'Streng som skal tilsløres:'
+    keepFirst: 'Behold første:'
+    keepLast: 'Behold siste:'
+    keepSpaces: 'Behold mellomrom:'
   base-converter:
     title: Heltalls konverter
     description: Konverter et heltall mellom forskjellige baser (desimal, hexadesimal, binær, oktal, base64, etc.)
-
+    inputNumber: Inndatatall
+    inputNumberPlaceholder: Skriv inn tallet ditt her (f.eks. 42)
+    inputBase: Inndatabase
+    inputBasePlaceholder: Skriv inn inndatabasen her (f.eks. 10)
+    binary: Binær (2)
+    binaryPlaceholder: Binærversjonen vises her...
+    octal: Oktal (8)
+    octalPlaceholder: Oktalversjonen vises her...
+    decimal: Desimal (10)
+    decimalPlaceholder: Desimalversjonen vises her...
+    hexadecimal: Heksadesimal (16)
+    hexadecimalPlaceholder: Heksadesimalversjonen vises her...
+    base64: Base64 (64)
+    base64Placeholder: Base64-versjonen vises her...
+    custom: 'Egendefinert:'
+    customPlaceholder: Base {base} vises her...
   yaml-to-json-converter:
     title: YAML til JSON konverter
     description: Konverterl YAML til JSON.
-
+    inputLabel: Din YAML
+    inputPlaceholder: Lim inn YAML-en din her...
+    outputLabel: JSON fra YAML-en din
   uuid-generator:
     title: UUIDs generator
     description: En universell Unik Identifikator (UUID) er et 128-bit nummer, brukt til å identifisere informasjon i datasystemer.
-
+    version: UUID-versjon
+    quantity: Antall
+    quantityPlaceholder: Antall UUID-er
+    namespace: Navnerom
+    namespacePlaceholder: Navnerom
+    name: Navn
+    namePlaceholder: Navn
+    invalidUuid: Ugyldig UUID
+    resultPlaceholder: Dine UUID-er
+    copied: UUID-er kopiert til utklippstavlen
+    button:
+      copy: Kopier
+      refresh: Oppfrisk
   ipv4-address-converter:
     title: IPv4 adresse konverter
     description: Konverter en IPv4 adresse til desimal, binær, hexadesimal, eller en IPv6 representasjon.
-
+    labels:
+      decimal: 'Desimal: '
+      hexadecimal: 'Heksadesimal: '
+      binary: 'Binær: '
+      ipv6: 'IPv6: '
+      ipv6Short: 'IPv6 (kort): '
+    validation:
+      invalid: Ugyldig IPv4-adresse
+    addressLabel: 'IPv4-adressen:'
+    addressPlaceholder: IPv4-adressen...
+    correctPlaceholder: Angi en gyldig IPv4-adresse
   text-statistics:
     title: Tekst statistikk
     description: Få informasjonen om en tekst, antall karakterer, antall ord, størrelsen i bytes, etc.
-
+    placeholder: Din tekst...
+    characterCount: Antall tegn
+    wordCount: Antall ord
+    lineCount: Antall linjer
+    byteSize: Størrelse i byte
   text-to-nato-alphabet:
     title: Tekst til NATO alfabetet
     description: Transformer teksten til det NATO fonetiske alfabetet for muntlig gjengivelse.
-
+    copied: NATO-alfabetstreng kopiert.
+    inputLabel: Teksten du vil konvertere til NATOs fonetiske alfabet
+    inputPlaceholder: Skriv inn teksten din her...
+    outputLabel: Teksten din i NATOs fonetiske alfabet
+    copyButton: Kopier NATO-streng
   basic-auth-generator:
     title: Basic auth generator
     description: Generer en base64 basic auth header fra et brukernavn og passord.
-
+    username: Brukernavn
+    usernamePlaceholder: Brukernavnet ditt...
+    password: Passord
+    passwordPlaceholder: Passordet ditt...
+    header: 'Authorization-header:'
+    copyHeader: Kopier header
+    copied: Header kopiert til utklippstavlen
   text-to-unicode:
     title: Tekst til Unicode
     description: Parser og konverter tekst til unicode og visa-versa
-
+    textToUnicodeTitle: Tekst til Unicode
+    textInputPlaceholder: f.eks. 'Hello Avengers'
+    textInputLabel: Skriv inn tekst som skal konverteres til Unicode
+    unicodeOutputLabel: Unicode fra teksten din
+    unicodeOutputPlaceholder: Unicode-representasjonen av teksten din vises her
+    copyUnicode: Kopier Unicode til utklippstavlen
+    unicodeToTextTitle: Unicode til tekst
+    unicodeInputPlaceholder: Skriv inn Unicode
+    unicodeInputLabel: Skriv inn Unicode som skal konverteres til tekst
+    textOutputLabel: Tekst fra Unicode-en din
+    textOutputPlaceholder: Tekstrepresentasjonen av Unicode-en din vises her
+    copyText: Kopier tekst til utklippstavlen
   ipv4-range-expander:
     title: IPv4 range utvider
     description: Gitt en start og en slutt IPv4 adresse, kalkulerer dette verktøyet et gyldig IPv4 subnet sammen med sin CIDR notasjon.
-
+    startAddress: Startadresse
+    endAddress: Sluttadresse
+    addressesInRange: Adresser i området
+    cidr: CIDR
+    invalidIpv4: Ugyldig IPv4-adresse
+    startAddressPlaceholder: Start-IPv4-adresse...
+    endAddressPlaceholder: Slutt-IPv4-adresse...
+    oldValue: gammel verdi
+    newValue: ny verdi
+    invalidCombinationTitle: Ugyldig kombinasjon av start- og slutt-IPv4-adresse
+    invalidCombinationText: Slutt-IPv4-adressen er lavere enn start-IPv4-adressen. Dette er ikke gyldig, og ingen resultater kunne beregnes. I de fleste tilfeller løses problemet ved å bytte om start- og sluttadressen.
+    switchStartEnd: Bytt om start- og slutt-IPv4-adresse
   text-diff:
     title: Tekst diff
     description: Sammenlign to tekster og vis forskjellen mellom dem.
-
+    language: Språk
   otp-generator:
     title: OTP kode generator
     description: Generer og valider tidsbasert OTP (one time password) for multi-faktor autentisering.
-
+    secretValidationBase32: Hemmeligheten må være en Base32-streng
+    secretValidationRequired: Angi en hemmelighet
+    secretLabel: Hemmelighet
+    secretPlaceholder: Lim inn TOTP-hemmeligheten din...
+    generateTooltip: Generer en ny tilfeldig hemmelighet
+    nextIn: Neste om {seconds}s
+    openKeyUri: Åpne nøkkel-URI i ny fane
+    secretHexLabel: Hemmelighet i heksadesimal
+    secretHexPlaceholder: Hemmeligheten i hex vises her
+    epochLabel: Epoke
+    epochPlaceholder: Epoke i sekunder vises her
+    iteration: Iterasjon
+    countLabel: 'Teller:'
+    countPlaceholder: Iterasjonstelleren vises her
+    paddedHexLabel: 'Utfylt hex:'
+    paddedHexPlaceholder: Iterasjonstelleren i hex vises her
+    previous: Forrige
+    currentOtp: Gjeldende OTP
+    next: Neste
+    copied: Kopiert!
+    copyPrevious: Kopier forrige OTP
+    copyCurrent: Kopier gjeldende OTP
+    copyNext: Kopier neste OTP
   url-encoder:
     title: Kode/dekode URL-formaterte strenger
     description: Kode tekst til URL-kodet format (også kjent som "prosent-kodet"), eller dekode fra det.
-
+    encode:
+      title: Kod
+      inputLabel: 'Din streng:'
+      inputPlaceholder: Strengen som skal kodes
+      outputLabel: 'Din kodede streng:'
+      outputPlaceholder: Din kodede streng
+    decode:
+      title: Dekod
+      inputLabel: 'Din kodede streng:'
+      inputPlaceholder: Strengen som skal dekodes
+      outputLabel: 'Din dekodede streng:'
+      outputPlaceholder: Din dekodede streng
+    parseError: Kan ikke parse denne strengen
+    button:
+      copy: Kopier
+    encodedCopied: Kodet streng kopiert til utklippstavlen
+    decodedCopied: Dekodet streng kopiert til utklippstavlen
   text-to-binary:
     title: Tekst til ASCII binært
     description: Konverter tekst til sin ASCII binære representasjon og visa-versa.
+    textToBinaryTitle: Tekst til ASCII-binær
+    textInputLabel: Skriv inn tekst som skal konverteres til binær
+    binaryOutputLabel: Binær fra teksten din
+    binaryOutputPlaceholder: Binærrepresentasjonen av teksten din vises her
+    copyBinary: Kopier binær til utklippstavlen
+    binaryToTextTitle: ASCII-binær til tekst
+    binaryInputLabel: Skriv inn binær som skal konverteres til tekst
+    validationMessage: Binærverdien må være en gyldig ASCII-binærstreng med et multiplum av 8 bit
+    textOutputLabel: Tekst fra binærverdien din
+    textOutputPlaceholder: Tekstrepresentasjonen av binærverdien din vises her
+    copyText: Kopier tekst til utklippstavlen
+  jwt-generator:
+    title: JWT-generator
+    description: Signer og generer et JSON Web Token (JWT) fra en payload og en nøkkel - HS256/384/512, RS, PS, ES og EdDSA. Kjører helt i nettleseren din; nøkkelen forlater aldri enheten din.
+    options: Alternativer
+    algorithm: Algoritme
+    secret: Hemmelighet
+    secretPlaceholder: Din HMAC-hemmelighet
+    privateKey: Privat nøkkel (PKCS#8, PEM)
+    payload: Payload
+    payloadPlaceholder: JWT-payloaden som et JSON-objekt
+    token: Token
+    tokenPlaceholder: Det signerte JWT-et vises her
+    copyToken: Kopier token
+    tokenCopied: Token kopiert til utklippstavlen
+  color-contrast-checker:
+    title: Fargekontrastsjekker
+    description: Sjekk WCAG-kontrastforholdet mellom en tekstfarge og en bakgrunnsfarge, og se hvilke tilgjengelighetsnivåer (AA / AAA) den oppfyller.
+    normalText: Normal tekst
+    largeText: Stor tekst
+    sections:
+      colors: Farger
+      preview: Forhåndsvisning
+      contrastRatio: Kontrastforhold
+    textColorLabel: Tekstfarge
+    backgroundColorLabel: Bakgrunnsfarge
+    invalidColors: Skriv inn to gyldige CSS-farger.
+    previewLarge: Stor tekst — Vår sære Zulu fra badeøya spilte jo whist og quickstep
+    previewNormal: Normal tekst — Vår sære Zulu fra badeøya spilte jo whist og quickstep i min taxi.
+    ratioDescription: WCAG 2.1-kontrastforhold (1:1 til 21:1)
+    table:
+      content: Innhold
+      aa: AA
+      aaa: AAA
+    pass: Bestått
+    fail: Ikke bestått
+    largeTextNote: Stor tekst er 18 pt (24 px) eller 14 pt (18,66 px) fet og større.
+  data-storage-converter:
+    title: Datalagringskonverterer
+    description: Konverter lagringsstørrelser mellom bit, byte og deres desimale (kB, MB, GB…) og binære (KiB, MiB, GiB…) multipler.
+    valueToConvert: Verdi som skal konverteres
+    from: Fra
+    to: Til
+    result: Resultat
+  css-unit-converter:
+    title: CSS-enhetskonverterer
+    description: 'Konverter mellom CSS-enheter: px, rem, em, %, pt, pc, in, cm og mm, med en justerbar basisskriftstørrelse for de skriftrelative enhetene.'
+    valueToConvert: Verdi som skal konverteres
+    from: Fra
+    to: Til
+    swap: Bytt enheter
+    baseFontSize: Basisskriftstørrelse (px)
+    result: Resultat
+  text-line-tools:
+    title: Tekstlinjeverktøy
+    description: Sorter, fjern duplikater, snu, stokk, nummerer, trim og filtrer linjene i en tekstblokk.
+    sort:
+      none: Ingen sortering
+      asc: Stigende (A→Å)
+      desc: Synkende (Å→A)
+      shuffle: Stokk
+      label: Sorter
+    copied: Resultat kopiert til utklippstavlen
+    input:
+      label: Din tekst
+      placeholder: Lim inn tekstlinjene dine her...
+    operations:
+      title: Operasjoner
+      trim: Trim hver linje
+      removeEmpty: Fjern tomme linjer
+      unique: Fjern duplikater
+      reverse: Snu rekkefølgen
+      number: Nummerer linjer
+    output:
+      label: Resultat
+      placeholder: De transformerte linjene vises her...
+    button:
+      copy: Kopier resultat
+  json-to-typescript:
+    title: JSON til TypeScript
+    description: Generer TypeScript-grensesnitt fra et JSON-objekt eller en JSON-array, med nestede typer trukket ut automatisk.
+    inputLabel: Din JSON
+    inputPlaceholder: Lim inn JSON-en din her...
+    outputLabel: TypeScript-grensesnitt
+  csv-to-json:
+    title: CSV til JSON
+    description: Konverter CSV (komma, semikolon eller valgfritt skilletegn) til JSON, med riktig håndtering av felt i anførselstegn, escapede anførselstegn og innebygde linjeskift.
+    inputLabel: Din CSV
+    inputPlaceholder: Lim inn CSV-en din her...
+    outputLabel: JSON fra CSV-en din
+    delimiter: Skilletegn
+    delimiterPlaceholder: ','
+    header: Første rad er en overskriftsrad
+  duration-converter:
+    title: Varighetskonverterer
+    description: Konverter en varighet mellom nanosekunder, mikrosekunder, millisekunder, sekunder, minutter, timer, dager og uker, med en lettlest oppdeling.
+    durationLabel: Varighet som skal konverteres
+    fromLabel: Fra
+    toLabel: Til
+    resultLabel: Resultat
+    humanReadableLabel: Lettlest
+  html-to-markdown:
+    title: HTML til Markdown
+    description: Konverter HTML til ren Markdown, med overskrifter, lenker, lister, uthevinger og inngjerdede kodeblokker.
+    inputLabel: Din HTML
+    inputPlaceholder: Lim inn HTML-en din her...
+    outputLabel: Markdown fra HTML-en din
+  string-escape:
+    title: Escape / unescape streng
+    description: Escape eller unescape en streng med omvendt skråstrek-sekvenser (\n, \t, \", \uXXXX…), slik de brukes i JSON, JavaScript og mange programmeringsspråk.
+    escape: Escape
+    unescape: Unescape
+    stringToEscape: Streng som skal escapes
+    stringToUnescape: Streng som skal unescapes
+    escapePlaceholder: 'Skriv inn en rå streng, f.eks. et linje
+
+      skift...'
+    unescapePlaceholder: Skriv inn en escapet streng, f.eks. et linje\nskift...
+    result: Resultat
+    resultPlaceholder: Resultatet vises her...
+    copyResult: Kopier resultat
+    copied: Resultat kopiert til utklippstavlen
+  number-to-words:
+    title: Tall til ord
+    description: Skriv ut et tall med engelske ord (f.eks. blir 1234 til "one thousand two hundred thirty-four"), med støtte for negative tall og desimaler.
+    copied: Ord kopiert til utklippstavlen
+    numberLabel: Tall
+    numberPlaceholder: Skriv inn et tall, f.eks. 1234.56
+    inWords: Med ord
+    copyWords: Kopier ord
+  unicode-inspector:
+    title: Unicode-inspektør
+    description: 'Undersøk en streng tegn for tegn: Unicode-kodepunkt, desimalverdi, HTML-entitet og UTF-8- / UTF-16-bytesekvenser.'
+    inputLabel: Tekst som skal undersøkes
+    inputPlaceholder: Skriv eller lim inn tekst for å undersøke tegnene...
+    table:
+      char: Tegn
+      unicode: Unicode
+      decimal: Desimal
+      html: HTML
+      utf8: UTF-8
+      utf16: UTF-16
+      name: Navn
+    characterCount: '{n} tegn | {n} tegn'
+  markdown-toc-generator:
+    title: Markdown-innholdsfortegnelse
+    description: Generer en nestet innholdsfortegnelse med ankerlenker i GitHub-stil fra overskriftene i et Markdown-dokument.
+    bulletDash: Bindestrek (-)
+    bulletAsterisk: Stjerne (*)
+    bulletOrdered: Nummerert (1.)
+    levelOption: H1–H{n}
+    copied: Innholdsfortegnelse kopiert til utklippstavlen
+    markdownLabel: Din Markdown
+    markdownPlaceholder: Lim inn Markdown-en din her...
+    listStyleLabel: Listestil
+    includeUpToLabel: Ta med til og med
+    tocLabel: Innholdsfortegnelse
+    tocPlaceholder: Den genererte innholdsfortegnelsen vises her...
+    copyButton: Kopier innholdsfortegnelse
+  json-sort-keys:
+    title: Sorter JSON-nøkler
+    description: Sorter nøklene i et JSON-objekt rekursivt for å få kanonisk, diff-vennlig utdata (rekkefølgen i arrayer beholdes).
+    inputLabel: Din JSON
+    inputPlaceholder: Lim inn JSON-en din her...
+    outputLabel: JSON med sorterte nøkler
+    keyOrder: Nøkkelrekkefølge
+    ascending: Stigende (A→Å)
+    descending: Synkende (Å→A)
+  ascii-text-drawer:
+    title: ASCII-kunst-tekstgenerator
+    description: Lag ASCII-kunsttekst med mange skrifttyper og stiler.
+    textLabel: 'Din tekst:'
+    textPlaceholder: Teksten du vil tegne
+    fontLabel: 'Skrifttype:'
+    fontPlaceholder: Velg skrifttype
+    widthLabel: 'Bredde:'
+    widthPlaceholder: Bredden på teksten
+    loadingFont: Laster skrifttype...
+    errorMessage: De gjeldende innstillingene førte til en feil.
+    outputLabel: 'ASCII-kunsttekst:'
+  email-normalizer:
+    title: E-postnormalisering
+    description: Normaliser e-postadresser til et standardformat for enklere sammenligning. Nyttig for å fjerne duplikater og rydde i data.
+    rawLabel: 'E-poster som skal normaliseres:'
+    rawPlaceholder: Lim inn e-postene dine her (én per linje)...
+    normalizedLabel: 'Normaliserte e-poster:'
+    normalizedPlaceholder: Normaliserte e-poster vises her...
+    clear: Tøm e-poster
+    copyButton: Kopier normaliserte e-poster
+    copied: Normaliserte e-poster kopiert til utklippstavlen
+  json-to-xml:
+    title: JSON til XML
+    description: Konverter JSON til XML
+    inputLabel: Ditt JSON-innhold
+    inputPlaceholder: Lim inn JSON-innholdet ditt her...
+    outputLabel: Konvertert XML
+  markdown-to-html:
+    title: Markdown til HTML
+    description: Konverter Markdown til HTML og skriv ut (som PDF)
+    input:
+      placeholder: Ditt Markdown-innhold...
+      label: 'Markdown-en du vil konvertere:'
+    output:
+      label: 'HTML-utdata:'
+    button:
+      print: Skriv ut som PDF
+  markdown-editor:
+    title: Markdown-editor
+    description: Skriv Markdown og se det gjengitte HTML-resultatet live, side om side.
+    input:
+      label: 'Markdown:'
+      placeholder: Skriv Markdown-en din her...
+    output:
+      label: 'Forhåndsvisning:'
+  ocr-image-to-text:
+    title: Bilde til tekst (OCR)
+    description: Hent ut tekst fra bilder og PDF-er (bilder, skjermbilder, skanninger) med Tesseract OCR, på over 30 språk, i bunker. Kjører helt i nettleseren din - filer lastes aldri opp.
+    warning:
+      skipped: 'Hoppet over {n} fil(er) som ikke støttes: {files}'
+      noFiles: Legg til minst ett bilde eller én PDF
+      noLanguage: Velg minst ett språk
+    status:
+      processing: Behandler…
+      noText: Ingen tekst funnet
+      characters: '{n} tegn'
+      error: 'Feil: {error}'
+      pdfReady: PDF · klar
+      ready: Klar
+    copied: Uthentet tekst kopiert til utklippstavlen
+    progress:
+      loadingEngine: Laster OCR-motor…
+      position: Fil {current}/{total} · {name}
+      renderingPdf: '{position} · gjengir PDF…'
+      page: '{position} · side {current}/{total}'
+    info:
+      noTextDetected: Ingen tekst ble funnet
+    error:
+      ocrFailed: 'OCR mislyktes: {error}'
+    section:
+      files: Filer
+      options: Alternativer
+      extractedText: Uthentet tekst
+    upload:
+      title: Dra og slipp bilder eller PDF-er her, eller klikk for å velge
+    button:
+      clearAll: Fjern alle
+      extract: Hent ut tekst
+      copy: Kopier tekst
+    languages:
+      label: Språk
+      placeholder: Velg ett eller flere språk
+    quality:
+      label: Kvalitet
+      best: Best
+      fast: Rask
+      hint: Best er mer nøyaktig, men tregere og laster ned større språkdata.
+    output:
+      placeholder: Den uthentede teksten vises her
+  regex-memo:
+    title: Regex-jukselapp
+    description: Jukselapp for regulære uttrykk (regex) i JavaScript
+  recipe-builder:
+    title: Oppskriftsbygger
+    description: Koble verktøy sammen, slik at utdataene fra ett blir inndataene til det neste. Del en oppskrift ved å kopiere lenken.
+    input: Inndata
+    recipe: Oppskrift
+    output: Utdata
+    addStep: Legg til steg
+    removeStep: Fjern
+    muteStep: Deaktiver
+    enableStep: Aktiver
+    copyOutput: Kopier utdata
+    copyLink: Kopier oppskriftslenke
+    outputCopied: Utdata kopiert til utklippstavlen
+    linkCopied: Oppskriftslenke kopiert til utklippstavlen
+  regex-tester:
+    title: Regex-tester
+    description: Test de regulære uttrykkene dine med eksempeltekst.
+    invalidRegex: Ugyldig regex
+    regexTitle: Regex
+    regexToTest: 'Regex som skal testes:'
+    regexPlaceholder: Skriv inn regex-en som skal testes
+    cheatsheet: Se jukselapp for regulære uttrykk
+    flags:
+      global: Globalt søk.
+      globalTitle: Globalt søk
+      ignoreCase: Søk uten skille mellom store og små bokstaver.
+      ignoreCaseTitle: Søk uten skille mellom store og små bokstaver
+      multiline: Flerlinje
+      multilineTitle: Lar ^ og $ matche ved siden av linjeskift.
+      singleline: Enkeltlinje
+      singlelineTitle: Lar . matche linjeskift.
+      unicode: Unicode
+      unicodeTitle: Unicode; behandle et mønster som en sekvens av Unicode-kodepunkter.
+      unicodeSets: Unicode-sett
+      unicodeSetsTitle: En oppgradering av u-modusen med flere Unicode-funksjoner.
+    textToMatch: 'Tekst som skal matches:'
+    textPlaceholder: Skriv inn teksten som skal matches
+    matchesTitle: Treff
+    table:
+      indexInText: Indeks i teksten
+      value: Verdi
+      captures: Fangster
+      groups: Grupper
+    noMatch: Ingen treff
+    sampleTitle: Eksempel på tekst som matcher
+    diagramTitle: Regex-diagram
+  safelink-decoder:
+    title: Outlook Safelink-dekoder
+    description: Dekod Outlook SafeLink-lenker
+    input:
+      placeholder: Outlook SafeLink-URL-en din...
+      label: 'Outlook SafeLink-URL-en din:'
+    output:
+      label: 'Dekodet URL:'
+  xml-to-json:
+    title: XML til JSON
+    description: Konverter XML til JSON
+    inputLabel: Ditt XML-innhold
+    inputPlaceholder: Lim inn XML-innholdet ditt her...
+    outputLabel: Konvertert JSON

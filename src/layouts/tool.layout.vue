@@ -8,10 +8,16 @@ import FavoriteButton from '@/components/FavoriteButton.vue';
 import BaseLayout from './base.layout.vue';
 
 const route = useRoute();
+const { t } = useI18n();
+
+const i18nKey = computed<string>(() => route.path.trim().replace('/', ''));
+const toolTitle = computed<string>(() => t(`tools.${i18nKey.value}.title`, String(route.meta.name)));
+const toolDescription = computed<string>(() => t(`tools.${i18nKey.value}.description`, String(route.meta.description)));
 
 const head = computed(() => {
-  const title = `${route.meta.name} - IT Tools`;
-  const description = route.meta?.description as string;
+  // In the visitor's language, like the heading below.
+  const title = `${toolTitle.value} - IT Tools`;
+  const description = toolDescription.value;
   const keywords = (route.meta.keywords ?? []) as string[];
   // Canonical and og:url are set for every page in App.vue.
   const url = new URL(route.path, window.location.origin).href;
@@ -28,7 +34,7 @@ const head = computed(() => {
       {
         type: 'application/ld+json' as const,
         innerHTML: toJsonLd(toolPageStructuredData({
-          name: String(route.meta.name),
+          name: toolTitle.value,
           description,
           url,
           keywords,
@@ -39,11 +45,6 @@ const head = computed(() => {
   };
 });
 useHead(head);
-const { t } = useI18n();
-
-const i18nKey = computed<string>(() => route.path.trim().replace('/', ''));
-const toolTitle = computed<string>(() => t(`tools.${i18nKey.value}.title`, String(route.meta.name)));
-const toolDescription = computed<string>(() => t(`tools.${i18nKey.value}.description`, String(route.meta.description)));
 </script>
 
 <template>

@@ -1,11 +1,18 @@
+pwa:
+  newContent: 'Uma nova versão está disponível.'
+  reload: 'Recarregar'
+  dismiss: 'Dispensar'
+  offlineReady: 'App pronto para funcionar offline.'
 home:
   categories:
     newestTools: 'Novas ferramentas'
     favoriteTools: 'Suas ferramentas favoritas'
     allTools: 'Todas as ferramentas'
     favoritesDndToolTip: 'Arraste e solte para reordenar favoritos'
-  subtitle: 'Ferraentas úteis para desenvolvedores'
+  subtitle: 'Ferramentas úteis para desenvolvedores'
   toggleMenu: 'Menu'
+  skipToContent: 'Pular para o conteúdo'
+  toolsNavigation: 'Navegação das ferramentas'
   home: 'Início'
   uiLib: 'Biblioteca de UI'
   support: 'Apoie o desenvolvimento do IT Tools'
@@ -16,7 +23,7 @@ home:
     githubRepository: 'repositório do IT-Tools no GitHub'
     p2: 'ou siga nossa'
     twitterXAccount: 'conta IT-Tools no X'
-    thankYou: 'Obrigado !'
+    thankYou: 'Obrigado!'
   nav:
     github: 'Repositório no GitHub'
     githubRepository: 'repositório do IT-Tools no GitHub'
@@ -28,6 +35,12 @@ home:
     lightMode: 'Modo Claro'
     mode: 'Trocar modo escuro/claro'
 about:
+  aiAgents:
+    title: 'Agentes de IA'
+    toggle: 'Permitir que agentes de IA neste navegador usem estas ferramentas'
+    description: 'Quando ativado, um agente de IA integrado ao seu navegador pode encontrar e executar as ferramentas desta página via WebMCP. As ferramentas rodam nesta aba, então nada do que você fornece a elas é enviado a um servidor. Fica ativado por padrão; desative aqui se preferir. A configuração é salva apenas neste navegador.'
+    unsupported: 'Seu navegador ainda não suporta WebMCP, então esta configuração não tem efeito aqui.'
+    local: 'Você também pode executar as ferramentas a partir de um app de IA no seu computador com o servidor MCP local. Ele não vem instalado nem ativado por padrão; veja o docs/mcp.md do repositório para compilá-lo.'
   content: >
     # Sobre o IT-Tools
 
@@ -57,6 +70,9 @@ toolCard:
   new: 'Novo'
 search:
   label: 'Pesquisar'
+formatTransformer:
+  importFile: 'Importar arquivo'
+  download: 'Baixar'
 tools:
   categories:
     favorite-tools: 'Suas ferramentas favoritas'
@@ -70,3 +86,1508 @@ tools:
     measurement: 'Medidas'
     text: 'Texto'
     data: 'Dados'
+
+  password-strength-analyser:
+    title: 'Analisador de força de senha'
+    description: 'Descubra a força da sua senha com este analisador de força de senha e estimador de tempo de quebra, que roda apenas no navegador.'
+    passwordPlaceholder: 'Digite uma senha...'
+    crackDuration: 'Tempo para quebrar esta senha por força bruta'
+    passwordLength: 'Tamanho da senha:'
+    entropy: 'Entropia:'
+    charsetSize: 'Tamanho do conjunto de caracteres:'
+    score: 'Pontuação:'
+    note: 'Observação: '
+    noteText: 'A força calculada se baseia no tempo necessário para quebrar a senha por força bruta; ela não considera a possibilidade de um ataque de dicionário.'
+
+  chronometer:
+    title: 'Cronômetro'
+    description: 'Monitore a duração de algo. Basicamente um cronômetro com funções simples de cronômetro.'
+    button:
+      start: 'Iniciar'
+      stop: 'Parar'
+      reset: 'Zerar'
+
+  token-generator:
+    title: 'Gerador de tokens'
+    description: 'Gere strings aleatórias com os caracteres que quiser: letras maiúsculas ou minúsculas, números e/ou símbolos.'
+    uppercase: 'Maiúsculas (ABC...)'
+    lowercase: 'Minúsculas (abc...)'
+    numbers: 'Números (123...)'
+    symbols: 'Símbolos (!-;...)'
+    length: 'Tamanho'
+    tokenPlaceholder: 'O token...'
+    copied: 'Token copiado para a área de transferência'
+    button:
+      copy: 'Copiar'
+      refresh: 'Atualizar'
+
+  percentage-calculator:
+    title: 'Calculadora de porcentagem'
+    description: 'Calcule facilmente porcentagens de um valor em relação a outro, ou de uma porcentagem para um valor.'
+    whatIs: 'Quanto é'
+    percentOf: '% de'
+    placeholderX: 'X'
+    placeholderY: 'Y'
+    placeholderResult: 'Resultado'
+    xIsWhatPercentOfY: 'X é quantos por cento de Y'
+    isWhatPercentOf: 'é quantos por cento de'
+    increaseDecrease: 'Qual é o aumento/redução percentual'
+    placeholderFrom: 'De'
+    placeholderTo: 'Para'
+
+  svg-placeholder-generator:
+    title: 'Gerador de placeholder SVG'
+    description: 'Gere imagens SVG para usar como placeholder nas suas aplicações.'
+    width: 'Largura (em px)'
+    widthPlaceholder: 'Largura do SVG...'
+    background: 'Fundo'
+    height: 'Altura (em px)'
+    heightPlaceholder: 'Altura do SVG...'
+    textColor: 'Cor do texto'
+    fontSize: 'Tamanho da fonte'
+    fontSizePlaceholder: 'Tamanho da fonte...'
+    customText: 'Texto personalizado'
+    customTextPlaceholder: 'O padrão é {width}x{height}'
+    useExactSize: 'Usar tamanho exato'
+    svgHtmlElement: 'Elemento HTML SVG'
+    svgInBase64: 'SVG em Base64'
+    copySvg: 'Copiar SVG'
+    copyBase64: 'Copiar Base64'
+    downloadSvg: 'Baixar SVG'
+    imageAlt: 'Imagem'
+
+  json-to-csv:
+    title: 'JSON para CSV'
+    description: 'Converta JSON para CSV com detecção automática de cabeçalho.'
+    inputLabel: 'Seu JSON bruto'
+    inputPlaceholder: 'Cole seu JSON bruto aqui...'
+    outputLabel: 'Versão CSV do seu JSON'
+
+  camera-recorder:
+    title: 'Gravador de câmera'
+    description: 'Tire uma foto ou grave um vídeo da sua webcam ou câmera.'
+    notSupported: 'Seu navegador não suporta gravação de vídeo da câmera'
+    needPermission: 'Você precisa conceder permissão para usar sua câmera e microfone'
+    permissionBlocked: 'Seu navegador bloqueou o pedido de permissão ou não o suporta. Você precisa conceder a permissão manualmente nas configurações do navegador (geralmente no ícone de cadeado na barra de endereço).'
+    grantPermission: 'Conceder permissão'
+    videoLabel: 'Vídeo:'
+    selectCamera: 'Selecione a câmera'
+    audioLabel: 'Áudio:'
+    selectMicrophone: 'Selecione o microfone'
+    startWebcam: 'Iniciar webcam'
+    takeScreenshot: 'Capturar imagem'
+    startRecording: 'Iniciar gravação'
+    pause: 'Pausar'
+    resume: 'Retomar'
+    stop: 'Parar'
+    recordingNotSupported: 'A gravação de vídeo não é suportada no seu navegador'
+    screenshot: 'Captura'
+    video: 'Vídeo'
+
+  keycode-info:
+    title: 'Informações de keycode'
+    description: 'Descubra o keycode, code, location e modificadores JavaScript de qualquer tecla pressionada.'
+    key: 'Tecla:'
+    keyPlaceholder: 'Nome da tecla...'
+    keycode: 'Keycode:'
+    keycodePlaceholder: 'Keycode...'
+    code: 'Code:'
+    codePlaceholder: 'Code...'
+    location: 'Location:'
+    modifiers: 'Modificadores:'
+    modifiersPlaceholder: 'Nenhum'
+    prompt: 'Pressione no teclado a tecla sobre a qual deseja obter informações'
+
+  emoji-picker:
+    title: 'Seletor de emojis'
+    description: 'Copie e cole emojis facilmente e obtenha o valor unicode e os code points de cada emoji.'
+    searchPlaceholder: 'Pesquisar emojis (ex.: ''smile'')...'
+    noResults: 'Nenhum resultado'
+    searchResult: 'Resultado da pesquisa'
+    emojiCopied: 'Emoji {emoji} copiado para a área de transferência'
+    codePointsCopied: 'Code points ''{codePoints}'' copiados para a área de transferência'
+    unicodeCopied: 'Unicode ''{unicode}'' copiado para a área de transferência'
+
+  color-converter:
+    title: 'Conversor de cores'
+    description: 'Converta cores entre os diferentes formatos (hex, rgb, hsl e nome CSS)'
+    colorPicker: 'seletor de cor'
+    name: 'nome'
+    unknown: 'Desconhecido'
+    hexPlaceholder: 'ex.: #ff0000'
+    rgbPlaceholder: 'ex.: rgb(255, 0, 0)'
+    hslPlaceholder: 'ex.: hsl(0, 100%, 50%)'
+    hwbPlaceholder: 'ex.: hwb(0, 0%, 0%)'
+    lchPlaceholder: 'ex.: lch(53.24, 104.55, 40.85)'
+    cmykPlaceholder: 'ex.: cmyk(0, 100%, 100%, 0)'
+    namePlaceholder: 'ex.: red'
+
+  x509-certificate-parser:
+    title: 'Analisador de certificado X.509'
+    description: 'Analise e decodifique um certificado X.509 (PEM) para inspecionar seu titular, emissor, validade, extensões, chave pública e impressões digitais.'
+    inputLabel: 'Certificado PEM'
+    inputPlaceholder: 'Cole seu certificado PEM aqui (-----BEGIN CERTIFICATE-----)...'
+    parseError: 'Não foi possível analisar o certificado. Verifique se é um certificado X.509 válido codificado em PEM.'
+    subject: 'Titular'
+    issuer: 'Emissor'
+    validity: 'Validade'
+    subjectAltNames: 'Nomes alternativos do titular'
+    details: 'Detalhes'
+    fingerprints: 'Impressões digitais'
+    commonName: 'Nome comum (CN)'
+    organization: 'Organização (O)'
+    organizationalUnit: 'Unidade organizacional (OU)'
+    locality: 'Localidade (L)'
+    state: 'Estado / província (ST)'
+    country: 'País (C)'
+    notBefore: 'Válido a partir de'
+    notAfter: 'Válido até'
+    valid: 'Válido'
+    expired: 'Expirado'
+    notYetValid: 'Ainda não válido'
+    version: 'Versão'
+    serialNumber: 'Número de série'
+    signatureAlgorithm: 'Algoritmo de assinatura'
+    publicKey: 'Chave pública'
+    isCa: 'Autoridade certificadora'
+    selfSigned: 'Autoassinado'
+    yes: 'Sim'
+    no: 'Não'
+
+  bcrypt:
+    title: 'Bcrypt'
+    description: 'Gere hash e compare strings usando bcrypt. Bcrypt é uma função de hash de senhas baseada na cifra Blowfish.'
+    hash:
+      title: 'Hash'
+      stringLabel: 'Sua string: '
+      stringPlaceholder: 'Sua string para o bcrypt...'
+      saltCount: 'Número de rounds do salt: '
+      saltCountPlaceholder: 'Rounds do salt...'
+      copyHash: 'Copiar hash'
+    copied: 'String com hash copiada para a área de transferência'
+    compare:
+      title: 'Comparar string com hash'
+      stringLabel: 'Sua string: '
+      stringPlaceholder: 'Sua string para comparar...'
+      hashLabel: 'Seu hash: '
+      hashPlaceholder: 'Seu hash para comparar...'
+      doTheyMatch: 'Correspondem? '
+      matchYes: 'Sim'
+      matchNo: 'Não'
+
+  crontab-generator:
+    title: 'Gerador de crontab'
+    description: 'Valide e gere crontab e obtenha a descrição legível do agendamento cron.'
+    validation:
+      invalid: 'Este cron é inválido'
+    form:
+      verbose: 'Detalhado'
+      use24Hour: 'Usar formato de 24 horas'
+      daysStartAtZero: 'Dias começam em 0'
+    table:
+      symbol: 'Símbolo'
+      meaning: 'Significado'
+      example: 'Exemplo'
+      equivalent: 'Equivalente'
+    helpers:
+      anyValue: 'Qualquer valor'
+      rangeOfValues: 'Intervalo de valores'
+      listOfValues: 'Lista de valores'
+      stepValues: 'Valores com passo'
+      yearly: 'Uma vez por ano, à meia-noite de 1º de janeiro'
+      annually: 'Igual a {''@''}yearly'
+      monthly: 'Uma vez por mês, à meia-noite do primeiro dia'
+      weekly: 'Uma vez por semana, à meia-noite de domingo'
+      daily: 'Uma vez por dia, à meia-noite'
+      midnight: 'Igual a {''@''}daily'
+      hourly: 'Uma vez por hora, no início da hora'
+      reboot: 'Executar na inicialização'
+    equivalent:
+      everyMinute: 'A cada minuto'
+      minutes1Through10: 'Minutos 1 a 10'
+      atMinutes1And10: 'Nos minutos 1 e 10'
+      every10Minutes: 'A cada 10 minutos'
+
+  http-status-codes:
+    title: 'Códigos de status HTTP'
+    description: 'A lista de todos os códigos de status HTTP, seus nomes e significados.'
+    searchResults: 'Resultados da pesquisa'
+    searchPlaceholder: 'Pesquisar status HTTP...'
+    forType: 'Para {type}.'
+
+  sql-prettify:
+    title: 'Formatar e embelezar SQL'
+    description: 'Formate e embeleze suas consultas SQL online (suporta vários dialetos SQL).'
+    dialectLabel: 'Dialeto'
+    dialect:
+      bigquery: 'GCP BigQuery'
+      db2: 'IBM DB2'
+      hive: 'Apache Hive'
+      mariadb: 'MariaDB'
+      mysql: 'MySQL'
+      n1ql: 'Couchbase N1QL'
+      plsql: 'Oracle PL/SQL'
+      postgresql: 'PostgreSQL'
+      redshift: 'Amazon Redshift'
+      spark: 'Spark'
+      sql: 'SQL padrão'
+      sqlite: 'sqlite'
+      tsql: 'SQL Server Transact-SQL'
+    keywordCaseLabel: 'Caixa das palavras-chave'
+    keywordCase:
+      upper: 'MAIÚSCULAS'
+      lower: 'minúsculas'
+      preserve: 'Preservar'
+    indentStyleLabel: 'Estilo de indentação'
+    indentStyle:
+      standard: 'Padrão'
+      tabularLeft: 'Tabular à esquerda'
+      tabularRight: 'Tabular à direita'
+    queryLabel: 'Sua consulta SQL'
+    queryPlaceholder: 'Coloque sua consulta SQL aqui...'
+    outputLabel: 'Versão formatada da sua consulta'
+
+  benchmark-builder:
+    title: 'Construtor de benchmark'
+    description: 'Compare facilmente o tempo de execução de tarefas com este construtor de benchmark online bem simples.'
+    header:
+      position: 'Posição'
+      suite: 'Suíte'
+      samples: 'Amostras'
+      mean: 'Média'
+      variance: 'Variância'
+    suiteName: 'Nome da suíte'
+    suiteNamePlaceholder: 'Nome da suíte...'
+    suiteValues: 'Valores da suíte'
+    deleteSuite: 'Excluir suíte'
+    addSuite: 'Adicionar suíte'
+    unit: 'Unidade'
+    unitPlaceholder: 'Unidade (ex.: ms)'
+    resetSuites: 'Redefinir suítes'
+    copyAsMarkdown: 'Copiar como tabela Markdown'
+    copyAsBulletList: 'Copiar como lista com marcadores'
+    measurePlaceholder: 'Informe sua medida...'
+    deleteValue: 'Excluir este valor'
+    addMeasure: 'Adicionar uma medida'
+
+  git-memo:
+    title: 'Guia rápido do Git'
+    description: 'Git é um software de controle de versão descentralizado. Com este guia rápido, você terá acesso rápido aos comandos git mais comuns.'
+
+  slugify-string:
+    title: 'Gerar slug de string'
+    description: 'Torne uma string segura para URLs, nomes de arquivo e IDs.'
+    yourString: 'Sua string para gerar o slug'
+    stringPlaceholder: 'Coloque sua string aqui (ex.: Meu caminho de arquivo)'
+    yourSlug: 'Seu slug'
+    slugPlaceholder: 'Seu slug será gerado aqui (ex.: meu-caminho-de-arquivo)'
+    separator: 'Separador:'
+    lowercase: 'Minúsculas:'
+    copySlug: 'Copiar slug'
+    copied: 'Slug copiado para a área de transferência'
+
+  encryption:
+    title: 'Criptografar / descriptografar texto'
+    description: 'Criptografe texto puro e descriptografe texto cifrado com cifras autenticadas (AES-GCM ou ChaCha20-Poly1305), usando uma chave derivada de uma frase secreta.'
+    secretKey: 'Sua chave secreta:'
+    algorithm: 'Algoritmo de criptografia:'
+    outputPlaceholder: 'Seu hash da string'
+    aeadNote: 'A chave é derivada da sua frase secreta com scrypt, e o texto cifrado é autenticado — uma chave errada ou um texto alterado falha ao descriptografar em vez de retornar lixo. Tudo roda localmente no seu navegador. Observe que o algoritmo é detectado automaticamente na descriptografia, e este formato não é compatível com textos cifrados de ferramentas antigas de AES/TripleDES/RC4.'
+    encrypt:
+      title: 'Criptografar'
+      textLabel: 'Seu texto:'
+      textPlaceholder: 'A string a cifrar'
+      outputLabel: 'Seu texto criptografado:'
+    decrypt:
+      title: 'Descriptografar'
+      textLabel: 'Seu texto criptografado:'
+      outputLabel: 'Seu texto descriptografado:'
+      errorTitle: 'Erro ao descriptografar'
+    unableToDecrypt: 'Não foi possível descriptografar seu texto'
+
+  random-port-generator:
+    title: 'Gerador de porta aleatória'
+    description: 'Gere números de porta aleatórios fora do intervalo de portas "conhecidas" (0-1023).'
+    copy: 'Copiar'
+    refresh: 'Atualizar'
+    copied: 'Porta copiada para a área de transferência'
+
+  yaml-prettify:
+    title: 'Formatar e embelezar YAML'
+    description: 'Formate sua string YAML em um formato amigável e legível.'
+    validation:
+      invalid: 'O YAML fornecido não é válido.'
+    sortKeys: 'Ordenar chaves:'
+    indentSize: 'Tamanho da indentação:'
+    rawYamlLabel: 'Seu YAML bruto'
+    rawYamlPlaceholder: 'Cole seu YAML bruto aqui...'
+    prettifiedLabel: 'Versão formatada do seu YAML'
+
+  eta-calculator:
+    title: 'Calculadora de ETA'
+    description: 'Uma calculadora de ETA (Estimated Time of Arrival, tempo estimado de chegada) para determinar o horário aproximado de término de uma tarefa, por exemplo, o horário de término e a duração do download de um arquivo.'
+    units:
+      milliseconds: 'milissegundos'
+      seconds: 'segundos'
+      minutes: 'minutos'
+      hours: 'horas'
+      days: 'dias'
+    example: 'Com um exemplo concreto, se você lava 5 pratos em 3 minutos e tem 500 pratos para lavar, levará 5 horas para lavar todos.'
+    amountToConsume: 'Quantidade de elementos a consumir'
+    consumptionStartedAt: 'O consumo começou em'
+    amountConsumedByTimeSpan: 'Quantidade consumida por intervalo de tempo'
+    in: 'em'
+    totalDuration: 'Duração total'
+    itWillEnd: 'Terminará '
+
+  roman-numeral-converter:
+    title: 'Conversor de números romanos'
+    description: 'Converta números romanos em números e números em números romanos.'
+    arabicToRoman:
+      title: 'Arábico para romano'
+      rangeError: 'Só podemos converter números entre {min} e {max}'
+    romanToArabic:
+      title: 'Romano para arábico'
+      invalidError: 'O valor informado não é um número romano válido'
+    button:
+      copy: 'Copiar'
+    romanCopied: 'Número romano copiado para a área de transferência'
+    arabicCopied: 'Número arábico copiado para a área de transferência'
+
+  hmac-generator:
+    title: 'Gerador de HMAC'
+    description: 'Calcula um código de autenticação de mensagem baseado em hash (HMAC) usando uma chave secreta e sua função de hash favorita.'
+    plainTextLabel: 'Texto puro para calcular o hash'
+    plainTextPlaceholder: 'Texto puro para calcular o hash...'
+    secretLabel: 'Chave secreta'
+    secretPlaceholder: 'Digite a chave secreta...'
+    hashingFunction: 'Função de hash'
+    hashingFunctionPlaceholder: 'Selecione uma função de hash...'
+    outputEncoding: 'Codificação de saída'
+    outputEncodingPlaceholder: 'Selecione a codificação do resultado...'
+    encoding:
+      binary: 'Binário (base 2)'
+      hexadecimal: 'Hexadecimal (base 16)'
+      base64: 'Base64 (base 64)'
+      base64url: 'Base64-url (base 64 com caracteres seguros para URL)'
+    hmacLabel: 'HMAC do seu texto'
+    hmacPlaceholder: 'O resultado do HMAC...'
+    copyHmac: 'Copiar HMAC'
+
+  bip39-generator:
+    title: 'Gerador de frase secreta BIP39'
+    description: 'Gere uma frase secreta BIP39 a partir de um mnemônico existente ou aleatório, ou obtenha o mnemônico a partir da frase secreta.'
+    language: 'Idioma:'
+    entropy: 'Entropia (semente):'
+    entropyPlaceholder: 'Sua string...'
+    passphrase: 'Frase secreta (mnemônico):'
+    passphrasePlaceholder: 'Seu mnemônico...'
+    entropyLengthError: 'O tamanho da entropia deve ser >= 16, <= 32 e múltiplo de 4'
+    entropyHexError: 'A entropia deve ser uma string hexadecimal'
+    invalidMnemonic: 'Mnemônico inválido'
+    entropyCopied: 'Entropia copiada para a área de transferência'
+    passphraseCopied: 'Frase secreta copiada para a área de transferência'
+
+  base64-file-converter:
+    title: 'Conversor de arquivo Base64'
+    description: 'Converta uma string, arquivo ou imagem em sua representação base64.'
+    base64ToFile: 'Base64 para arquivo'
+    fileName: 'Nome do arquivo'
+    fileNamePlaceholder: 'Nome do arquivo para download'
+    extension: 'Extensão'
+    extensionPlaceholder: 'Extensão'
+    base64InputPlaceholder: 'Coloque a string base64 do seu arquivo aqui...'
+    invalidBase64: 'String base64 inválida'
+    previewImage: 'Pré-visualizar imagem'
+    downloadFile: 'Baixar arquivo'
+    fileToBase64: 'Arquivo para base64'
+    fileUploadTitle: 'Arraste e solte um arquivo aqui ou clique para selecionar um arquivo'
+    fileBase64Placeholder: 'O arquivo em base64 aparecerá aqui'
+    copy: 'Copiar'
+    base64Copied: 'String base64 copiada para a área de transferência'
+
+  list-converter:
+    title: 'Conversor de listas'
+    description: 'Esta ferramenta processa dados em colunas e aplica várias alterações (transpor, adicionar prefixo e sufixo, inverter a lista, ordenar a lista, converter valores para minúsculas, truncar valores) a cada linha.'
+    inputLabel: 'Seus dados de entrada'
+    inputPlaceholder: 'Cole seus dados de entrada aqui...'
+    outputLabel: 'Seus dados transformados'
+
+  base64-string-converter:
+    title: 'Codificador/decodificador de strings Base64'
+    description: 'Codifique e decodifique strings para sua representação base64 de forma simples.'
+    sections:
+      stringToBase64: 'String para base64'
+      base64ToString: 'Base64 para string'
+    encodeUrlSafe: 'Codificar seguro para URL'
+    decodeUrlSafe: 'Decodificar seguro para URL'
+    input:
+      label: 'String a codificar'
+      placeholder: 'Coloque sua string aqui...'
+    output:
+      label: 'Base64 da string'
+      placeholder: 'A codificação base64 da sua string aparecerá aqui'
+    b64input:
+      label: 'String base64 a decodificar'
+      placeholder: 'Sua string base64...'
+    decoded:
+      label: 'String decodificada'
+      placeholder: 'A string decodificada aparecerá aqui'
+    button:
+      copyBase64: 'Copiar base64'
+      copyDecoded: 'Copiar string decodificada'
+    copied:
+      base64: 'String base64 copiada para a área de transferência'
+      string: 'String copiada para a área de transferência'
+    validation:
+      invalid: 'String base64 inválida'
+
+  toml-to-yaml:
+    title: 'TOML para YAML'
+    description: 'Analise e converta TOML para YAML.'
+    inputLabel: 'Seu TOML'
+    inputPlaceholder: 'Cole seu TOML aqui...'
+    outputLabel: 'YAML do seu TOML'
+
+  math-evaluator:
+    title: 'Avaliador matemático'
+    description: 'Uma calculadora para avaliar expressões matemáticas. Você pode usar funções como sqrt, cos, sin, abs etc.'
+    expressionPlaceholder: 'Sua expressão matemática (ex.: 2*sqrt(6) )...'
+    result: 'Resultado '
+
+  json-to-yaml-converter:
+    title: 'Conversor de JSON para YAML'
+    description: 'Converta JSON para YAML de forma simples com este conversor online em tempo real.'
+    inputLabel: 'Seu JSON'
+    inputPlaceholder: 'Cole seu JSON aqui...'
+    outputLabel: 'YAML do seu JSON'
+
+  url-parser:
+    title: 'Analisador de URL'
+    description: 'Analise uma URL e separe-a em suas partes constituintes (protocolo, origem, parâmetros, porta, usuário-senha, ...)'
+    invalidUrl: 'URL inválida'
+    properties:
+      protocol: 'Protocolo'
+      username: 'Usuário'
+      password: 'Senha'
+      hostname: 'Nome do host'
+      port: 'Porta'
+      path: 'Caminho'
+      params: 'Parâmetros'
+    input:
+      label: 'Sua URL para analisar:'
+      placeholder: 'Sua URL para analisar...'
+
+  iban-validator-and-parser:
+    title: 'Validador e analisador de IBAN'
+    description: 'Valide e analise números IBAN. Verifique se um IBAN é válido e obtenha o país, o BBAN, se é um QR-IBAN e o formato amigável do IBAN.'
+    inputPlaceholder: 'Digite um IBAN para verificar a validade...'
+    isValid: 'O IBAN é válido?'
+    errors: 'Erros do IBAN'
+    isQrIban: 'O IBAN é um QR-IBAN?'
+    countryCode: 'Código do país'
+    bban: 'BBAN'
+    friendlyFormat: 'Formato amigável do IBAN'
+    examplesTitle: 'Exemplos de IBAN válidos'
+
+  user-agent-parser:
+    title: 'Analisador de user-agent'
+    description: 'Detecte e analise o navegador, motor, SO, CPU e tipo/modelo de dispositivo a partir de uma string de user-agent.'
+    uaLabel: 'String de user agent'
+    uaPlaceholder: 'Coloque seu user-agent aqui...'
+    sections:
+      browser: 'Navegador'
+      engine: 'Motor'
+      os: 'SO'
+      device: 'Dispositivo'
+      cpu: 'CPU'
+    labels:
+      name: 'Nome'
+      version: 'Versão'
+      model: 'Modelo'
+      type: 'Tipo'
+      vendor: 'Fabricante'
+      architecture: 'Arquitetura'
+    fallback:
+      browserName: 'Nome do navegador indisponível'
+      browserVersion: 'Versão do navegador indisponível'
+      engineName: 'Nome do motor indisponível'
+      engineVersion: 'Versão do motor indisponível'
+      osName: 'Nome do SO indisponível'
+      osVersion: 'Versão do SO indisponível'
+      deviceModel: 'Modelo do dispositivo indisponível'
+      deviceType: 'Tipo do dispositivo indisponível'
+      deviceVendor: 'Fabricante do dispositivo indisponível'
+      cpuArchitecture: 'Arquitetura da CPU indisponível'
+
+  numeronym-generator:
+    title: 'Gerador de numerônimos'
+    description: 'Um numerônimo é uma palavra em que um número é usado para formar uma abreviação. Por exemplo, "i18n" é um numerônimo de "internationalization", em que 18 representa o número de letras entre o primeiro i e o último n da palavra.'
+    wordPlaceholder: 'Digite uma palavra, ex.: ''internationalization'''
+    numeronymPlaceholder: 'Seu numerônimo aparecerá aqui, ex.: ''i18n'''
+
+  case-converter:
+    title: 'Conversor de caixa'
+    description: 'Transforme a caixa de uma string escolhendo entre diferentes formatos'
+    yourString: 'Sua string:'
+    placeholder: 'Sua string...'
+    lowercase: 'Minúsculas:'
+    uppercase: 'Maiúsculas:'
+    camelcase: 'Camelcase:'
+    capitalcase: 'Capitalcase:'
+    constantcase: 'Constantcase:'
+    dotcase: 'Dotcase:'
+    traincase: 'Traincase:'
+    nocase: 'Nocase:'
+    kebabcase: 'Kebabcase:'
+    pascalcase: 'Pascalcase:'
+    pascalsnakecase: 'Pascal snake case:'
+    pathcase: 'Pathcase:'
+    sentencecase: 'Sentencecase:'
+    snakecase: 'Snakecase:'
+    mockingcase: 'Mockingcase:'
+
+  html-entities:
+    title: 'Escapar entidades HTML'
+    description: 'Escape ou desfaça o escape de entidades HTML (substitui caracteres como <,>, &, " e \'' pela versão HTML)'
+    escape:
+      title: 'Escapar entidades HTML'
+      inputLabel: 'Sua string:'
+      inputPlaceholder: 'A string a escapar'
+      outputLabel: 'Sua string escapada:'
+      outputPlaceholder: 'Sua string escapada'
+    unescape:
+      title: 'Desfazer escape de entidades HTML'
+      inputLabel: 'Sua string escapada:'
+      inputPlaceholder: 'A string a desfazer o escape'
+      outputLabel: 'Sua string sem escape:'
+      outputPlaceholder: 'Sua string sem escape'
+    button:
+      copy: 'Copiar'
+
+  json-prettify:
+    title: 'Formatar e embelezar JSON'
+    description: 'Formate sua string JSON em um formato amigável e legível.'
+    invalidJson: 'O JSON fornecido não é válido.'
+    sortKeysLabel: 'Ordenar chaves:'
+    indentSizeLabel: 'Tamanho da indentação:'
+    rawJsonLabel: 'Seu JSON bruto'
+    rawJsonPlaceholder: 'Cole seu JSON bruto aqui...'
+    prettifiedLabel: 'Versão formatada do seu JSON'
+
+  docker-run-to-docker-compose-converter:
+    title: 'Conversor de docker run para Docker compose'
+    description: 'Transforma comandos "docker run" em arquivos docker-compose!'
+    input:
+      label: 'Seu comando docker run:'
+      placeholder: 'Seu comando docker run a converter...'
+    button:
+      download: 'Baixar docker-compose.yml'
+    alert:
+      notComposable: 'Estas opções não podem ser traduzidas para docker-compose'
+      notImplemented: 'Estas opções ainda não foram implementadas e, portanto, não foram traduzidas para docker-compose'
+      errors: 'Ocorreram os seguintes erros'
+
+  mac-address-lookup:
+    title: 'Consulta de endereço MAC'
+    description: 'Descubra o fornecedor e o fabricante de um dispositivo pelo seu endereço MAC.'
+    macAddress:
+      label: 'Endereço MAC:'
+      placeholder: 'Digite um endereço MAC'
+    vendorInfo: 'Informações do fornecedor:'
+    loading: 'Carregando banco de dados de fornecedores…'
+    unknownVendor: 'Fornecedor desconhecido para este endereço'
+    button:
+      copy: 'Copiar informações do fornecedor'
+    copied: 'Informações do fornecedor copiadas para a área de transferência'
+
+  mime-types:
+    title: 'Tipos MIME'
+    description: 'Converta tipos MIME em extensões de arquivo e vice-versa.'
+    mimeToExtensionTitle: 'Tipo MIME para extensão'
+    mimeToExtensionDescription: 'Saiba quais extensões de arquivo estão associadas a um tipo MIME'
+    mimeTypePlaceholder: 'Selecione seu tipo MIME aqui... (ex.: application/pdf)'
+    extensionsOfFiles: 'Extensões de arquivos com o'
+    mimeTypeSuffix: 'tipo MIME:'
+    extensionToMimeTitle: 'Extensão de arquivo para tipo MIME'
+    extensionToMimeDescription: 'Saiba qual tipo MIME está associado a uma extensão de arquivo'
+    mimeTypeAssociated: 'Tipo MIME associado à extensão'
+    fileExtensionSuffix: 'extensão de arquivo:'
+    mimeTypesColumn: 'Tipos MIME'
+    extensionsColumn: 'Extensões'
+
+  toml-to-json:
+    title: 'TOML para JSON'
+    description: 'Analise e converta TOML para JSON.'
+    inputLabel: 'Seu TOML'
+    inputPlaceholder: 'Cole seu TOML aqui...'
+    outputLabel: 'JSON do seu TOML'
+
+  lorem-ipsum-generator:
+    title: 'Gerador de lorem ipsum'
+    description: 'Lorem ipsum é um texto de preenchimento comumente usado para demonstrar a forma visual de um documento ou de uma fonte sem depender de conteúdo significativo'
+    copied: 'Lorem ipsum copiado para a área de transferência'
+    paragraphs: 'Parágrafos'
+    sentencesPerParagraph: 'Frases por parágrafo'
+    wordsPerSentence: 'Palavras por frase'
+    startWithLoremIpsum: 'Começar com lorem ipsum?'
+    asHtml: 'Como HTML?'
+    outputPlaceholder: 'Seu lorem ipsum...'
+    copy: 'Copiar'
+    refresh: 'Atualizar'
+
+  qrcode-generator:
+    title: 'Gerador de QR Code'
+    description: 'Gere e baixe um QR code para uma URL (ou apenas texto) e personalize as cores de fundo e de primeiro plano.'
+    text: 'Texto:'
+    textPlaceholder: 'Seu link ou texto...'
+    foregroundColor: 'Cor de primeiro plano:'
+    backgroundColor: 'Cor de fundo:'
+    errorResistance: 'Resistência a erros:'
+    download: 'Baixar QR code'
+
+  wifi-qrcode-generator:
+    title: 'Gerador de QR Code de Wi-Fi'
+    description: 'Gere e baixe QR codes para conexões rápidas a redes Wi-Fi.'
+    encryptionMethod: 'Método de criptografia'
+    noPassword: 'Sem senha'
+    wpaWpa2: 'WPA/WPA2'
+    wep: 'WEP'
+    wpa2Eap: 'WPA2-EAP'
+    ssid: 'SSID:'
+    ssidPlaceholder: 'SSID do seu Wi-Fi...'
+    hiddenSsid: 'SSID oculto'
+    password: 'Senha:'
+    passwordPlaceholder: 'Senha do seu Wi-Fi...'
+    eapMethod: 'Método EAP'
+    identity: 'Identidade:'
+    identityPlaceholder: 'Sua identidade EAP...'
+    anonymous: 'Anônimo?'
+    eapPhase2Method: 'Método EAP de fase 2'
+    foregroundColor: 'Cor de primeiro plano:'
+    backgroundColor: 'Cor de fundo:'
+    downloadQrCode: 'Baixar QR code'
+
+  xml-formatter:
+    title: 'Formatador de XML'
+    description: 'Formate sua string XML em um formato amigável e legível.'
+    inputLabel: 'Seu XML'
+    inputPlaceholder: 'Cole seu XML aqui...'
+    outputLabel: 'XML formatado a partir do seu XML'
+
+  temperature-converter:
+    title: 'Conversor de temperatura'
+    description: 'Conversões de temperatura em graus para Kelvin, Celsius, Fahrenheit, Rankine, Delisle, Newton, Réaumur e Rømer.'
+    kelvin: 'Kelvin'
+    celsius: 'Celsius'
+    fahrenheit: 'Fahrenheit'
+    rankine: 'Rankine'
+    delisle: 'Delisle'
+    newton: 'Newton'
+    reaumur: 'Réaumur'
+    romer: 'Rømer'
+
+  chmod-calculator:
+    title: 'Calculadora de chmod'
+    description: 'Calcule suas permissões e comandos chmod com esta calculadora de chmod online.'
+    scopes:
+      read: 'Leitura (4)'
+      write: 'Escrita (2)'
+      execute: 'Execução (1)'
+    headers:
+      owner: 'Dono (u)'
+      group: 'Grupo (g)'
+      public: 'Público (o)'
+
+  rsa-key-pair-generator:
+    title: 'Gerador de par de chaves RSA'
+    description: 'Gere um novo par aleatório de chaves RSA privada e pública em formato PEM.'
+    bits: 'Bits:'
+    bitsError: 'Os bits devem satisfazer 256 <= bits <= 16384 e ser múltiplos de 8'
+    refresh: 'Gerar novo par de chaves'
+    publicKey: 'Chave pública'
+    privateKey: 'Chave privada'
+
+  html-wysiwyg-editor:
+    title: 'Editor HTML WYSIWYG'
+    description: 'Editor HTML WYSIWYG online e completo, que gera o código-fonte do conteúdo instantaneamente.'
+    bold: 'Negrito'
+    italic: 'Itálico'
+    strike: 'Tachado'
+    inlineCode: 'Código em linha'
+    heading1: 'Título 1'
+    heading2: 'Título 2'
+    heading3: 'Título 3'
+    heading4: 'Título 4'
+    bulletList: 'Lista com marcadores'
+    orderedList: 'Lista numerada'
+    codeBlock: 'Bloco de código'
+    blockquote: 'Citação'
+    hardBreak: 'Quebra de linha'
+    clearFormat: 'Limpar formatação'
+    undo: 'Desfazer'
+    redo: 'Refazer'
+
+  yaml-to-toml:
+    title: 'YAML para TOML'
+    description: 'Analise e converta YAML para TOML.'
+    inputLabel: 'Seu YAML'
+    inputPlaceholder: 'Cole seu YAML aqui...'
+    outputLabel: 'TOML do seu YAML'
+
+  mac-address-generator:
+    title: 'Gerador de endereço MAC'
+    description: 'Informe a quantidade e o prefixo. Os endereços MAC serão gerados na caixa escolhida (maiúsculas ou minúsculas)'
+    quantity: 'Quantidade:'
+    prefix: 'Prefixo do endereço MAC:'
+    prefixPlaceholder: 'Defina um prefixo, ex.: 64:16:7F'
+    case: 'Caixa:'
+    uppercase: 'Maiúsculas'
+    lowercase: 'Minúsculas'
+    separator: 'Separador:'
+    separatorNone: 'Nenhum'
+    refresh: 'Atualizar'
+    copy: 'Copiar'
+    copied: 'Endereços MAC copiados para a área de transferência'
+
+  json-diff:
+    title: 'Diff de JSON'
+    description: 'Compare dois objetos JSON e veja as diferenças entre eles.'
+    invalidJson: 'Formato JSON inválido'
+    firstJson:
+      label: 'Seu primeiro JSON'
+      placeholder: 'Cole seu primeiro JSON aqui...'
+    compareJson:
+      label: 'Seu JSON para comparar'
+      placeholder: 'Cole seu JSON para comparar aqui...'
+    onlyShowDifferences: 'Mostrar apenas as diferenças'
+    jsonAreTheSame: 'Os JSONs fornecidos são iguais'
+
+  jwt-parser:
+    title: 'Analisador de JWT'
+    description: 'Analise e decodifique seu JSON Web Token (JWT) e exiba seu conteúdo.'
+    sections:
+      header: 'Cabeçalho'
+      payload: 'Payload'
+    validation:
+      invalid: 'JWT inválido'
+    jwtLabel: 'JWT a decodificar'
+    jwtPlaceholder: 'Coloque seu token aqui...'
+
+  date-converter:
+    title: 'Conversor de data e hora'
+    description: 'Converta data e hora entre os vários formatos'
+    formats:
+      jsLocale: 'String de data local JS'
+      iso8601: 'ISO 8601'
+      iso9075: 'ISO 9075'
+      rfc3339: 'RFC 3339'
+      rfc7231: 'RFC 7231'
+      unixTimestamp: 'Timestamp Unix'
+      timestamp: 'Timestamp'
+      utc: 'Formato UTC'
+      mongoObjectId: 'Mongo ObjectID'
+      excel: 'Data/hora do Excel'
+    invalidDate: 'Esta data é inválida para este formato'
+    inputPlaceholder: 'Coloque sua string de data aqui...'
+    invalidDatePlaceholder: 'Data inválida...'
+
+  phone-parser-and-formatter:
+    title: 'Analisador e formatador de telefone'
+    description: 'Analise, valide e formate números de telefone. Obtenha informações sobre o número, como o código do país, o tipo etc.'
+    validation:
+      invalid: 'Número de telefone inválido'
+    countryCodeLabel: 'Código de país padrão:'
+    phonePlaceholder: 'Digite um número de telefone'
+    phoneLabel: 'Número de telefone:'
+    unknown: 'Desconhecido'
+
+  ipv4-subnet-calculator:
+    title: 'Calculadora de sub-rede IPv4'
+    description: 'Analise seus blocos CIDR IPv4 e obtenha todas as informações necessárias sobre sua sub-rede.'
+    cannotParse: 'Não foi possível analisar este endereço, verifique o formato'
+    sections:
+      netmask: 'Máscara de rede'
+      networkAddress: 'Endereço de rede'
+      networkMask: 'Máscara de rede'
+      networkMaskBinary: 'Máscara de rede em binário'
+      cidrNotation: 'Notação CIDR'
+      wildcardMask: 'Máscara curinga'
+      networkSize: 'Tamanho da rede'
+      firstAddress: 'Primeiro endereço'
+      lastAddress: 'Último endereço'
+      broadcastAddress: 'Endereço de broadcast'
+      ipClass: 'Classe do IP'
+    noBroadcast: 'Sem endereço de broadcast com esta máscara'
+    unknownClass: 'Tipo de classe desconhecido'
+    inputLabel: 'Um endereço IPv4 com ou sem máscara'
+    inputPlaceholder: 'O endereço IPv4...'
+    previousBlock: 'Bloco anterior'
+    nextBlock: 'Próximo bloco'
+
+  og-meta-generator:
+    title: 'Gerador de meta tags Open Graph'
+    description: 'Gere meta tags HTML Open Graph e de redes sociais para o seu site.'
+    metaTagsLabel: 'Suas meta tags'
+
+  ipv6-ula-generator:
+    title: 'Gerador de ULA IPv6'
+    description: 'Gere seus próprios endereços IP locais e não roteáveis para sua rede, conforme a RFC4193.'
+    alert:
+      title: 'Informação'
+      text: 'Esta ferramenta usa o primeiro método sugerido pela IETF, usando o timestamp atual mais o endereço MAC, com hash SHA1, e os 40 bits inferiores para gerar sua ULA aleatória.'
+    result:
+      ula: 'ULA IPv6:'
+      firstBlock: 'Primeiro bloco roteável:'
+      lastBlock: 'Último bloco roteável:'
+    macAddress:
+      placeholder: 'Digite um endereço MAC'
+      label: 'Endereço MAC:'
+
+  hash-text:
+    title: 'Hash de texto'
+    description: 'Gere o hash de um texto usando a função que precisar: MD5, SHA1, SHA256, SHA224, SHA512, SHA384, SHA3 ou RIPEMD160'
+    textLabel: 'Seu texto para gerar o hash:'
+    textPlaceholder: 'Sua string para gerar o hash...'
+    digestEncoding: 'Codificação do digest'
+    encoding:
+      binary: 'Binário (base 2)'
+      hexadecimal: 'Hexadecimal (base 16)'
+      base64: 'Base64 (base 64)'
+      base64url: 'Base64url (base 64 com caracteres seguros para URL)'
+
+  file-hash:
+    title: 'Hash / checksum de arquivo'
+    description: 'Calcule os checksums MD5, SHA-1, SHA-256 e SHA-512 de um arquivo, inteiramente no seu navegador, e verifique-o com um hash esperado.'
+    dragAndDrop: 'Arraste e solte um arquivo aqui ou clique para selecionar um arquivo'
+    localOnly: 'Seu arquivo nunca sai do seu dispositivo — o hash é calculado localmente no navegador, sem enviar nada a nenhum servidor.'
+    hashing: 'Calculando hash…'
+    compareTitle: 'Verificar com um checksum'
+    compareHint: 'Cole o checksum publicado junto com o seu download para confirmar que o arquivo chegou íntegro — não é preciso escolher o algoritmo, a ferramenta detecta qual corresponde.'
+    comparePlaceholder: 'Cole um hash esperado para compará-lo com o arquivo…'
+    matches: '✓ Corresponde ao checksum {algo} do arquivo'
+    noMatch: '✗ Nenhum algoritmo corresponde a este hash'
+
+  json-to-toml:
+    title: 'JSON para TOML'
+    description: 'Analise e converta JSON para TOML.'
+    inputLabel: 'Seu JSON'
+    inputPlaceholder: 'Cole seu JSON aqui...'
+    outputLabel: 'TOML do seu JSON'
+
+  device-information:
+    title: 'Informações do dispositivo'
+    description: 'Obtenha informações sobre o seu dispositivo atual (tamanho da tela, pixel ratio, user agent, ...)'
+    sections:
+      screen: 'Tela'
+      device: 'Dispositivo'
+    screen:
+      size: 'Tamanho da tela'
+      orientation: 'Orientação'
+      orientationAngle: 'Ângulo de orientação'
+      colorDepth: 'Profundidade de cor'
+      pixelRatio: 'Pixel ratio'
+      windowSize: 'Tamanho da janela'
+    device:
+      browserVendor: 'Fabricante do navegador'
+      languages: 'Idiomas'
+      platform: 'Plataforma'
+      userAgent: 'User agent'
+    unknownValue: 'desconhecido'
+
+  pdf-signature-checker:
+    title: 'Verificador de assinatura de PDF'
+    description: 'Verifique as assinaturas de um arquivo PDF. Um PDF assinado contém uma ou mais assinaturas que podem ser usadas para determinar se o conteúdo do arquivo foi alterado desde que foi assinado.'
+    dragDrop: 'Arraste e solte um arquivo PDF aqui ou clique para selecionar um arquivo'
+    noSignatures: 'Nenhuma assinatura encontrada no arquivo fornecido.'
+    signatureCertificates: 'Certificados da assinatura {number}:'
+    status:
+      verified: 'A assinatura foi verificada e o arquivo não foi alterado desde que foi assinado.'
+      integrity: 'O arquivo foi alterado após ser assinado, ou a assinatura não corresponde a ele.'
+      authenticity: 'Não foi possível vincular o certificado de assinatura a uma autoridade confiável.'
+      expired: 'Um certificado desta assinatura expirou.'
+      unverified: 'Não foi possível verificar a assinatura.'
+    details:
+      validityPeriod: 'Período de validade'
+      issuedBy: 'Emitido por'
+      issuedTo: 'Emitido para'
+      pemCertificate: 'Certificado PEM'
+      certificateName: 'Certificado {number}'
+      notBefore: 'Válido a partir de'
+      notAfter: 'Válido até'
+      commonName: 'Nome comum'
+      organizationName: 'Nome da organização'
+      countryName: 'Nome do país'
+      localityName: 'Nome da localidade'
+      organizationalUnitName: 'Nome da unidade organizacional'
+      stateOrProvinceName: 'Nome do estado ou província'
+      viewPemCert: 'Ver certificado PEM'
+
+  json-minify:
+    title: 'Minificar JSON'
+    description: 'Minifique e comprima seu JSON removendo espaços em branco desnecessários.'
+    inputLabel: 'Seu JSON bruto'
+    inputPlaceholder: 'Cole seu JSON bruto aqui...'
+    outputLabel: 'Versão minificada do seu JSON'
+
+  jsonpath-query:
+    title: 'Consulta JSONPath'
+    description: 'Consulte e extraia dados de um documento JSON usando expressões JSONPath.'
+    inputLabel: 'Seu JSON'
+    inputPlaceholder: 'Cole seu JSON aqui...'
+    queryLabel: 'Expressão JSONPath'
+    queryPlaceholder: 'ex.: $.store.books[*].title'
+    resultLabel: 'Resultado'
+    invalidJson: 'O JSON fornecido não é válido.'
+
+  ulid-generator:
+    title: 'Gerador de ULID'
+    description: 'Gere Universally Unique Lexicographically Sortable Identifiers (ULID) aleatórios.'
+    quantity: 'Quantidade:'
+    format: 'Formato: '
+    formats:
+      raw: 'Bruto'
+      json: 'JSON'
+    refresh: 'Atualizar'
+    copy: 'Copiar'
+    copied: 'ULIDs copiados para a área de transferência'
+
+  string-obfuscator:
+    title: 'Ofuscador de strings'
+    description: 'Ofusque uma string (como um segredo, um IBAN ou um token) para torná-la compartilhável e identificável sem revelar seu conteúdo.'
+    inputPlaceholder: 'Digite a string a ofuscar'
+    inputLabel: 'String a ofuscar:'
+    keepFirst: 'Manter os primeiros:'
+    keepLast: 'Manter os últimos:'
+    keepSpaces: 'Manter espaços:'
+
+  base-converter:
+    title: 'Conversor de base numérica'
+    description: 'Converta um número entre diferentes bases (decimal, hexadecimal, binário, octal, base64, ...)'
+    inputNumber: 'Número de entrada'
+    inputNumberPlaceholder: 'Coloque seu número aqui (ex.: 42)'
+    inputBase: 'Base de entrada'
+    inputBasePlaceholder: 'Coloque sua base de entrada aqui (ex.: 10)'
+    binary: 'Binário (2)'
+    binaryPlaceholder: 'A versão binária aparecerá aqui...'
+    octal: 'Octal (8)'
+    octalPlaceholder: 'A versão octal aparecerá aqui...'
+    decimal: 'Decimal (10)'
+    decimalPlaceholder: 'A versão decimal aparecerá aqui...'
+    hexadecimal: 'Hexadecimal (16)'
+    hexadecimalPlaceholder: 'A versão hexadecimal aparecerá aqui...'
+    base64: 'Base64 (64)'
+    base64Placeholder: 'A versão Base64 aparecerá aqui...'
+    custom: 'Personalizada:'
+    customPlaceholder: 'A base {base} aparecerá aqui...'
+
+  yaml-to-json-converter:
+    title: 'Conversor de YAML para JSON'
+    description: 'Converta YAML para JSON de forma simples com este conversor online em tempo real.'
+    inputLabel: 'Seu YAML'
+    inputPlaceholder: 'Cole seu YAML aqui...'
+    outputLabel: 'JSON do seu YAML'
+
+  uuid-generator:
+    title: 'Gerador de UUIDs'
+    description: 'Um Universally Unique Identifier (UUID) é um número de 128 bits usado para identificar informações em sistemas computacionais. O número de UUIDs possíveis é 16^32, ou seja, 2^128, cerca de 3,4x10^38 (o que é muito!).'
+    version: 'Versão do UUID'
+    quantity: 'Quantidade'
+    quantityPlaceholder: 'Quantidade de UUIDs'
+    namespace: 'Namespace'
+    namespacePlaceholder: 'Namespace'
+    name: 'Nome'
+    namePlaceholder: 'Nome'
+    invalidUuid: 'UUID inválido'
+    resultPlaceholder: 'Seus UUIDs'
+    copied: 'UUIDs copiados para a área de transferência'
+    button:
+      copy: 'Copiar'
+      refresh: 'Atualizar'
+
+  ipv4-address-converter:
+    title: 'Conversor de endereço IPv4'
+    description: 'Converta um endereço IP para decimal, binário, hexadecimal ou até mesmo para uma representação IPv6.'
+    labels:
+      decimal: 'Decimal: '
+      hexadecimal: 'Hexadecimal: '
+      binary: 'Binário: '
+      ipv6: 'IPv6: '
+      ipv6Short: 'IPv6 (curto): '
+    validation:
+      invalid: 'Endereço IPv4 inválido'
+    addressLabel: 'O endereço IPv4:'
+    addressPlaceholder: 'O endereço IPv4...'
+    correctPlaceholder: 'Informe um endereço IPv4 válido'
+
+  text-statistics:
+    title: 'Estatísticas de texto'
+    description: 'Obtenha informações sobre um texto: número de caracteres, número de palavras, tamanho em bytes, ...'
+    placeholder: 'Seu texto...'
+    characterCount: 'Número de caracteres'
+    wordCount: 'Número de palavras'
+    lineCount: 'Número de linhas'
+    byteSize: 'Tamanho em bytes'
+
+  text-to-nato-alphabet:
+    title: 'Texto para alfabeto OTAN'
+    description: 'Transforme texto no alfabeto fonético da OTAN para transmissão oral.'
+    copied: 'String no alfabeto OTAN copiada.'
+    inputLabel: 'Seu texto para converter para o alfabeto fonético da OTAN'
+    inputPlaceholder: 'Coloque seu texto aqui...'
+    outputLabel: 'Seu texto no alfabeto fonético da OTAN'
+    copyButton: 'Copiar string OTAN'
+
+  basic-auth-generator:
+    title: 'Gerador de basic auth'
+    description: 'Gere um cabeçalho basic auth em base64 a partir de um usuário e senha.'
+    username: 'Usuário'
+    usernamePlaceholder: 'Seu usuário...'
+    password: 'Senha'
+    passwordPlaceholder: 'Sua senha...'
+    header: 'Cabeçalho Authorization:'
+    copyHeader: 'Copiar cabeçalho'
+    copied: 'Cabeçalho copiado para a área de transferência'
+
+  text-to-unicode:
+    title: 'Texto para Unicode'
+    description: 'Analise e converta texto para unicode e vice-versa'
+    textToUnicodeTitle: 'Texto para Unicode'
+    textInputPlaceholder: 'ex.: ''Hello Avengers'''
+    textInputLabel: 'Digite o texto a converter para unicode'
+    unicodeOutputLabel: 'Unicode do seu texto'
+    unicodeOutputPlaceholder: 'A representação unicode do seu texto aparecerá aqui'
+    copyUnicode: 'Copiar unicode para a área de transferência'
+    unicodeToTextTitle: 'Unicode para texto'
+    unicodeInputPlaceholder: 'Unicode de entrada'
+    unicodeInputLabel: 'Digite o unicode a converter para texto'
+    textOutputLabel: 'Texto do seu Unicode'
+    textOutputPlaceholder: 'A representação em texto do seu unicode aparecerá aqui'
+    copyText: 'Copiar texto para a área de transferência'
+
+  ipv4-range-expander:
+    title: 'Expansor de intervalo IPv4'
+    description: 'Dados um endereço IPv4 inicial e um final, esta ferramenta calcula uma sub-rede IPv4 válida com sua notação CIDR.'
+    startAddress: 'Endereço inicial'
+    endAddress: 'Endereço final'
+    addressesInRange: 'Endereços no intervalo'
+    cidr: 'CIDR'
+    invalidIpv4: 'Endereço IPv4 inválido'
+    startAddressPlaceholder: 'Endereço IPv4 inicial...'
+    endAddressPlaceholder: 'Endereço IPv4 final...'
+    oldValue: 'valor antigo'
+    newValue: 'valor novo'
+    invalidCombinationTitle: 'Combinação inválida de endereços IPv4 inicial e final'
+    invalidCombinationText: 'O endereço IPv4 final é menor que o inicial. Isso não é válido e nenhum resultado pôde ser calculado. Na maioria dos casos, a solução é trocar o endereço inicial e o final.'
+    switchStartEnd: 'Trocar endereços IPv4 inicial e final'
+
+  text-diff:
+    title: 'Diff de texto'
+    description: 'Compare dois textos ou trechos de código e veja as diferenças entre eles, com realce de sintaxe para JSON, XML, YAML e mais.'
+    language: 'Linguagem'
+
+  otp-generator:
+    title: 'Gerador de código OTP'
+    description: 'Gere e valide OTPs baseados em tempo (senhas de uso único) para autenticação multifator.'
+    secretValidationBase32: 'O segredo deve ser uma string base32'
+    secretValidationRequired: 'Informe um segredo'
+    secretLabel: 'Segredo'
+    secretPlaceholder: 'Cole seu segredo TOTP...'
+    generateTooltip: 'Gerar um novo segredo aleatório'
+    nextIn: 'Próximo em {seconds}s'
+    openKeyUri: 'Abrir Key URI em nova aba'
+    secretHexLabel: 'Segredo em hexadecimal'
+    secretHexPlaceholder: 'O segredo em hex será exibido aqui'
+    epochLabel: 'Epoch'
+    epochPlaceholder: 'O epoch em segundos será exibido aqui'
+    iteration: 'Iteração'
+    countLabel: 'Contagem:'
+    countPlaceholder: 'A contagem de iterações será exibida aqui'
+    paddedHexLabel: 'Hex com padding:'
+    paddedHexPlaceholder: 'A contagem de iterações em hex será exibida aqui'
+    previous: 'Anterior'
+    currentOtp: 'OTP atual'
+    next: 'Próximo'
+    copied: 'Copiado!'
+    copyPrevious: 'Copiar OTP anterior'
+    copyCurrent: 'Copiar OTP atual'
+    copyNext: 'Copiar próximo OTP'
+
+  url-encoder:
+    title: 'Codificar/decodificar strings em formato URL'
+    description: 'Codifique texto no formato URL-encoded (também conhecido como "percent-encoded") ou decodifique a partir dele.'
+    encode:
+      title: 'Codificar'
+      inputLabel: 'Sua string:'
+      inputPlaceholder: 'A string a codificar'
+      outputLabel: 'Sua string codificada:'
+      outputPlaceholder: 'Sua string codificada'
+    decode:
+      title: 'Decodificar'
+      inputLabel: 'Sua string codificada:'
+      inputPlaceholder: 'A string a decodificar'
+      outputLabel: 'Sua string decodificada:'
+      outputPlaceholder: 'Sua string decodificada'
+    parseError: 'Não foi possível analisar esta string'
+    button:
+      copy: 'Copiar'
+    encodedCopied: 'String codificada copiada para a área de transferência'
+    decodedCopied: 'String decodificada copiada para a área de transferência'
+
+  text-to-binary:
+    title: 'Texto para binário ASCII'
+    description: 'Converta texto para sua representação binária ASCII e vice-versa.'
+    textToBinaryTitle: 'Texto para binário ASCII'
+    textInputLabel: 'Digite o texto a converter para binário'
+    binaryOutputLabel: 'Binário do seu texto'
+    binaryOutputPlaceholder: 'A representação binária do seu texto aparecerá aqui'
+    copyBinary: 'Copiar binário para a área de transferência'
+    binaryToTextTitle: 'Binário ASCII para texto'
+    binaryInputLabel: 'Digite o binário a converter para texto'
+    validationMessage: 'O binário deve ser uma string binária ASCII válida com múltiplos de 8 bits'
+    textOutputLabel: 'Texto do seu binário'
+    textOutputPlaceholder: 'A representação em texto do seu binário aparecerá aqui'
+    copyText: 'Copiar texto para a área de transferência'
+
+  jwt-generator:
+    title: 'Gerador de JWT'
+    description: 'Assine e gere um JSON Web Token (JWT) a partir de um payload e de uma chave - HS256/384/512, RS, PS, ES e EdDSA. Roda inteiramente no seu navegador; a chave nunca sai do seu dispositivo.'
+    options: 'Opções'
+    algorithm: 'Algoritmo'
+    secret: 'Segredo'
+    secretPlaceholder: 'Seu segredo HMAC'
+    privateKey: 'Chave privada (PKCS#8, PEM)'
+    payload: 'Payload'
+    payloadPlaceholder: 'O payload do JWT como objeto JSON'
+    token: 'Token'
+    tokenPlaceholder: 'O JWT assinado aparecerá aqui'
+    copyToken: 'Copiar token'
+    tokenCopied: 'Token copiado para a área de transferência'
+
+  color-contrast-checker:
+    title: 'Verificador de contraste de cores'
+    description: 'Verifique a taxa de contraste WCAG entre a cor do texto e a cor de fundo e veja quais níveis de acessibilidade (AA / AAA) ela atinge.'
+    normalText: 'Texto normal'
+    largeText: 'Texto grande'
+    sections:
+      colors: 'Cores'
+      preview: 'Pré-visualização'
+      contrastRatio: 'Taxa de contraste'
+    textColorLabel: 'Cor do texto'
+    backgroundColorLabel: 'Cor de fundo'
+    invalidColors: 'Informe duas cores CSS válidas.'
+    previewLarge: 'Texto grande — a raposa marrom ágil'
+    previewNormal: 'Texto normal — a rápida raposa marrom salta sobre o cão preguiçoso.'
+    ratioDescription: 'Taxa de contraste WCAG 2.1 (1:1 a 21:1)'
+    table:
+      content: 'Conteúdo'
+      aa: 'AA'
+      aaa: 'AAA'
+    pass: 'Aprovado'
+    fail: 'Reprovado'
+    largeTextNote: 'Texto grande é 18pt (24px) ou 14pt (18.66px) em negrito ou maior.'
+
+  data-storage-converter:
+    title: 'Conversor de armazenamento de dados'
+    description: 'Converta tamanhos de armazenamento digital entre bits, bytes e seus múltiplos decimais (kB, MB, GB…) e binários (KiB, MiB, GiB…).'
+    valueToConvert: 'Valor a converter'
+    from: 'De'
+    to: 'Para'
+    result: 'Resultado'
+
+  css-unit-converter:
+    title: 'Conversor de unidades CSS'
+    description: 'Converta entre unidades CSS: px, rem, em, %, pt, pc, in, cm e mm, usando um tamanho de fonte base configurável para as unidades relativas à fonte.'
+    valueToConvert: 'Valor a converter'
+    from: 'De'
+    to: 'Para'
+    swap: 'Inverter unidades'
+    baseFontSize: 'Tamanho de fonte base (px)'
+    result: 'Resultado'
+
+  text-line-tools:
+    title: 'Ferramentas de linhas de texto'
+    description: 'Ordene, remova duplicatas, inverta, embaralhe, numere, apare e filtre as linhas de um bloco de texto.'
+    sort:
+      none: 'Sem ordenação'
+      asc: 'Crescente (A→Z)'
+      desc: 'Decrescente (Z→A)'
+      shuffle: 'Embaralhar'
+      label: 'Ordenar'
+    copied: 'Resultado copiado para a área de transferência'
+    input:
+      label: 'Seu texto'
+      placeholder: 'Cole suas linhas de texto aqui...'
+    operations:
+      title: 'Operações'
+      trim: 'Aparar cada linha'
+      removeEmpty: 'Remover linhas vazias'
+      unique: 'Remover duplicatas'
+      reverse: 'Inverter a ordem'
+      number: 'Numerar linhas'
+    output:
+      label: 'Resultado'
+      placeholder: 'As linhas transformadas aparecerão aqui...'
+    button:
+      copy: 'Copiar resultado'
+
+  json-to-typescript:
+    title: 'JSON para TypeScript'
+    description: 'Gere interfaces TypeScript a partir de um objeto ou array JSON, com os tipos aninhados extraídos automaticamente.'
+    inputLabel: 'Seu JSON'
+    inputPlaceholder: 'Cole seu JSON aqui...'
+    outputLabel: 'Interfaces TypeScript'
+
+  csv-to-json:
+    title: 'CSV para JSON'
+    description: 'Converta CSV (vírgula, ponto e vírgula ou qualquer delimitador) para JSON, tratando corretamente campos entre aspas, aspas escapadas e quebras de linha embutidas.'
+    inputLabel: 'Seu CSV'
+    inputPlaceholder: 'Cole seu CSV aqui...'
+    outputLabel: 'JSON do seu CSV'
+    delimiter: 'Delimitador'
+    delimiterPlaceholder: ','
+    header: 'A primeira linha é um cabeçalho'
+
+  duration-converter:
+    title: 'Conversor de duração'
+    description: 'Converta uma duração entre nanossegundos, microssegundos, milissegundos, segundos, minutos, horas, dias e semanas, com um detalhamento legível.'
+    durationLabel: 'Duração a converter'
+    fromLabel: 'De'
+    toLabel: 'Para'
+    resultLabel: 'Resultado'
+    humanReadableLabel: 'Legível'
+
+  html-to-markdown:
+    title: 'HTML para Markdown'
+    description: 'Converta HTML em Markdown limpo, com títulos, links, listas, ênfase e blocos de código delimitados.'
+    inputLabel: 'Seu HTML'
+    inputPlaceholder: 'Cole seu HTML aqui...'
+    outputLabel: 'Markdown do seu HTML'
+
+  string-escape:
+    title: 'Escapar / desfazer escape de string'
+    description: 'Escape ou desfaça o escape de uma string usando sequências com barra invertida (\n, \t, \", \uXXXX…), como em JSON, JavaScript e muitas linguagens de programação.'
+    escape: 'Escapar'
+    unescape: 'Desfazer escape'
+    stringToEscape: 'String a escapar'
+    stringToUnescape: 'String a desfazer o escape'
+    escapePlaceholder: "Digite uma string bruta, ex.: uma quebra\nde linha..."
+    unescapePlaceholder: 'Digite uma string escapada, ex.: uma quebra\nde linha...'
+    result: 'Resultado'
+    resultPlaceholder: 'O resultado aparecerá aqui...'
+    copyResult: 'Copiar resultado'
+    copied: 'Resultado copiado para a área de transferência'
+
+  number-to-words:
+    title: 'Número por extenso'
+    description: 'Escreva um número por extenso em inglês (ex.: 1234 vira "one thousand two hundred thirty-four"), com suporte a negativos e decimais.'
+    copied: 'Palavras copiadas para a área de transferência'
+    numberLabel: 'Número'
+    numberPlaceholder: 'Digite um número, ex.: 1234.56'
+    inWords: 'Por extenso'
+    copyWords: 'Copiar palavras'
+
+  unicode-inspector:
+    title: 'Inspetor de Unicode'
+    description: 'Inspecione uma string caractere por caractere: code point Unicode, valor decimal, entidade HTML e sequências de bytes UTF-8 / UTF-16.'
+    inputLabel: 'Texto a inspecionar'
+    inputPlaceholder: 'Digite ou cole um texto para inspecionar seus caracteres...'
+    table:
+      char: 'Caractere'
+      unicode: 'Unicode'
+      decimal: 'Decimal'
+      html: 'HTML'
+      utf8: 'UTF-8'
+      utf16: 'UTF-16'
+      name: 'Nome'
+    characterCount: '{n} caractere | {n} caracteres'
+
+  markdown-toc-generator:
+    title: 'Gerador de sumário Markdown'
+    description: 'Gere um sumário aninhado com links de âncora no estilo do GitHub a partir dos títulos de um documento Markdown.'
+    bulletDash: 'Traço (-)'
+    bulletAsterisk: 'Asterisco (*)'
+    bulletOrdered: 'Numerada (1.)'
+    levelOption: 'H1–H{n}'
+    copied: 'Sumário copiado para a área de transferência'
+    markdownLabel: 'Seu Markdown'
+    markdownPlaceholder: 'Cole seu Markdown aqui...'
+    listStyleLabel: 'Estilo da lista'
+    includeUpToLabel: 'Incluir até'
+    tocLabel: 'Sumário'
+    tocPlaceholder: 'O sumário gerado aparecerá aqui...'
+    copyButton: 'Copiar sumário'
+
+  json-sort-keys:
+    title: 'Ordenar chaves JSON'
+    description: 'Ordene recursivamente as chaves de um objeto JSON para produzir uma saída canônica e fácil de comparar (a ordem dos arrays é preservada).'
+    inputLabel: 'Seu JSON'
+    inputPlaceholder: 'Cole seu JSON aqui...'
+    outputLabel: 'JSON com chaves ordenadas'
+    keyOrder: 'Ordem das chaves'
+    ascending: 'Crescente (A→Z)'
+    descending: 'Decrescente (Z→A)'
+
+  ascii-text-drawer:
+    title: 'Gerador de texto em arte ASCII'
+    description: 'Crie texto em arte ASCII com várias fontes e estilos.'
+    textLabel: 'Seu texto:'
+    textPlaceholder: 'Seu texto para desenhar'
+    fontLabel: 'Fonte:'
+    fontPlaceholder: 'Selecione a fonte a usar'
+    widthLabel: 'Largura:'
+    widthPlaceholder: 'Largura do texto'
+    loadingFont: 'Carregando fonte...'
+    errorMessage: 'As configurações atuais resultaram em erro.'
+    outputLabel: 'Texto em arte ASCII:'
+
+  email-normalizer:
+    title: 'Normalizador de e-mails'
+    description: 'Normalize endereços de e-mail para um formato padrão e facilite a comparação. Útil para remover duplicatas e limpar dados.'
+    rawLabel: 'E-mails brutos a normalizar:'
+    rawPlaceholder: 'Coloque seus e-mails aqui (um por linha)...'
+    normalizedLabel: 'E-mails normalizados:'
+    normalizedPlaceholder: 'Os e-mails normalizados aparecerão aqui...'
+    clear: 'Limpar e-mails'
+    copyButton: 'Copiar e-mails normalizados'
+    copied: 'E-mails normalizados copiados para a área de transferência'
+
+  json-to-xml:
+    title: 'JSON para XML'
+    description: 'Converta JSON para XML'
+    inputLabel: 'Seu conteúdo JSON'
+    inputPlaceholder: 'Cole seu conteúdo JSON aqui...'
+    outputLabel: 'XML convertido'
+
+  markdown-to-html:
+    title: 'Markdown para HTML'
+    description: 'Converta Markdown para HTML e permita imprimir (como PDF)'
+    input:
+      placeholder: 'Seu conteúdo Markdown...'
+      label: 'Seu Markdown a converter:'
+    output:
+      label: 'HTML de saída:'
+    button:
+      print: 'Imprimir como PDF'
+
+  markdown-editor:
+    title: 'Editor de Markdown'
+    description: 'Escreva Markdown e veja o HTML renderizado em tempo real, lado a lado.'
+    input:
+      label: 'Markdown:'
+      placeholder: 'Digite seu Markdown aqui...'
+    output:
+      label: 'Pré-visualização:'
+
+  ocr-image-to-text:
+    title: 'Imagem para texto (OCR)'
+    description: 'Extraia texto de imagens e PDFs (fotos, capturas de tela, digitalizações) com o Tesseract OCR, em mais de 30 idiomas, em lote. Roda inteiramente no seu navegador - os arquivos nunca são enviados.'
+    warning:
+      skipped: '{n} arquivo(s) não suportado(s) ignorado(s): {files}'
+      noFiles: 'Adicione pelo menos uma imagem ou PDF'
+      noLanguage: 'Selecione pelo menos um idioma'
+    status:
+      processing: 'Processando…'
+      noText: 'Nenhum texto detectado'
+      characters: '{n} caracteres'
+      error: 'Erro: {error}'
+      pdfReady: 'PDF · pronto'
+      ready: 'Pronto'
+    copied: 'Texto extraído copiado para a área de transferência'
+    progress:
+      loadingEngine: 'Carregando o motor de OCR…'
+      position: 'Arquivo {current}/{total} · {name}'
+      renderingPdf: '{position} · renderizando PDF…'
+      page: '{position} · página {current}/{total}'
+    info:
+      noTextDetected: 'Nenhum texto foi detectado'
+    error:
+      ocrFailed: 'Falha no OCR: {error}'
+    section:
+      files: 'Arquivos'
+      options: 'Opções'
+      extractedText: 'Texto extraído'
+    upload:
+      title: 'Arraste e solte imagens ou PDFs aqui ou clique para selecionar'
+    button:
+      clearAll: 'Limpar tudo'
+      extract: 'Extrair texto'
+      copy: 'Copiar texto'
+    languages:
+      label: 'Idiomas'
+      placeholder: 'Selecione um ou mais idiomas'
+    quality:
+      label: 'Qualidade'
+      best: 'Melhor'
+      fast: 'Rápida'
+      hint: 'Melhor é mais precisa, porém mais lenta, e baixa dados de idioma maiores.'
+    output:
+      placeholder: 'O texto extraído aparecerá aqui'
+
+  regex-memo:
+    title: 'Guia rápido de regex'
+    description: 'Guia rápido de Regex/expressões regulares em JavaScript'
+
+  recipe-builder:
+    title: 'Construtor de receitas'
+    description: 'Encadeie ferramentas para que a saída de uma vire a entrada da próxima. Compartilhe uma receita copiando o link dela.'
+    input: 'Entrada'
+    recipe: 'Receita'
+    output: 'Saída'
+    addStep: 'Adicionar etapa'
+    removeStep: 'Remover'
+    muteStep: 'Desativar'
+    enableStep: 'Ativar'
+    copyOutput: 'Copiar saída'
+    copyLink: 'Copiar link da receita'
+    outputCopied: 'Saída copiada para a área de transferência'
+    linkCopied: 'Link da receita copiado para a área de transferência'
+
+  regex-tester:
+    title: 'Testador de regex'
+    description: 'Teste suas expressões regulares com um texto de exemplo.'
+    invalidRegex: 'Regex inválida'
+    regexTitle: 'Regex'
+    regexToTest: 'Regex a testar:'
+    regexPlaceholder: 'Coloque a regex a testar'
+    cheatsheet: 'Ver o guia rápido de expressões regulares'
+    flags:
+      global: 'Busca global.'
+      globalTitle: 'Busca global'
+      ignoreCase: 'Busca sem diferenciar maiúsculas e minúsculas.'
+      ignoreCaseTitle: 'Busca sem diferenciar maiúsculas e minúsculas'
+      multiline: 'Multilinha'
+      multilineTitle: 'Permite que ^ e $ correspondam junto a caracteres de nova linha.'
+      singleline: 'Linha única'
+      singlelineTitle: 'Permite que . corresponda a caracteres de nova linha.'
+      unicode: 'Unicode'
+      unicodeTitle: 'Unicode; trata o padrão como uma sequência de code points Unicode.'
+      unicodeSets: 'Unicode Sets'
+      unicodeSetsTitle: 'Uma evolução do modo u com mais recursos Unicode.'
+    textToMatch: 'Texto a corresponder:'
+    textPlaceholder: 'Coloque o texto a corresponder'
+    matchesTitle: 'Correspondências'
+    table:
+      indexInText: 'Índice no texto'
+      value: 'Valor'
+      captures: 'Capturas'
+      groups: 'Grupos'
+    noMatch: 'Nenhuma correspondência'
+    sampleTitle: 'Texto de exemplo correspondente'
+    diagramTitle: 'Diagrama da regex'
+
+  safelink-decoder:
+    title: 'Decodificador de Safelink do Outlook'
+    description: 'Decodifique links SafeLink do Outlook'
+    input:
+      placeholder: 'Sua URL SafeLink do Outlook...'
+      label: 'Sua URL SafeLink do Outlook:'
+    output:
+      label: 'URL decodificada:'
+
+  xml-to-json:
+    title: 'XML para JSON'
+    description: 'Converta XML para JSON'
+    inputLabel: 'Seu conteúdo XML'
+    inputPlaceholder: 'Cole seu conteúdo XML aqui...'
+    outputLabel: 'JSON convertido'
