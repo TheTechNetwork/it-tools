@@ -1378,12 +1378,15 @@ tools:
 
   number-to-words:
     title: Número a palabras
-    description: 'Escribe un número con palabras en inglés (p. ej. 1234 se convierte en "one thousand two hundred thirty-four"), con soporte para negativos y decimales.'
+    description: 'Escribe un número con palabras en el idioma de la interfaz (p. ej. 1234 se convierte en "mil doscientos treinta y cuatro"), con soporte para negativos y decimales, cuyas cifras se leen una a una.'
     copied: Palabras copiadas al portapapeles
     numberLabel: Número
     numberPlaceholder: 'Introduce un número, p. ej. 1234.56'
     inWords: En palabras
     copyWords: Copiar palabras
+    errors:
+      invalid: 'Introduce un número válido.'
+      tooLarge: 'El número es demasiado grande para convertirlo.'
 
   unicode-inspector:
     title: Inspector Unicode

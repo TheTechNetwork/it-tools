@@ -1284,13 +1284,16 @@ tools:
     copyResult: '复制结果'
     copied: '结果已复制到剪贴板'
   number-to-words:
-    title: '数字转英文单词'
-    description: '将数字拼写为英文单词（例如 1234 变为 "one thousand two hundred thirty-four"），支持负数和小数。'
-    copied: '单词已复制到剪贴板'
+    title: '数字转文字'
+    description: '按界面语言将数字写成文字（例如 1234 变为"一千二百三十四"），支持负数和小数，小数部分逐位读出。'
+    copied: '文字已复制到剪贴板'
     numberLabel: '数字'
     numberPlaceholder: '输入数字，例如 1234.56'
-    inWords: '英文单词'
-    copyWords: '复制单词'
+    inWords: '文字'
+    copyWords: '复制文字'
+    errors:
+      invalid: '请输入有效的数字。'
+      tooLarge: '数字太大，无法转换。'
   unicode-inspector:
     title: 'Unicode 检查器'
     description: '逐字符检查字符串：Unicode 码点、十进制值、HTML 实体以及 UTF-8 / UTF-16 字节序列。'

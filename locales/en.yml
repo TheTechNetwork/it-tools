@@ -1379,12 +1379,15 @@ tools:
 
   number-to-words:
     title: Number to words
-    description: 'Spell out a number in English words (e.g. 1234 becomes "one thousand two hundred thirty-four"), with support for negatives and decimals.'
+    description: 'Spell out a number in words in the app''s language (e.g. 1234 becomes "one thousand two hundred thirty-four" in English), with support for negatives and decimals, whose digits are read one by one.'
     copied: Words copied to the clipboard
     numberLabel: Number
     numberPlaceholder: Enter a number, e.g. 1234.56
     inWords: In words
     copyWords: Copy words
+    errors:
+      invalid: 'Please enter a valid number.'
+      tooLarge: 'Number is too large to convert.'
 
   unicode-inspector:
     title: Unicode inspector

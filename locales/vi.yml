@@ -1285,12 +1285,15 @@ tools:
     copied: 'Đã sao chép kết quả vào clipboard'
   number-to-words:
     title: 'Số thành chữ'
-    description: 'Viết một số thành chữ tiếng Anh (vd: 1234 thành "one thousand two hundred thirty-four"), hỗ trợ số âm và số thập phân.'
+    description: 'Viết một số thành chữ theo ngôn ngữ của giao diện (vd: 1234 thành "một nghìn hai trăm ba mươi bốn"), hỗ trợ số âm và số thập phân, các chữ số thập phân được đọc từng chữ số một.'
     copied: 'Đã sao chép chữ vào clipboard'
     numberLabel: 'Số'
     numberPlaceholder: 'Nhập một số, vd: 1234.56'
     inWords: 'Bằng chữ'
     copyWords: 'Sao chép chữ'
+    errors:
+      invalid: 'Vui lòng nhập một số hợp lệ.'
+      tooLarge: 'Số quá lớn để chuyển đổi.'
   unicode-inspector:
     title: 'Trình kiểm tra Unicode'
     description: 'Kiểm tra từng ký tự của chuỗi: code point Unicode, giá trị thập phân, thực thể HTML và chuỗi byte UTF-8 / UTF-16.'

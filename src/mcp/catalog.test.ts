@@ -133,6 +133,8 @@ const calls: [string, Record<string, unknown>, string | ((text: string) => void 
     expect(payload.find((claim: any) => claim.claim === 'name').value).toBe('John Doe');
   }],
   ['number_to_words', { number: '-1250.5' }, text => expect(text).toMatch(/^minus one thousand two hundred fifty point five$/i)],
+  ['number_to_words', { number: '-1280.5', language: 'fr' }, 'moins mille deux cent quatre-vingts virgule cinq'],
+  ['number_to_words', { number: '21000', language: 'zh' }, '两万一千'],
   ['number_to_roman', { number: 1994 }, 'MCMXCIV'],
   ['roman_to_number', { roman: 'MCMXCIV' }, '1994'],
   ['slugify', { text: 'Déjà Vu! Again' }, 'deja-vu-again'],
