@@ -912,10 +912,13 @@ Newly created goldens are committed straight back to the PR branch (only *new*,
 untracked files), with a `[skip ci]` message; disjoint per-browser subfolders +
 a fetch+rebase+retry push loop let the three legs commit concurrently. Same-repo
 PRs only auto-commit (a fork head branch isn't writable — its goldens are
-uploaded as an artifact instead). Needs `contents: write`. Because it's
-path-filtered to tool code, a change to *shared* UI (`src/ui`, `src/components`,
-global styles) does **not** trigger it — refresh broadly with the manual
-workflow after such a change.
+uploaded as an artifact instead). Needs `contents: write`. The spec also
+holds two app-shell snapshots (`app-shell-sidebar-light`/`-dark`: the sidebar's
+first category, on a selected tool), and a change to the sidebar's own files
+(`CollapsibleToolMenu.vue`, `MenuLayout.vue`, `base.layout.vue`, `themes.ts`)
+runs those. Other *shared* UI (`src/ui`, the rest of `src/components`, global
+styles) does **not** trigger it — refresh broadly with the manual workflow after
+such a change.
 
 #### 8b. **visual-regression-update.yml** - Visual Golden Refresh (manual bulk overwrite)
 

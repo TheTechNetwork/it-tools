@@ -52,7 +52,7 @@ const selectedBackground = computed(() =>
 </script>
 
 <template>
-  <div v-for="{ name, tools, isCollapsed } of renderedMenuOptions" :key="name">
+  <div v-for="{ name, tools, isCollapsed } of renderedMenuOptions" :key="name" class="menu-category">
     <div
       ml-6px
       mt-12px

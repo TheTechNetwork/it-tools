@@ -114,3 +114,28 @@ test.describe('Visual regression', () => {
     });
   }
 });
+
+// The app shell, which every page shares: the sidebar's first category (Crypto),
+// on its first tool so both the selected and the normal item states are in the
+// golden. Only the first category, so adding a tool elsewhere doesn't change it.
+// The frozen clock makes every tool's "new" badge show, deterministically.
+// Named `app-shell-*`: the goldens workflow runs these when the sidebar changes.
+test.describe('Visual regression - app shell', () => {
+  test.use({ serviceWorkers: 'block', viewport: { width: 1280, height: 900 } });
+
+  for (const colorScheme of ['light', 'dark'] as const) {
+    test(`app-shell-sidebar-${colorScheme}`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme });
+      await page.addInitScript(freezeRuntime);
+      await page.goto('/token-generator');
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+      });
+      await page.waitForTimeout(1000);
+
+      await expect(page.locator('.menu-category').first()).toHaveScreenshot(`app-shell-sidebar-${colorScheme}.png`, {
+        maxDiffPixelRatio: 0.05,
+      });
+    });
+  }
+});
