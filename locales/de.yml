@@ -1,18 +1,18 @@
-'404':
-  notFound: 404 Nicht gefunden
-  sorry: Entschuldigung, diese Seite scheint nicht zu existieren
-  maybe: >-
-    Vielleicht macht der Cache etwas Seltsames. Mit einem erzwungenen Neuladen
-    versuchen?
-  backHome: Zurück zur Startseite
+pwa:
+  newContent: Eine neue Version ist verfügbar.
+  reload: Neu laden
+  dismiss: Schließen
+  offlineReady: App ist bereit für die Offline-Nutzung.
 home:
   categories:
     newestTools: Neueste Tools
     favoriteTools: Deine Lieblingstools
     allTools: Alle Tools
-    favoritesDndToolTip: 'Ziehen und Ablegen, um Favoriten neu zu ordnen'
+    favoritesDndToolTip: Ziehen und Ablegen, um Favoriten neu zu ordnen
   subtitle: Praktische Tools für Entwickler
   toggleMenu: Menü umschalten
+  skipToContent: Zum Inhalt springen
+  toolsNavigation: Tool-Navigation
   home: Startseite
   uiLib: UI-Bibliothek
   support: Unterstütze die Entwicklung von IT-Tools
@@ -35,43 +35,33 @@ home:
     lightMode: Hellmodus
     mode: Wechseln zwischen dunklem/hellem Modus
 about:
+  aiAgents:
+    title: KI-Agenten
+    toggle: KI-Agenten in diesem Browser diese Tools nutzen lassen
+    description: Wenn diese Option aktiv ist, kann ein in deinen Browser integrierter KI-Agent die Tools auf dieser Seite über WebMCP finden und ausführen. Die Tools laufen in diesem Tab, daher wird nichts, was du ihnen übergibst, an einen Server gesendet. Die Option ist standardmäßig aktiv; schalte sie hier aus, wenn du möchtest. Die Einstellung wird nur in diesem Browser gespeichert.
+    unsupported: Dein Browser unterstützt WebMCP noch nicht, daher hat diese Einstellung hier keine Wirkung.
+    local: Du kannst die Tools auch mit dem lokalen MCP-Server aus einer KI-App auf deinem eigenen Computer ausführen. Er ist standardmäßig weder installiert noch aktiviert; wie du ihn baust, steht in docs/mcp.md im Quell-Repository.
   content: >
     # Über IT-Tools
 
-    Diese wunderbare Website, erstellt mit ❤ von [Corentin
-    Thomasset](https://corentin.tech?utm_source=it-tools&utm_medium=about), sammelt nützliche Tools für
-    Entwickler und Menschen, die in der IT arbeiten. Wenn du sie nützlich
-    findest, teile sie gerne mit Personen, von denen du denkst, dass sie sie
-    ebenfalls nützlich finden könnten, und vergiss nicht, sie in deiner
-    Lesezeichenleiste zu speichern!
+    Diese wunderbare Website, erstellt mit ❤ von [Corentin Thomasset](https://corentin.tech?utm_source=it-tools&utm_medium=about), sammelt nützliche Tools für Entwickler und Menschen, die in der IT arbeiten. Wenn du sie nützlich findest, teile sie gerne mit Personen, von denen du denkst, dass sie sie ebenfalls nützlich finden könnten, und vergiss nicht, sie in deiner Lesezeichenleiste zu speichern!
 
-    IT-Tools ist Open Source (unter der GPL-3.0-Lizenz) und kostenlos und wird es
-    immer sein, aber es kostet mich Geld, die Website zu hosten und den
-    Domainnamen zu erneuern. Wenn du meine Arbeit unterstützen möchtest und mich
-    ermutigen möchtest, mehr Tools hinzuzufügen, überlege bitte, mich durch
-    [Sponsoring](https://www.buymeacoffee.com/cthmsst) zu unterstützen.
+    IT-Tools ist Open Source (unter der GPL-3.0-Lizenz) und kostenlos und wird es immer sein, aber es kostet mich Geld, die Website zu hosten und den Domainnamen zu erneuern. Wenn du meine Arbeit unterstützen möchtest und mich ermutigen möchtest, mehr Tools hinzuzufügen, überlege bitte, mich durch [Sponsoring](https://www.buymeacoffee.com/cthmsst) zu unterstützen.
 
     ## Technologien
 
-    IT-Tools wurde mit Vue.js (Vue 3) und der Naive UI-Komponentenbibliothek
-    erstellt und wird von Vercel gehostet und kontinuierlich bereitgestellt. In
-    einigen Tools werden Drittanbieter-Open-Source-Bibliotheken verwendet. Du
-    findest die vollständige Liste in der
-    [package.json](https://github.com/CorentinTh/it-tools/blob/main/package.json)-Datei
-    des Repositorys.
+    IT-Tools wurde mit Vue.js (Vue 3) und der Naive UI-Komponentenbibliothek erstellt und wird von Vercel gehostet und kontinuierlich bereitgestellt. In einigen Tools werden Drittanbieter-Open-Source-Bibliotheken verwendet. Du findest die vollständige Liste in der [package.json](https://github.com/CorentinTh/it-tools/blob/main/package.json)-Datei des Repositorys.
 
     ## Einen Fehler gefunden? Ein Tool fehlt?
 
-    Wenn du ein Tool benötigst, das hier noch nicht vorhanden ist, und du
-    denkst, dass es nützlich sein könnte, bist du herzlich eingeladen, einen
-    Feature-Request im
-    [Issues-Bereich](https://github.com/CorentinTh/it-tools/issues/new/choose)
-    im GitHub-Repository einzureichen.
+    Wenn du ein Tool benötigst, das hier noch nicht vorhanden ist, und du denkst, dass es nützlich sein könnte, bist du herzlich eingeladen, einen Feature-Request im [Issues-Bereich](https://github.com/CorentinTh/it-tools/issues/new/choose) im GitHub-Repository einzureichen.
 
-    Und wenn du einen Fehler gefunden hast oder etwas nicht wie erwartet
-    funktioniert, melde bitte einen Fehler im
-    [Issues-Bereich](https://github.com/CorentinTh/it-tools/issues/new/choose)
-    im GitHub-Repository.
+    Und wenn du einen Fehler gefunden hast oder etwas nicht wie erwartet funktioniert, melde bitte einen Fehler im [Issues-Bereich](https://github.com/CorentinTh/it-tools/issues/new/choose) im GitHub-Repository.
+'404':
+  notFound: 404 Nicht gefunden
+  sorry: Entschuldigung, diese Seite scheint nicht zu existieren
+  maybe: Vielleicht macht der Cache etwas Seltsames. Mit einem erzwungenen Neuladen versuchen?
+  backHome: Zurück zur Startseite
 favoriteButton:
   remove: Aus Favoriten entfernen
   add: Zu Favoriten hinzufügen
@@ -79,6 +69,9 @@ toolCard:
   new: Neu
 search:
   label: Suche
+formatTransformer:
+  importFile: Datei importieren
+  download: Herunterladen
 tools:
   categories:
     favorite-tools: Deine Lieblingstools
@@ -94,19 +87,25 @@ tools:
     data: Daten
   password-strength-analyser:
     title: Passwortstärken-Analysator
-    description: >-
-      Ermittle die Stärke deines Passworts mit diesem Client-seitigen
-      Passwortstärken-Analysator und Tool zur Schätzung der Knackzeit.
+    description: Ermittle die Stärke deines Passworts mit diesem Client-seitigen Passwortstärken-Analysator und Tool zur Schätzung der Knackzeit.
+    passwordPlaceholder: Passwort eingeben...
+    crackDuration: Dauer, um dieses Passwort per Brute Force zu knacken
+    passwordLength: 'Passwortlänge:'
+    entropy: 'Entropie:'
+    charsetSize: 'Größe des Zeichensatzes:'
+    score: 'Bewertung:'
+    note: 'Hinweis: '
+    noteText: Die berechnete Stärke basiert auf der Zeit, die nötig wäre, um das Passwort per Brute Force zu knacken. Die Möglichkeit eines Wörterbuchangriffs wird nicht berücksichtigt.
   chronometer:
     title: Chronometer
-    description: >-
-      Überwache die Dauer einer Sache. Im Grunde ein Chronometer mit einfachen
-      Chronometerfunktionen.
+    description: Überwache die Dauer einer Sache. Im Grunde ein Chronometer mit einfachen Chronometerfunktionen.
+    button:
+      start: Start
+      stop: Stopp
+      reset: Zurücksetzen
   token-generator:
     title: Token-Generator
-    description: >-
-      Generiere eine zufällige Zeichenfolge mit den von dir gewünschten Zeichen,
-      Groß- oder Kleinbuchstaben, Zahlen und/oder Symbolen.
+    description: Generiere eine zufällige Zeichenfolge mit den von dir gewünschten Zeichen, Groß- oder Kleinbuchstaben, Zahlen und/oder Symbolen.
     uppercase: Großbuchstaben (ABC...)
     lowercase: Kleinbuchstaben (abc...)
     numbers: Zahlen (123...)
@@ -119,338 +118,1371 @@ tools:
       refresh: Aktualisieren
   percentage-calculator:
     title: Prozentrechner
-    description: >-
-      Berechne einfach Prozentsätze von einem Wert zu einem anderen Wert oder
-      von einem Prozentsatz zu einem Wert.
+    description: Berechne einfach Prozentsätze von einem Wert zu einem anderen Wert oder von einem Prozentsatz zu einem Wert.
+    whatIs: Wie viel sind
+    percentOf: '% von'
+    placeholderX: X
+    placeholderY: Y
+    placeholderResult: Ergebnis
+    xIsWhatPercentOfY: X ist wie viel Prozent von Y
+    isWhatPercentOf: ist wie viel Prozent von
+    increaseDecrease: Wie hoch ist die prozentuale Zu-/Abnahme
+    placeholderFrom: Von
+    placeholderTo: Bis
   svg-placeholder-generator:
     title: SVG-Platzhalter-Generator
-    description: >-
-      Generiere SVG-Bilder, die als Platzhalter in deinen Anwendungen verwendet
-      werden können.
+    description: Generiere SVG-Bilder, die als Platzhalter in deinen Anwendungen verwendet werden können.
+    width: Breite (in px)
+    widthPlaceholder: SVG-Breite...
+    background: Hintergrund
+    height: Höhe (in px)
+    heightPlaceholder: SVG-Höhe...
+    textColor: Textfarbe
+    fontSize: Schriftgröße
+    fontSizePlaceholder: Schriftgröße...
+    customText: Eigener Text
+    customTextPlaceholder: Standard ist {width}x{height}
+    useExactSize: Exakte Größe verwenden
+    svgHtmlElement: SVG-HTML-Element
+    svgInBase64: SVG in Base64
+    copySvg: SVG kopieren
+    copyBase64: Base64 kopieren
+    downloadSvg: SVG herunterladen
+    imageAlt: Bild
   json-to-csv:
     title: JSON zu CSV
     description: Konvertiere JSON mit automatischer Headererkennung in CSV.
+    inputLabel: Dein rohes JSON
+    inputPlaceholder: Füge hier dein rohes JSON ein...
+    outputLabel: CSV-Version deines JSON
   camera-recorder:
     title: Kamera-Rekorder
     description: Mache ein Foto oder nimm ein Video von deiner Webcam oder Kamera auf.
+    notSupported: Dein Browser unterstützt keine Videoaufnahme von der Kamera
+    needPermission: Du musst die Berechtigung zur Nutzung von Kamera und Mikrofon erteilen
+    permissionBlocked: Dein Browser hat die Berechtigungsanfrage blockiert oder unterstützt sie nicht. Du musst die Berechtigung manuell in den Browsereinstellungen erteilen (meist über das Schloss-Symbol in der Adressleiste).
+    grantPermission: Berechtigung erteilen
+    videoLabel: 'Video:'
+    selectCamera: Kamera auswählen
+    audioLabel: 'Audio:'
+    selectMicrophone: Mikrofon auswählen
+    startWebcam: Webcam starten
+    takeScreenshot: Screenshot aufnehmen
+    startRecording: Aufnahme starten
+    pause: Pausieren
+    resume: Fortsetzen
+    stop: Stopp
+    recordingNotSupported: Videoaufnahme wird in deinem Browser nicht unterstützt
+    screenshot: Screenshot
+    video: Video
   keycode-info:
     title: Keycode-Info
-    description: >-
-      Finde den JavaScript-Keycode, den Code, den Standort und die Modifikatoren
-      einer beliebigen gedrückten Taste.
+    description: Finde den JavaScript-Keycode, den Code, den Standort und die Modifikatoren einer beliebigen gedrückten Taste.
+    key: 'Taste:'
+    keyPlaceholder: Tastenname...
+    keycode: 'Keycode:'
+    keycodePlaceholder: Keycode...
+    code: 'Code:'
+    codePlaceholder: Code...
+    location: 'Position:'
+    modifiers: 'Modifikatoren:'
+    modifiersPlaceholder: Keine
+    prompt: Drücke die Taste auf deiner Tastatur, zu der du Informationen erhalten möchtest
   emoji-picker:
     title: Emoji-Picker
-    description: >-
-      Einfaches Kopieren und Einfügen von Emojis. Erhalte außerdem den Unicode-
-      und Codepunkt-Wert jedes Emojis.
+    description: Einfaches Kopieren und Einfügen von Emojis. Erhalte außerdem den Unicode- und Codepunkt-Wert jedes Emojis.
+    searchPlaceholder: Emojis suchen (z. B. 'smile')...
+    noResults: Keine Ergebnisse
+    searchResult: Suchergebnis
+    emojiCopied: Emoji {emoji} in die Zwischenablage kopiert
+    codePointsCopied: Codepoints '{codePoints}' in die Zwischenablage kopiert
+    unicodeCopied: Unicode '{unicode}' in die Zwischenablage kopiert
   color-converter:
     title: Farbkonverter
-    description: >-
-      Konvertiere Farben zwischen den verschiedenen Formaten (Hex, RGB, HSL und
-      CSS-Name).
+    description: Konvertiere Farben zwischen den verschiedenen Formaten (Hex, RGB, HSL und CSS-Name).
+    colorPicker: Farbwähler
+    name: Name
+    unknown: Unbekannt
+    hexPlaceholder: 'z. B. #ff0000'
+    rgbPlaceholder: z. B. rgb(255, 0, 0)
+    hslPlaceholder: z. B. hsl(0, 100%, 50%)
+    hwbPlaceholder: z. B. hwb(0, 0%, 0%)
+    lchPlaceholder: z. B. lch(53.24, 104.55, 40.85)
+    cmykPlaceholder: z. B. cmyk(0, 100%, 100%, 0)
+    namePlaceholder: z. B. red
+  x509-certificate-parser:
+    title: X.509-Zertifikat-Parser
+    description: Parse und dekodiere ein X.509-Zertifikat (PEM), um Subject, Aussteller, Gültigkeit, Erweiterungen, öffentlichen Schlüssel und Fingerprints zu prüfen.
+    inputLabel: PEM-Zertifikat
+    inputPlaceholder: Füge hier dein PEM-Zertifikat ein (-----BEGIN CERTIFICATE-----)...
+    parseError: Das Zertifikat konnte nicht geparst werden. Stelle sicher, dass es ein gültiges PEM-kodiertes X.509-Zertifikat ist.
+    subject: Subject
+    issuer: Aussteller
+    validity: Gültigkeit
+    subjectAltNames: Alternative Namen (SAN)
+    details: Details
+    fingerprints: Fingerprints
+    commonName: Common Name (CN)
+    organization: Organisation (O)
+    organizationalUnit: Organisationseinheit (OU)
+    locality: Ort (L)
+    state: Bundesland / Provinz (ST)
+    country: Land (C)
+    notBefore: Nicht vor
+    notAfter: Nicht nach
+    valid: Gültig
+    expired: Abgelaufen
+    notYetValid: Noch nicht gültig
+    version: Version
+    serialNumber: Seriennummer
+    signatureAlgorithm: Signaturalgorithmus
+    publicKey: Öffentlicher Schlüssel
+    isCa: Zertifizierungsstelle (CA)
+    selfSigned: Selbstsigniert
+    yes: Ja
+    no: Nein
   bcrypt:
     title: Bcrypt
-    description: >-
-      Hashen und Vergleichen von Strings mit bcrypt. Bcrypt ist eine auf der
-      Blowfish-Chiffre basierende Hash-Funktion.
+    description: Hashen und Vergleichen von Strings mit bcrypt. Bcrypt ist eine auf der Blowfish-Chiffre basierende Hash-Funktion.
+    hash:
+      title: Hash
+      stringLabel: 'Dein String: '
+      stringPlaceholder: Dein String für bcrypt...
+      saltCount: 'Salt-Runden: '
+      saltCountPlaceholder: Salt-Runden...
+      copyHash: Hash kopieren
+    copied: Gehashter String in die Zwischenablage kopiert
+    compare:
+      title: String mit Hash vergleichen
+      stringLabel: 'Dein String: '
+      stringPlaceholder: Dein String zum Vergleichen...
+      hashLabel: 'Dein Hash: '
+      hashPlaceholder: Dein Hash zum Vergleichen...
+      doTheyMatch: 'Stimmen sie überein? '
+      matchYes: Ja
+      matchNo: Nein
   crontab-generator:
     title: Crontab-Generator
-    description: >-
-      Überprüfe und generiere Crontab und erhalte die menschenlesbare
-      Beschreibung des Cron-Zeitplans.
+    description: Überprüfe und generiere Crontab und erhalte die menschenlesbare Beschreibung des Cron-Zeitplans.
+    validation:
+      invalid: Dieser Cron-Ausdruck ist ungültig
+    form:
+      verbose: Ausführlich
+      use24Hour: 24-Stunden-Format verwenden
+      daysStartAtZero: Tage beginnen bei 0
+    table:
+      symbol: Symbol
+      meaning: Bedeutung
+      example: Beispiel
+      equivalent: Entspricht
+    helpers:
+      anyValue: Beliebiger Wert
+      rangeOfValues: Wertebereich
+      listOfValues: Werteliste
+      stepValues: Schrittwerte
+      yearly: Einmal im Jahr um Mitternacht am 1. Januar
+      annually: Wie {'@'}yearly
+      monthly: Einmal im Monat um Mitternacht am ersten Tag
+      weekly: Einmal pro Woche um Mitternacht am Sonntagmorgen
+      daily: Einmal am Tag um Mitternacht
+      midnight: Wie {'@'}daily
+      hourly: Einmal pro Stunde zu Beginn der Stunde
+      reboot: Beim Systemstart ausführen
+    equivalent:
+      everyMinute: Jede Minute
+      minutes1Through10: Minuten 1 bis 10
+      atMinutes1And10: In den Minuten 1 und 10
+      every10Minutes: Alle 10 Minuten
   http-status-codes:
     title: HTTP-Statuscodes
     description: Liste aller HTTP-Statuscodes, ihrer Namen und ihrer Bedeutung.
+    searchResults: Suchergebnisse
+    searchPlaceholder: HTTP-Status suchen...
+    forType: Für {type}.
   sql-prettify:
     title: SQL verschönern und formatieren
-    description: >-
-      Formatiere und verschönere deine SQL-Abfragen online (unterstützt
-      verschiedene SQL-Dialekte).
+    description: Formatiere und verschönere deine SQL-Abfragen online (unterstützt verschiedene SQL-Dialekte).
+    dialectLabel: Dialekt
+    dialect:
+      bigquery: GCP BigQuery
+      db2: IBM DB2
+      hive: Apache Hive
+      mariadb: MariaDB
+      mysql: MySQL
+      n1ql: Couchbase N1QL
+      plsql: Oracle PL/SQL
+      postgresql: PostgreSQL
+      redshift: Amazon Redshift
+      spark: Spark
+      sql: Standard-SQL
+      sqlite: sqlite
+      tsql: SQL Server Transact-SQL
+    keywordCaseLabel: Schreibweise der Schlüsselwörter
+    keywordCase:
+      upper: GROSSBUCHSTABEN
+      lower: kleinbuchstaben
+      preserve: Beibehalten
+    indentStyleLabel: Einrückungsstil
+    indentStyle:
+      standard: Standard
+      tabularLeft: Tabellarisch links
+      tabularRight: Tabellarisch rechts
+    queryLabel: Deine SQL-Abfrage
+    queryPlaceholder: Füge hier deine SQL-Abfrage ein...
+    outputLabel: Formatierte Version deiner Abfrage
   benchmark-builder:
     title: Benchmark-Builder
-    description: >-
-      Vergleiche ganz einfach die Ausführungszeit von Aufgaben mit diesem sehr
-      einfachen Online-Benchmark-Builder.
+    description: Vergleiche ganz einfach die Ausführungszeit von Aufgaben mit diesem sehr einfachen Online-Benchmark-Builder.
+    header:
+      position: Position
+      suite: Suite
+      samples: Stichproben
+      mean: Mittelwert
+      variance: Varianz
+    suiteName: Name der Suite
+    suiteNamePlaceholder: Name der Suite...
+    suiteValues: Werte der Suite
+    deleteSuite: Suite löschen
+    addSuite: Suite hinzufügen
+    unit: Einheit
+    unitPlaceholder: Einheit (z. B. ms)
+    resetSuites: Suites zurücksetzen
+    copyAsMarkdown: Als Markdown-Tabelle kopieren
+    copyAsBulletList: Als Aufzählung kopieren
+    measurePlaceholder: Messwert eingeben...
+    deleteValue: Diesen Wert löschen
+    addMeasure: Messwert hinzufügen
   git-memo:
     title: Git-Spickzettel
-    description: >-
-      Git ist eine dezentrale Versionsverwaltungssoftware. Mit diesem
-      Spickzettel hast du schnellen Zugriff auf die gängigsten Git-Befehle.
+    description: Git ist eine dezentrale Versionsverwaltungssoftware. Mit diesem Spickzettel hast du schnellen Zugriff auf die gängigsten Git-Befehle.
   slugify-string:
     title: Slugify String
     description: Mache einen String URL-, Dateinamen- und ID-sicher.
+    yourString: Dein String für den Slug
+    stringPlaceholder: Gib hier deinen String ein (z. B. My file path)
+    yourSlug: Dein Slug
+    slugPlaceholder: Dein Slug wird hier erzeugt (z. B. my-file-path)
+    separator: 'Trennzeichen:'
+    lowercase: 'Kleinbuchstaben:'
+    copySlug: Slug kopieren
+    copied: Slug in die Zwischenablage kopiert
   encryption:
     title: Text verschlüsseln / entschlüsseln
-    description: >-
-      Verschlüssele und entschlüssele Klartext mithilfe von Kryptoalgorithmen
-      wie AES, TripleDES, Rabbit oder RC4.
+    description: Verschlüssele und entschlüssele Klartext mithilfe von Kryptoalgorithmen wie AES, TripleDES, Rabbit oder RC4.
+    secretKey: 'Dein geheimer Schlüssel:'
+    algorithm: 'Verschlüsselungsalgorithmus:'
+    outputPlaceholder: Dein String-Hash
+    aeadNote: 'Der Schlüssel wird mit scrypt aus deiner Passphrase abgeleitet, und der Geheimtext ist authentifiziert — ein falscher Schlüssel oder veränderter Text führt zu einem Fehler beim Entschlüsseln statt zu unbrauchbarer Ausgabe. Alles läuft lokal in deinem Browser. Hinweis: Der Algorithmus wird beim Entschlüsseln automatisch erkannt, und dieses Format ist nicht kompatibel mit Geheimtext aus älteren AES/TripleDES/RC4-Tools.'
+    encrypt:
+      title: Verschlüsseln
+      textLabel: 'Dein Text:'
+      textPlaceholder: Der zu verschlüsselnde String
+      outputLabel: 'Dein verschlüsselter Text:'
+    decrypt:
+      title: Entschlüsseln
+      textLabel: 'Dein verschlüsselter Text:'
+      outputLabel: 'Dein entschlüsselter Text:'
+      errorTitle: Fehler beim Entschlüsseln
+    unableToDecrypt: Dein Text konnte nicht entschlüsselt werden
   random-port-generator:
     title: Zufälliger Port-Generator
-    description: >-
-      Generiere zufällige Portnummern außerhalb des Bereichs der "bekannten"
-      Ports (0-1023).
+    description: Generiere zufällige Portnummern außerhalb des Bereichs der "bekannten" Ports (0-1023).
+    copy: Kopieren
+    refresh: Aktualisieren
+    copied: Port in die Zwischenablage kopiert
   yaml-prettify:
     title: YAML verschönern und formatieren
     description: Verschönere deinen YAML-String in ein menschenlesbares Format.
+    validation:
+      invalid: Das angegebene YAML ist ungültig.
+    sortKeys: 'Schlüssel sortieren:'
+    indentSize: 'Einrückungsgröße:'
+    rawYamlLabel: Dein rohes YAML
+    rawYamlPlaceholder: Füge hier dein rohes YAML ein...
+    prettifiedLabel: Formatierte Version deines YAML
   eta-calculator:
     title: ETA-Rechner
-    description: >-
-      Ein ETA (Estimated Time of Arrival)-Rechner, um die ungefähre Endzeit
-      einer Aufgabe zu erfahren, z. B. den Zeitpunkt des Endes eines Downloads.
+    description: Ein ETA (Estimated Time of Arrival)-Rechner, um die ungefähre Endzeit einer Aufgabe zu erfahren, z. B. den Zeitpunkt des Endes eines Downloads.
+    units:
+      milliseconds: Millisekunden
+      seconds: Sekunden
+      minutes: Minuten
+      hours: Stunden
+      days: Tage
+    example: 'Ein konkretes Beispiel: Wenn du 5 Teller in 3 Minuten spülst und 500 Teller zu spülen hast, brauchst du 5 Stunden, um alle zu spülen.'
+    amountToConsume: Anzahl zu verarbeitender Elemente
+    consumptionStartedAt: Die Verarbeitung begann am
+    amountConsumedByTimeSpan: Verarbeitete Menge pro Zeitspanne
+    in: in
+    totalDuration: Gesamtdauer
+    itWillEnd: 'Es endet '
   roman-numeral-converter:
     title: Römische Zahlen Konverter
-    description: >-
-      Konvertiere römische Zahlen in Dezimalzahlen und Dezimalzahlen in römische
-      Zahlen.
+    description: Konvertiere römische Zahlen in Dezimalzahlen und Dezimalzahlen in römische Zahlen.
+    arabicToRoman:
+      title: Arabisch zu römisch
+      rangeError: Wir können nur Zahlen zwischen {min} und {max} umrechnen
+    romanToArabic:
+      title: Römisch zu arabisch
+      invalidError: Die Eingabe ist keine gültige römische Zahl
+    button:
+      copy: Kopieren
+    romanCopied: Römische Zahl in die Zwischenablage kopiert
+    arabicCopied: Arabische Zahl in die Zwischenablage kopiert
   hmac-generator:
     title: HMAC-Generator
-    description: >-
-      Berechnet einen hashbasierten Nachrichtenauthentifizierungscode (HMAC)
-      unter Verwendung eines geheimen Schlüssels und deiner bevorzugten
-      Hash-Funktion.
+    description: Berechnet einen hashbasierten Nachrichtenauthentifizierungscode (HMAC) unter Verwendung eines geheimen Schlüssels und deiner bevorzugten Hash-Funktion.
+    plainTextLabel: Klartext, für den der Hash berechnet wird
+    plainTextPlaceholder: Klartext, für den der Hash berechnet wird...
+    secretLabel: Geheimer Schlüssel
+    secretPlaceholder: Geheimen Schlüssel eingeben...
+    hashingFunction: Hash-Funktion
+    hashingFunctionPlaceholder: Hash-Funktion auswählen...
+    outputEncoding: Ausgabekodierung
+    outputEncodingPlaceholder: Kodierung des Ergebnisses auswählen...
+    encoding:
+      binary: Binär (Basis 2)
+      hexadecimal: Hexadezimal (Basis 16)
+      base64: Base64 (Basis 64)
+      base64url: Base64-url (Basis 64 mit URL-sicheren Zeichen)
+    hmacLabel: HMAC deines Textes
+    hmacPlaceholder: Das Ergebnis des HMAC...
+    copyHmac: HMAC kopieren
   bip39-generator:
     title: BIP39-Passphrasengenerator
-    description: >-
-      Generiere BIP39-Passphrasen aus vorhandener oder zufälliger Mnemonik oder
-      erhalte die Mnemonik aus der Passphrase.
+    description: Generiere BIP39-Passphrasen aus vorhandener oder zufälliger Mnemonik oder erhalte die Mnemonik aus der Passphrase.
+    language: 'Sprache:'
+    entropy: 'Entropie (Seed):'
+    entropyPlaceholder: Dein String...
+    passphrase: 'Passphrase (Mnemonic):'
+    passphrasePlaceholder: Deine Mnemonic...
+    entropyLengthError: Die Entropielänge muss >= 16 und <= 32 sein und ein Vielfaches von 4
+    entropyHexError: Die Entropie muss ein hexadezimaler String sein
+    invalidMnemonic: Ungültige Mnemonic
+    entropyCopied: Entropie in die Zwischenablage kopiert
+    passphraseCopied: Passphrase in die Zwischenablage kopiert
   base64-file-converter:
     title: Base64-Dateikonverter
     description: Konvertiere Strings, Dateien oder Bilder in ihre Base64-Repräsentation.
+    base64ToFile: Base64 zu Datei
+    fileName: Dateiname
+    fileNamePlaceholder: Dateiname für den Download
+    extension: Erweiterung
+    extensionPlaceholder: Erweiterung
+    base64InputPlaceholder: Füge hier deinen Base64-Datei-String ein...
+    invalidBase64: Ungültiger Base64-String
+    previewImage: Bildvorschau
+    downloadFile: Datei herunterladen
+    fileToBase64: Datei zu Base64
+    fileUploadTitle: Ziehe eine Datei hierher oder klicke, um eine Datei auszuwählen
+    fileBase64Placeholder: Die Datei in Base64 erscheint hier
+    copy: Kopieren
+    base64Copied: Base64-String in die Zwischenablage kopiert
   list-converter:
     title: Listenkonverter
-    description: >-
-      Dieses Tool kann spaltenbasierte Daten verarbeiten und verschiedene
-      Änderungen (transponieren, Präfix und Suffix hinzufügen, Liste umkehren,
-      Liste sortieren, Werte in Kleinbuchstaben umwandeln, Werte abschneiden)
-      auf jede Zeile anwenden.
+    description: Dieses Tool kann spaltenbasierte Daten verarbeiten und verschiedene Änderungen (transponieren, Präfix und Suffix hinzufügen, Liste umkehren, Liste sortieren, Werte in Kleinbuchstaben umwandeln, Werte abschneiden) auf jede Zeile anwenden.
+    inputLabel: Deine Eingabedaten
+    inputPlaceholder: Füge hier deine Eingabedaten ein...
+    outputLabel: Deine umgewandelten Daten
   base64-string-converter:
     title: Base64-String-Encoder/Decoder
     description: Codiere und decodiere Strings einfach in ihre Base64-Repräsentation.
+    sections:
+      stringToBase64: String zu Base64
+      base64ToString: Base64 zu String
+    encodeUrlSafe: URL-sicher kodieren
+    decodeUrlSafe: URL-sicher dekodieren
+    input:
+      label: Zu kodierender String
+      placeholder: Gib hier deinen String ein...
+    output:
+      label: Base64 des Strings
+      placeholder: Die Base64-Kodierung deines Strings erscheint hier
+    b64input:
+      label: Zu dekodierender Base64-String
+      placeholder: Dein Base64-String...
+    decoded:
+      label: Dekodierter String
+      placeholder: Der dekodierte String erscheint hier
+    button:
+      copyBase64: Base64 kopieren
+      copyDecoded: Dekodierten String kopieren
+    copied:
+      base64: Base64-String in die Zwischenablage kopiert
+      string: String in die Zwischenablage kopiert
+    validation:
+      invalid: Ungültiger Base64-String
   toml-to-yaml:
     title: TOML zu YAML
     description: Parse und konvertiere TOML zu YAML.
+    inputLabel: Dein TOML
+    inputPlaceholder: Füge hier dein TOML ein...
+    outputLabel: YAML aus deinem TOML
   math-evaluator:
     title: Mathematischer Auswerter
-    description: >-
-      Ein Taschenrechner zum Auswerten mathematischer Ausdrücke. Du kannst
-      Funktionen wie sqrt, cos, sin, abs usw. verwenden.
+    description: Ein Taschenrechner zum Auswerten mathematischer Ausdrücke. Du kannst Funktionen wie sqrt, cos, sin, abs usw. verwenden.
+    expressionPlaceholder: Dein mathematischer Ausdruck (z. B. 2*sqrt(6) )...
+    result: 'Ergebnis '
   json-to-yaml-converter:
     title: JSON zu YAML
     description: Konvertiere JSON einfach in YAML mit diesem Live-Online-Konverter.
+    inputLabel: Dein JSON
+    inputPlaceholder: Füge hier dein JSON ein...
+    outputLabel: YAML aus deinem JSON
   url-parser:
     title: URL-Parser
-    description: >-
-      Parse eine URL-Zeichenfolge, um alle verschiedenen Teile (Protokoll,
-      Ursprung, Parameter, Port, Benutzername-Passwort usw.) zu erhalten.
+    description: Parse eine URL-Zeichenfolge, um alle verschiedenen Teile (Protokoll, Ursprung, Parameter, Port, Benutzername-Passwort usw.) zu erhalten.
+    invalidUrl: Ungültige URL
+    properties:
+      protocol: Protokoll
+      username: Benutzername
+      password: Passwort
+      hostname: Hostname
+      port: Port
+      path: Pfad
+      params: Parameter
+    input:
+      label: 'Deine zu parsende URL:'
+      placeholder: Deine zu parsende URL...
   iban-validator-and-parser:
     title: IBAN-Validator und -Parser
-    description: >-
-      Validiere und parse IBAN-Nummern. Überprüfe, ob die IBAN gültig ist, und
-      erhalte das Land, BBAN, ob es sich um eine QR-IBAN handelt und das
-      IBAN-freundliche Format.
+    description: Validiere und parse IBAN-Nummern. Überprüfe, ob die IBAN gültig ist, und erhalte das Land, BBAN, ob es sich um eine QR-IBAN handelt und das IBAN-freundliche Format.
+    inputPlaceholder: IBAN zur Prüfung eingeben...
+    isValid: Ist die IBAN gültig?
+    errors: IBAN-Fehler
+    isQrIban: Ist die IBAN eine QR-IBAN?
+    countryCode: Ländercode
+    bban: BBAN
+    friendlyFormat: IBAN in lesbarem Format
+    examplesTitle: Gültige IBAN-Beispiele
   user-agent-parser:
     title: User-Agent-Parser
-    description: >-
-      Erkenne und parse Browser, Engine, Betriebssystem, CPU und
-      Gerätetyp/-modell aus einer User-Agent-Zeichenfolge.
+    description: Erkenne und parse Browser, Engine, Betriebssystem, CPU und Gerätetyp/-modell aus einer User-Agent-Zeichenfolge.
+    uaLabel: User-Agent-String
+    uaPlaceholder: Füge hier deinen User-Agent ein...
+    sections:
+      browser: Browser
+      engine: Engine
+      os: Betriebssystem
+      device: Gerät
+      cpu: CPU
+    labels:
+      name: Name
+      version: Version
+      model: Modell
+      type: Typ
+      vendor: Hersteller
+      architecture: Architektur
+    fallback:
+      browserName: Kein Browsername verfügbar
+      browserVersion: Keine Browserversion verfügbar
+      engineName: Kein Engine-Name verfügbar
+      engineVersion: Keine Engine-Version verfügbar
+      osName: Kein Betriebssystemname verfügbar
+      osVersion: Keine Betriebssystemversion verfügbar
+      deviceModel: Kein Gerätemodell verfügbar
+      deviceType: Kein Gerätetyp verfügbar
+      deviceVendor: Kein Gerätehersteller verfügbar
+      cpuArchitecture: Keine CPU-Architektur verfügbar
   numeronym-generator:
     title: Numeronym-Generator
-    description: >-
-      Ein Numeronym ist ein Wort, bei dem eine Zahl verwendet wird, um eine
-      Abkürzung zu bilden. Zum Beispiel ist "i18n" ein Numeronym für
-      "internationalization", wobei 18 für die Anzahl der Buchstaben zwischen
-      dem ersten "i" und dem letzten "n" im Wort steht.
+    description: Ein Numeronym ist ein Wort, bei dem eine Zahl verwendet wird, um eine Abkürzung zu bilden. Zum Beispiel ist "i18n" ein Numeronym für "internationalization", wobei 18 für die Anzahl der Buchstaben zwischen dem ersten "i" und dem letzten "n" im Wort steht.
+    wordPlaceholder: Gib ein Wort ein, z. B. 'internationalization'
+    numeronymPlaceholder: Dein Numeronym erscheint hier, z. B. 'i18n'
   case-converter:
     title: Fall-Konverter
-    description: >-
-      Ändere den Fall eines Strings und wähle zwischen verschiedenen Formaten
-      aus.
+    description: Ändere den Fall eines Strings und wähle zwischen verschiedenen Formaten aus.
+    yourString: 'Dein String:'
+    placeholder: Dein String...
+    lowercase: 'Kleinbuchstaben:'
+    uppercase: 'Großbuchstaben:'
+    camelcase: 'Camelcase:'
+    capitalcase: 'Capitalcase:'
+    constantcase: 'Constantcase:'
+    dotcase: 'Dotcase:'
+    traincase: 'Traincase:'
+    nocase: 'Nocase:'
+    kebabcase: 'Kebabcase:'
+    pascalcase: 'Pascalcase:'
+    pascalsnakecase: 'Pascal snake case:'
+    pathcase: 'Pathcase:'
+    sentencecase: 'Sentencecase:'
+    snakecase: 'Snakecase:'
+    mockingcase: 'Mockingcase:'
   html-entities:
     title: HTML-Entity-Escape
-    description: >-
-      Escape oder unescape HTML-Entitäten (ersetze <, >, &, " und ' durch ihre
-      HTML-Version).
+    description: Escape oder unescape HTML-Entitäten (ersetze <, >, &, " und ' durch ihre HTML-Version).
+    escape:
+      title: HTML-Entities maskieren
+      inputLabel: 'Dein String:'
+      inputPlaceholder: Der zu maskierende String
+      outputLabel: 'Dein maskierter String:'
+      outputPlaceholder: Dein maskierter String
+    unescape:
+      title: HTML-Entities demaskieren
+      inputLabel: 'Dein maskierter String:'
+      inputPlaceholder: Der zu demaskierende String
+      outputLabel: 'Dein demaskierter String:'
+      outputPlaceholder: Dein demaskierter String
+    button:
+      copy: Kopieren
   json-prettify:
     title: JSON verschönern und formatieren
     description: Verschönere deinen JSON-String in ein menschenlesbares Format.
+    invalidJson: Das angegebene JSON ist ungültig.
+    sortKeysLabel: 'Schlüssel sortieren:'
+    indentSizeLabel: 'Einrückungsgröße:'
+    rawJsonLabel: Dein rohes JSON
+    rawJsonPlaceholder: Füge hier dein rohes JSON ein...
+    prettifiedLabel: Formatierte Version deines JSON
   docker-run-to-docker-compose-converter:
     title: Docker run zu Docker compose Konverter
     description: Wandle docker run-Befehle in docker-compose-Dateien um!
+    input:
+      label: 'Dein docker run-Befehl:'
+      placeholder: Dein zu konvertierender docker run-Befehl...
+    button:
+      download: docker-compose.yml herunterladen
+    alert:
+      notComposable: Diese Optionen lassen sich nicht in docker-compose übersetzen
+      notImplemented: Diese Optionen sind noch nicht implementiert und wurden daher nicht in docker-compose übersetzt
+      errors: Die folgenden Fehler sind aufgetreten
   mac-address-lookup:
     title: MAC-Adressensuche
     description: Finde den Anbieter und Hersteller eines Geräts anhand seiner MAC-Adresse.
+    macAddress:
+      label: 'MAC-Adresse:'
+      placeholder: MAC-Adresse eingeben
+    vendorInfo: 'Herstellerinfo:'
+    loading: Herstellerdatenbank wird geladen…
+    unknownVendor: Unbekannter Hersteller für diese Adresse
+    button:
+      copy: Herstellerinfo kopieren
+    copied: Herstellerinfo in die Zwischenablage kopiert
   mime-types:
     title: MIME-Typen
     description: Konvertiere MIME-Typen in Erweiterungen und umgekehrt.
+    mimeToExtensionTitle: MIME-Typ zu Dateierweiterung
+    mimeToExtensionDescription: Finde heraus, welche Dateierweiterungen zu einem MIME-Typ gehören
+    mimeTypePlaceholder: Wähle hier deinen MIME-Typ... (z. B. application/pdf)
+    extensionsOfFiles: Erweiterungen von Dateien mit dem
+    mimeTypeSuffix: 'MIME-Typ:'
+    extensionToMimeTitle: Dateierweiterung zu MIME-Typ
+    extensionToMimeDescription: Finde heraus, welcher MIME-Typ zu einer Dateierweiterung gehört
+    mimeTypeAssociated: MIME-Typ zur Erweiterung
+    fileExtensionSuffix: 'Dateierweiterung:'
+    mimeTypesColumn: MIME-Typen
+    extensionsColumn: Erweiterungen
   toml-to-json:
     title: TOML zu JSON
     description: Parse und konvertiere TOML zu JSON.
+    inputLabel: Dein TOML
+    inputPlaceholder: Füge hier dein TOML ein...
+    outputLabel: JSON aus deinem TOML
   lorem-ipsum-generator:
     title: Lorem Ipsum Generator
-    description: >-
-      Lorem Ipsum ist ein Platzhaltertext, der häufig verwendet wird, um die
-      visuelle Form eines Dokuments oder einer Schriftart ohne Verwendung von
-      bedeutendem Inhalt zu demonstrieren.
+    description: Lorem Ipsum ist ein Platzhaltertext, der häufig verwendet wird, um die visuelle Form eines Dokuments oder einer Schriftart ohne Verwendung von bedeutendem Inhalt zu demonstrieren.
+    copied: Lorem ipsum in die Zwischenablage kopiert
+    paragraphs: Absätze
+    sentencesPerParagraph: Sätze pro Absatz
+    wordsPerSentence: Wörter pro Satz
+    startWithLoremIpsum: Mit „Lorem ipsum“ beginnen?
+    asHtml: Als HTML?
+    outputPlaceholder: Dein Lorem ipsum...
+    copy: Kopieren
+    refresh: Aktualisieren
   qrcode-generator:
     title: QR-Code-Generator
-    description: >-
-      Generiere und downloade QR-Codes für eine URL oder einfach einen Text und
-      passe die Hintergrund- und Vordergrundfarben an.
+    description: Generiere und downloade QR-Codes für eine URL oder einfach einen Text und passe die Hintergrund- und Vordergrundfarben an.
+    text: 'Text:'
+    textPlaceholder: Dein Link oder Text...
+    foregroundColor: 'Vordergrundfarbe:'
+    backgroundColor: 'Hintergrundfarbe:'
+    errorResistance: 'Fehlerkorrektur:'
+    download: QR-Code herunterladen
   wifi-qrcode-generator:
     title: WLAN-QR-Code-Generator
-    description: >-
-      Generiere und lade QR-Codes für schnelle Verbindungen zu WLAN-Netzwerken
-      herunter.
+    description: Generiere und lade QR-Codes für schnelle Verbindungen zu WLAN-Netzwerken herunter.
+    encryptionMethod: Verschlüsselungsmethode
+    noPassword: Kein Passwort
+    wpaWpa2: WPA/WPA2
+    wep: WEP
+    wpa2Eap: WPA2-EAP
+    ssid: 'SSID:'
+    ssidPlaceholder: Deine WLAN-SSID...
+    hiddenSsid: Versteckte SSID
+    password: 'Passwort:'
+    passwordPlaceholder: Dein WLAN-Passwort...
+    eapMethod: EAP-Methode
+    identity: 'Identität:'
+    identityPlaceholder: Deine EAP-Identität...
+    anonymous: Anonym?
+    eapPhase2Method: EAP-Phase-2-Methode
+    foregroundColor: 'Vordergrundfarbe:'
+    backgroundColor: 'Hintergrundfarbe:'
+    downloadQrCode: QR-Code herunterladen
   xml-formatter:
     title: XML-Formatter
     description: Verschönere deinen XML-String in ein menschenlesbares Format.
+    inputLabel: Dein XML
+    inputPlaceholder: Füge hier dein XML ein...
+    outputLabel: Formatiertes XML aus deinem XML
   temperature-converter:
     title: Temperaturkonverter
-    description: >-
-      Temperaturgradumrechnungen für Kelvin, Celsius, Fahrenheit, Rankine,
-      Delisle, Newton, Réaumur und Rømer.
+    description: Temperaturgradumrechnungen für Kelvin, Celsius, Fahrenheit, Rankine, Delisle, Newton, Réaumur und Rømer.
+    kelvin: Kelvin
+    celsius: Celsius
+    fahrenheit: Fahrenheit
+    rankine: Rankine
+    delisle: Delisle
+    newton: Newton
+    reaumur: Réaumur
+    romer: Rømer
   chmod-calculator:
     title: Chmod-Rechner
-    description: >-
-      Berechne deine Chmod-Berechtigungen und -Befehle mit diesem
-      Online-Chmod-Rechner.
+    description: Berechne deine Chmod-Berechtigungen und -Befehle mit diesem Online-Chmod-Rechner.
+    scopes:
+      read: Lesen (4)
+      write: Schreiben (2)
+      execute: Ausführen (1)
+    headers:
+      owner: Besitzer (u)
+      group: Gruppe (g)
+      public: Andere (o)
   rsa-key-pair-generator:
     title: RSA-Schlüsselpaar-Generator
     description: Generiere neue zufällige RSA-Private- und Public-Key-PEM-Zertifikate.
+    bits: 'Bits:'
+    bitsError: Bits muss zwischen 256 und 16384 liegen und ein Vielfaches von 8 sein
+    refresh: Schlüsselpaar neu erzeugen
+    publicKey: Öffentlicher Schlüssel
+    privateKey: Privater Schlüssel
   html-wysiwyg-editor:
     title: HTML-WYSIWYG-Editor
-    description: >-
-      Online-HTML-Editor mit funktionsreichem WYSIWYG-Editor, erhalte sofort den
-      Quellcode des Inhalts.
+    description: Online-HTML-Editor mit funktionsreichem WYSIWYG-Editor, erhalte sofort den Quellcode des Inhalts.
+    bold: Fett
+    italic: Kursiv
+    strike: Durchgestrichen
+    inlineCode: Inline-Code
+    heading1: Überschrift 1
+    heading2: Überschrift 2
+    heading3: Überschrift 3
+    heading4: Überschrift 4
+    bulletList: Aufzählung
+    orderedList: Nummerierte Liste
+    codeBlock: Codeblock
+    blockquote: Zitat
+    hardBreak: Zeilenumbruch
+    clearFormat: Formatierung entfernen
+    undo: Rückgängig
+    redo: Wiederholen
   yaml-to-toml:
     title: YAML zu TOML
     description: Parse und konvertiere YAML zu TOML.
+    inputLabel: Dein YAML
+    inputPlaceholder: Füge hier dein YAML ein...
+    outputLabel: TOML aus deinem YAML
   mac-address-generator:
     title: MAC-Adressen-Generator
-    description: >-
-      Gebe die Menge und das Präfix ein. MAC-Adressen werden in deiner gewählten
-      Schreibweise (Groß- oder Kleinbuchstaben) generiert.
+    description: Gebe die Menge und das Präfix ein. MAC-Adressen werden in deiner gewählten Schreibweise (Groß- oder Kleinbuchstaben) generiert.
+    quantity: 'Anzahl:'
+    prefix: 'MAC-Adress-Präfix:'
+    prefixPlaceholder: Präfix festlegen, z. B. 64:16:7F
+    case: 'Schreibweise:'
+    uppercase: Großbuchstaben
+    lowercase: Kleinbuchstaben
+    separator: 'Trennzeichen:'
+    separatorNone: Keins
+    refresh: Aktualisieren
+    copy: Kopieren
+    copied: MAC-Adressen in die Zwischenablage kopiert
   json-diff:
     title: JSON-Unterschied
     description: Vergleiche zwei JSON-Objekte und erhalte die Unterschiede zwischen ihnen.
+    invalidJson: Ungültiges JSON-Format
+    firstJson:
+      label: Dein erstes JSON
+      placeholder: Füge hier dein erstes JSON ein...
+    compareJson:
+      label: Dein JSON zum Vergleichen
+      placeholder: Füge hier dein JSON zum Vergleichen ein...
+    onlyShowDifferences: Nur Unterschiede anzeigen
+    jsonAreTheSame: Die angegebenen JSONs sind identisch
   jwt-parser:
     title: JWT-Parser
-    description: >-
-      Parse und decodiere deinen JSON-Web-Token (JWT) und zeige dessen Inhalt
-      an.
+    description: Parse und decodiere deinen JSON-Web-Token (JWT) und zeige dessen Inhalt an.
+    sections:
+      header: Header
+      payload: Payload
+    validation:
+      invalid: Ungültiges JWT
+    jwtLabel: Zu dekodierendes JWT
+    jwtPlaceholder: Füge hier dein Token ein...
   date-converter:
     title: Datum-Uhrzeit-Konverter
     description: Konvertiere Datum und Uhrzeit in verschiedene Formate.
+    formats:
+      jsLocale: JS-Datumsstring (Locale)
+      iso8601: ISO 8601
+      iso9075: ISO 9075
+      rfc3339: RFC 3339
+      rfc7231: RFC 7231
+      unixTimestamp: Unix-Zeitstempel
+      timestamp: Zeitstempel
+      utc: UTC-Format
+      mongoObjectId: Mongo ObjectID
+      excel: Excel-Datum/-Uhrzeit
+    invalidDate: Dieses Datum ist für dieses Format ungültig
+    inputPlaceholder: Gib hier deinen Datumsstring ein...
+    invalidDatePlaceholder: Ungültiges Datum...
   phone-parser-and-formatter:
     title: Telefonnummer-Parser und -Formatter
-    description: >-
-      Parse, validiere und formatiere Telefonnummern. Erhalte Informationen zur
-      Telefonnummer, wie z. B. die Landesvorwahl, den Typ usw.
+    description: Parse, validiere und formatiere Telefonnummern. Erhalte Informationen zur Telefonnummer, wie z. B. die Landesvorwahl, den Typ usw.
+    validation:
+      invalid: Ungültige Telefonnummer
+    countryCodeLabel: 'Standard-Ländercode:'
+    phonePlaceholder: Telefonnummer eingeben
+    phoneLabel: 'Telefonnummer:'
+    unknown: Unbekannt
   ipv4-subnet-calculator:
     title: IPv4-Subnetzrechner
-    description: >-
-      Parse deine IPv4-CIDR-Blöcke und erhalte alle Informationen, die du über
-      dein Subnetz benötigst.
+    description: Parse deine IPv4-CIDR-Blöcke und erhalte alle Informationen, die du über dein Subnetz benötigst.
+    cannotParse: Diese Adresse kann nicht geparst werden, prüfe das Format
+    sections:
+      netmask: Netzmaske
+      networkAddress: Netzwerkadresse
+      networkMask: Netzwerkmaske
+      networkMaskBinary: Netzwerkmaske binär
+      cidrNotation: CIDR-Notation
+      wildcardMask: Wildcard-Maske
+      networkSize: Netzwerkgröße
+      firstAddress: Erste Adresse
+      lastAddress: Letzte Adresse
+      broadcastAddress: Broadcast-Adresse
+      ipClass: IP-Klasse
+    noBroadcast: Keine Broadcast-Adresse bei dieser Maske
+    unknownClass: Unbekannter Klassentyp
+    inputLabel: Eine IPv4-Adresse mit oder ohne Maske
+    inputPlaceholder: Die IPv4-Adresse...
+    previousBlock: Vorheriger Block
+    nextBlock: Nächster Block
   og-meta-generator:
     title: Open Graph Meta-Generator
     description: Generiere Open Graph- und Social-HTML-Metatags für deine Website.
+    metaTagsLabel: Deine Meta-Tags
   ipv6-ula-generator:
     title: IPv6-ULA-Generator
-    description: >-
-      Generiere deine eigenen lokalen, nicht routbaren IP-Adressen in deinem
-      Netzwerk gemäß RFC4193.
+    description: Generiere deine eigenen lokalen, nicht routbaren IP-Adressen in deinem Netzwerk gemäß RFC4193.
+    alert:
+      title: Info
+      text: 'Dieses Tool verwendet die erste von der IETF vorgeschlagene Methode: Der aktuelle Zeitstempel plus die MAC-Adresse werden mit SHA-1 gehasht, und die unteren 40 Bit werden verwendet, um deine zufällige ULA zu erzeugen.'
+    result:
+      ula: 'IPv6-ULA:'
+      firstBlock: 'Erster routbarer Block:'
+      lastBlock: 'Letzter routbarer Block:'
+    macAddress:
+      placeholder: MAC-Adresse eingeben
+      label: 'MAC-Adresse:'
   hash-text:
     title: Text hashen
-    description: >-
-      Hashe einen Text-String mit der von dir benötigten Funktion: MD5, SHA1,
-      SHA256, SHA224, SHA512, SHA384, SHA3 oder RIPEMD160
+    description: 'Hashe einen Text-String mit der von dir benötigten Funktion: MD5, SHA1, SHA256, SHA224, SHA512, SHA384, SHA3 oder RIPEMD160'
+    textLabel: 'Dein zu hashender Text:'
+    textPlaceholder: Dein zu hashender String...
+    digestEncoding: Digest-Kodierung
+    encoding:
+      binary: Binär (Basis 2)
+      hexadecimal: Hexadezimal (Basis 16)
+      base64: Base64 (Basis 64)
+      base64url: Base64url (Basis 64 mit URL-sicheren Zeichen)
+  file-hash:
+    title: Datei-Hash / Prüfsumme
+    description: Berechne die MD5-, SHA-1-, SHA-256- und SHA-512-Prüfsummen einer Datei komplett in deinem Browser und vergleiche sie mit einem erwarteten Hash.
+    dragAndDrop: Ziehe eine Datei hierher oder klicke, um eine Datei auszuwählen
+    localOnly: Deine Datei verlässt nie dein Gerät — sie wird lokal in deinem Browser gehasht, nichts wird auf einen Server hochgeladen.
+    hashing: Wird gehasht…
+    compareTitle: Mit einer Prüfsumme vergleichen
+    compareHint: Füge die zusammen mit deinem Download veröffentlichte Prüfsumme ein, um zu bestätigen, dass die Datei unversehrt angekommen ist — du musst den Algorithmus nicht auswählen, das Tool erkennt, welcher passt.
+    comparePlaceholder: Erwarteten Hash einfügen, um ihn mit der Datei zu vergleichen…
+    matches: ✓ Stimmt mit der {algo}-Prüfsumme der Datei überein
+    noMatch: ✗ Kein Algorithmus passt zu diesem Hash
   json-to-toml:
     title: JSON zu TOML
     description: Parse und konvertiere JSON zu TOML.
+    inputLabel: Dein JSON
+    inputPlaceholder: Füge hier dein JSON ein...
+    outputLabel: TOML aus deinem JSON
   device-information:
     title: Geräteinformationen
-    description: >-
-      Informationen zu deinem aktuellen Gerät (Bildschirmgröße, Pixelverhältnis,
-      Benutzeragent, ...) erhalten.
+    description: Informationen zu deinem aktuellen Gerät (Bildschirmgröße, Pixelverhältnis, Benutzeragent, ...) erhalten.
+    sections:
+      screen: Bildschirm
+      device: Gerät
+    screen:
+      size: Bildschirmgröße
+      orientation: Ausrichtung
+      orientationAngle: Ausrichtungswinkel
+      colorDepth: Farbtiefe
+      pixelRatio: Pixelverhältnis
+      windowSize: Fenstergröße
+    device:
+      browserVendor: Browserhersteller
+      languages: Sprachen
+      platform: Plattform
+      userAgent: User-Agent
+    unknownValue: unbekannt
   pdf-signature-checker:
     title: PDF-Signaturprüfer
-    description: >-
-      Überprüfe die Signaturen einer PDF-Datei. Eine signierte PDF-Datei enthält
-      eine oder mehrere Signaturen, die verwendet werden können, um
-      festzustellen, ob der Inhalt der Datei seit dem Zeitpunkt der Signierung
-      geändert wurde.
+    description: Überprüfe die Signaturen einer PDF-Datei. Eine signierte PDF-Datei enthält eine oder mehrere Signaturen, die verwendet werden können, um festzustellen, ob der Inhalt der Datei seit dem Zeitpunkt der Signierung geändert wurde.
+    dragDrop: Ziehe eine PDF-Datei hierher oder klicke, um eine Datei auszuwählen
+    noSignatures: In der angegebenen Datei wurden keine Signaturen gefunden.
+    signatureCertificates: 'Zertifikate der Signatur {number}:'
+    status:
+      verified: Die Signatur wurde verifiziert, und die Datei wurde seit der Signierung nicht verändert.
+      integrity: Die Datei wurde nach der Signierung verändert, oder die Signatur passt nicht zu ihr.
+      authenticity: Das Signaturzertifikat konnte keiner vertrauenswürdigen Stelle zugeordnet werden.
+      expired: Ein Zertifikat dieser Signatur ist abgelaufen.
+      unverified: Die Signatur konnte nicht verifiziert werden.
+    details:
+      validityPeriod: Gültigkeitszeitraum
+      issuedBy: Ausgestellt von
+      issuedTo: Ausgestellt für
+      pemCertificate: PEM-Zertifikat
+      certificateName: Zertifikat {number}
+      notBefore: Nicht vor
+      notAfter: Nicht nach
+      commonName: Common Name
+      organizationName: Organisationsname
+      countryName: Land
+      localityName: Ort
+      organizationalUnitName: Organisationseinheit
+      stateOrProvinceName: Bundesland oder Provinz
+      viewPemCert: PEM-Zertifikat anzeigen
   json-minify:
     title: JSON minifizieren
-    description: >-
-      Minifiziere und komprimiere dein JSON, indem unnötige Leerzeichen entfernt
-      werden.
+    description: Minifiziere und komprimiere dein JSON, indem unnötige Leerzeichen entfernt werden.
+    inputLabel: Dein rohes JSON
+    inputPlaceholder: Füge hier dein rohes JSON ein...
+    outputLabel: Minifizierte Version deines JSON
+  jsonpath-query:
+    title: JSONPath-Abfrage
+    description: Daten aus einem JSON-Dokument mit JSONPath-Ausdrücken abfragen und extrahieren.
+    inputLabel: Dein JSON
+    inputPlaceholder: Füge hier dein JSON ein...
+    queryLabel: JSONPath-Ausdruck
+    queryPlaceholder: z. B. $.store.books[*].title
+    resultLabel: Ergebnis
+    invalidJson: Das angegebene JSON ist ungültig.
   ulid-generator:
     title: ULID-Generator
-    description: >-
-      Generiere zufällige Universally Unique Lexicographically Sortable
-      Identifier (ULID).
+    description: Generiere zufällige Universally Unique Lexicographically Sortable Identifier (ULID).
+    quantity: 'Anzahl:'
+    format: 'Format: '
+    formats:
+      raw: Roh
+      json: JSON
+    refresh: Aktualisieren
+    copy: Kopieren
+    copied: ULIDs in die Zwischenablage kopiert
   string-obfuscator:
     title: String-Verschleierer
-    description: >-
-      Verschleiere einen String (wie ein Secret, eine IBAN oder ein Token), um
-      ihn weitergeben zu können und identifizierbar zu machen, ohne seinen
-      Inhalt preiszugeben.
+    description: Verschleiere einen String (wie ein Secret, eine IBAN oder ein Token), um ihn weitergeben zu können und identifizierbar zu machen, ohne seinen Inhalt preiszugeben.
+    inputPlaceholder: Zu verschleiernden String eingeben
+    inputLabel: 'Zu verschleiernder String:'
+    keepFirst: 'Erste beibehalten:'
+    keepLast: 'Letzte beibehalten:'
+    keepSpaces: 'Leerzeichen beibehalten:'
   base-converter:
     title: Ganzzahl-Basiskonverter
-    description: >-
-      Konvertiere Zahlen zwischen verschiedenen Basen (Dezimal, Hexadezimal,
-      Binär, Oktal, Base64, ...).
+    description: Konvertiere Zahlen zwischen verschiedenen Basen (Dezimal, Hexadezimal, Binär, Oktal, Base64, ...).
+    inputNumber: Eingabezahl
+    inputNumberPlaceholder: Gib hier deine Zahl ein (z. B. 42)
+    inputBase: Eingabebasis
+    inputBasePlaceholder: Gib hier deine Eingabebasis ein (z. B. 10)
+    binary: Binär (2)
+    binaryPlaceholder: Die Binärdarstellung erscheint hier...
+    octal: Oktal (8)
+    octalPlaceholder: Die Oktaldarstellung erscheint hier...
+    decimal: Dezimal (10)
+    decimalPlaceholder: Die Dezimaldarstellung erscheint hier...
+    hexadecimal: Hexadezimal (16)
+    hexadecimalPlaceholder: Die Hexadezimaldarstellung erscheint hier...
+    base64: Base64 (64)
+    base64Placeholder: Die Base64-Darstellung erscheint hier...
+    custom: 'Benutzerdefiniert:'
+    customPlaceholder: Basis {base} erscheint hier...
   yaml-to-json-converter:
     title: YAML zu JSON
     description: Konvertiere YAML einfach in JSON mit diesem Live-Online-Konverter.
+    inputLabel: Dein YAML
+    inputPlaceholder: Füge hier dein YAML ein...
+    outputLabel: JSON aus deinem YAML
   uuid-generator:
     title: UUID-Generator
-    description: >-
-      Ein Universally Unique Identifier (UUID) ist eine 128-Bit-Nummer, die zur
-      Identifizierung von Informationen in Computersystemen verwendet wird. Die
-      Anzahl der möglichen UUIDs beträgt 16^32, was 2^128 oder etwa 3,4x10^38
-      entspricht (was ziemlich viel ist!).
+    description: Ein Universally Unique Identifier (UUID) ist eine 128-Bit-Nummer, die zur Identifizierung von Informationen in Computersystemen verwendet wird. Die Anzahl der möglichen UUIDs beträgt 16^32, was 2^128 oder etwa 3,4x10^38 entspricht (was ziemlich viel ist!).
+    version: UUID-Version
+    quantity: Anzahl
+    quantityPlaceholder: Anzahl der UUIDs
+    namespace: Namespace
+    namespacePlaceholder: Namespace
+    name: Name
+    namePlaceholder: Name
+    invalidUuid: Ungültige UUID
+    resultPlaceholder: Deine UUIDs
+    copied: UUIDs in die Zwischenablage kopiert
+    button:
+      copy: Kopieren
+      refresh: Aktualisieren
   ipv4-address-converter:
     title: IPv4-Adresskonverter
-    description: >-
-      Konvertiere eine IP-Adresse in Dezimal, Binär, Hexadezimal oder sogar in
-      IPv6.
+    description: Konvertiere eine IP-Adresse in Dezimal, Binär, Hexadezimal oder sogar in IPv6.
+    labels:
+      decimal: 'Dezimal: '
+      hexadecimal: 'Hexadezimal: '
+      binary: 'Binär: '
+      ipv6: 'IPv6: '
+      ipv6Short: 'IPv6 (kurz): '
+    validation:
+      invalid: Ungültige IPv4-Adresse
+    addressLabel: 'Die IPv4-Adresse:'
+    addressPlaceholder: Die IPv4-Adresse...
+    correctPlaceholder: Gib eine gültige IPv4-Adresse ein
   text-statistics:
     title: Textstatistiken
-    description: >-
-      Informationen zu einem Text erhalten, wie die Anzahl der Zeichen, die
-      Anzahl der Wörter, die Größe usw.
+    description: Informationen zu einem Text erhalten, wie die Anzahl der Zeichen, die Anzahl der Wörter, die Größe usw.
+    placeholder: Dein Text...
+    characterCount: Anzahl Zeichen
+    wordCount: Anzahl Wörter
+    lineCount: Anzahl Zeilen
+    byteSize: Größe in Bytes
   text-to-nato-alphabet:
     title: Text zu NATO-Alphabet
-    description: >-
-      Wandle Text in das NATO-Phonetik-Alphabet für die mündliche Übermittlung
-      um.
+    description: Wandle Text in das NATO-Phonetik-Alphabet für die mündliche Übermittlung um.
+    copied: NATO-Alphabet-String kopiert.
+    inputLabel: Dein Text zur Umwandlung ins NATO-Alphabet
+    inputPlaceholder: Gib hier deinen Text ein...
+    outputLabel: Dein Text im NATO-Alphabet
+    copyButton: NATO-String kopieren
   basic-auth-generator:
     title: Basic-Auth-Generator
-    description: >-
-      Generiere einen Base64-Basic-Auth-Header aus einem Benutzernamen und einem
-      Passwort.
+    description: Generiere einen Base64-Basic-Auth-Header aus einem Benutzernamen und einem Passwort.
+    username: Benutzername
+    usernamePlaceholder: Dein Benutzername...
+    password: Passwort
+    passwordPlaceholder: Dein Passwort...
+    header: 'Authorization-Header:'
+    copyHeader: Header kopieren
+    copied: Header in die Zwischenablage kopiert
   text-to-unicode:
     title: Text zu Unicode
     description: Parse und konvertiere Text in Unicode und umgekehrt.
+    textToUnicodeTitle: Text zu Unicode
+    textInputPlaceholder: z. B. 'Hello Avengers'
+    textInputLabel: Text zur Umwandlung in Unicode eingeben
+    unicodeOutputLabel: Unicode aus deinem Text
+    unicodeOutputPlaceholder: Die Unicode-Darstellung deines Textes erscheint hier
+    copyUnicode: Unicode in die Zwischenablage kopieren
+    unicodeToTextTitle: Unicode zu Text
+    unicodeInputPlaceholder: Unicode eingeben
+    unicodeInputLabel: Unicode zur Umwandlung in Text eingeben
+    textOutputLabel: Text aus deinem Unicode
+    textOutputPlaceholder: Die Textdarstellung deines Unicodes erscheint hier
+    copyText: Text in die Zwischenablage kopieren
   ipv4-range-expander:
     title: IPv4-Bereichserweiterer
-    description: >-
-      Bei Angabe einer Start- und End-IPv4-Adresse berechnet dieses Tool ein
-      gültiges IPv4-Netzwerk mit seiner CIDR-Notation.
+    description: Bei Angabe einer Start- und End-IPv4-Adresse berechnet dieses Tool ein gültiges IPv4-Netzwerk mit seiner CIDR-Notation.
+    startAddress: Startadresse
+    endAddress: Endadresse
+    addressesInRange: Adressen im Bereich
+    cidr: CIDR
+    invalidIpv4: Ungültige IPv4-Adresse
+    startAddressPlaceholder: IPv4-Startadresse...
+    endAddressPlaceholder: IPv4-Endadresse...
+    oldValue: alter Wert
+    newValue: neuer Wert
+    invalidCombinationTitle: Ungültige Kombination aus IPv4-Start- und -Endadresse
+    invalidCombinationText: Die IPv4-Endadresse ist kleiner als die IPv4-Startadresse. Das ist ungültig, und es konnte kein Ergebnis berechnet werden. Meist lässt sich das Problem lösen, indem man Start- und Endadresse vertauscht.
+    switchStartEnd: IPv4-Start- und -Endadresse vertauschen
   text-diff:
     title: Textunterschied
     description: Vergleiche zwei Texte und sieh die Unterschiede zwischen ihnen.
+    language: Sprache
   otp-generator:
     title: OTP-Code-Generator
-    description: >-
-      Generiere und validiere zeitbasierte OTPs (Einmalpasswörter) für
-      Multi-Faktor-Authentifizierung.
+    description: Generiere und validiere zeitbasierte OTPs (Einmalpasswörter) für Multi-Faktor-Authentifizierung.
+    secretValidationBase32: Das Secret muss ein Base32-String sein
+    secretValidationRequired: Bitte gib ein Secret ein
+    secretLabel: Secret
+    secretPlaceholder: Füge dein TOTP-Secret ein...
+    generateTooltip: Neues zufälliges Secret erzeugen
+    nextIn: Nächster in {seconds}s
+    openKeyUri: Key-URI in neuem Tab öffnen
+    secretHexLabel: Secret hexadezimal
+    secretHexPlaceholder: Das Secret in Hex wird hier angezeigt
+    epochLabel: Epoch
+    epochPlaceholder: Die Epoch in Sekunden wird hier angezeigt
+    iteration: Iteration
+    countLabel: 'Zähler:'
+    countPlaceholder: Der Iterationszähler wird hier angezeigt
+    paddedHexLabel: 'Aufgefülltes Hex:'
+    paddedHexPlaceholder: Der Iterationszähler in Hex wird hier angezeigt
+    previous: Vorheriger
+    currentOtp: Aktuelles OTP
+    next: Nächster
+    copied: Kopiert!
+    copyPrevious: Vorheriges OTP kopieren
+    copyCurrent: Aktuelles OTP kopieren
+    copyNext: Nächstes OTP kopieren
   url-encoder:
     title: Kodieren/Decodieren von URL-formatierten Zeichenfolgen
-    description: >-
-      Kodiere zum URL-kodierten Format (auch als "prozentkodiert" bekannt) oder
-      decodiere es.
+    description: Kodiere zum URL-kodierten Format (auch als "prozentkodiert" bekannt) oder decodiere es.
+    encode:
+      title: Kodieren
+      inputLabel: 'Dein String:'
+      inputPlaceholder: Der zu kodierende String
+      outputLabel: 'Dein kodierter String:'
+      outputPlaceholder: Dein kodierter String
+    decode:
+      title: Dekodieren
+      inputLabel: 'Dein kodierter String:'
+      inputPlaceholder: Der zu dekodierende String
+      outputLabel: 'Dein dekodierter String:'
+      outputPlaceholder: Dein dekodierter String
+    parseError: Dieser String kann nicht geparst werden
+    button:
+      copy: Kopieren
+    encodedCopied: Kodierter String in die Zwischenablage kopiert
+    decodedCopied: Dekodierter String in die Zwischenablage kopiert
   text-to-binary:
     title: Text zu ASCII-Binär
     description: Konvertiere Text in seine ASCII-Binärrepräsentation und umgekehrt.
+    textToBinaryTitle: Text zu ASCII-Binär
+    textInputLabel: Text zur Umwandlung in Binär eingeben
+    binaryOutputLabel: Binär aus deinem Text
+    binaryOutputPlaceholder: Die Binärdarstellung deines Textes erscheint hier
+    copyBinary: Binär in die Zwischenablage kopieren
+    binaryToTextTitle: ASCII-Binär zu Text
+    binaryInputLabel: Binär zur Umwandlung in Text eingeben
+    validationMessage: Die Eingabe muss ein gültiger ASCII-Binärstring mit einem Vielfachen von 8 Bit sein
+    textOutputLabel: Text aus deinem Binär
+    textOutputPlaceholder: Die Textdarstellung deines Binärs erscheint hier
+    copyText: Text in die Zwischenablage kopieren
+  jwt-generator:
+    title: JWT-Generator
+    description: Signiere und erzeuge ein JSON Web Token (JWT) aus einem Payload und einem Schlüssel - HS256/384/512, RS, PS, ES und EdDSA. Läuft komplett in deinem Browser; der Schlüssel verlässt nie dein Gerät.
+    options: Optionen
+    algorithm: Algorithmus
+    secret: Secret
+    secretPlaceholder: Dein HMAC-Secret
+    privateKey: Privater Schlüssel (PKCS#8, PEM)
+    payload: Payload
+    payloadPlaceholder: Der JWT-Payload als JSON-Objekt
+    token: Token
+    tokenPlaceholder: Das signierte JWT erscheint hier
+    copyToken: Token kopieren
+    tokenCopied: Token in die Zwischenablage kopiert
+  color-contrast-checker:
+    title: Farbkontrast-Prüfer
+    description: Prüfe das WCAG-Kontrastverhältnis zwischen Text- und Hintergrundfarbe und sieh, welche Barrierefreiheitsstufen (AA / AAA) erfüllt werden.
+    normalText: Normaler Text
+    largeText: Großer Text
+    sections:
+      colors: Farben
+      preview: Vorschau
+      contrastRatio: Kontrastverhältnis
+    textColorLabel: Textfarbe
+    backgroundColorLabel: Hintergrundfarbe
+    invalidColors: Bitte gib zwei gültige CSS-Farben ein.
+    previewLarge: Großer Text — Franz jagt im komplett verwahrlosten Taxi
+    previewNormal: Normaler Text — Franz jagt im komplett verwahrlosten Taxi quer durch Bayern.
+    ratioDescription: WCAG-2.1-Kontrastverhältnis (1:1 bis 21:1)
+    table:
+      content: Inhalt
+      aa: AA
+      aaa: AAA
+    pass: Bestanden
+    fail: Nicht bestanden
+    largeTextNote: Großer Text ist ab 18 pt (24 px) oder ab 14 pt (18,66 px) fett.
+  data-storage-converter:
+    title: Datenspeicher-Konverter
+    description: Rechne Speichergrößen zwischen Bits, Bytes und ihren dezimalen (kB, MB, GB…) und binären (KiB, MiB, GiB…) Vielfachen um.
+    valueToConvert: Umzurechnender Wert
+    from: Von
+    to: Nach
+    result: Ergebnis
+  css-unit-converter:
+    title: CSS-Einheiten-Konverter
+    description: 'Rechne zwischen CSS-Einheiten um: px, rem, em, %, pt, pc, in, cm und mm, mit einer einstellbaren Basis-Schriftgröße für die schriftbezogenen Einheiten.'
+    valueToConvert: Umzurechnender Wert
+    from: Von
+    to: Nach
+    swap: Einheiten tauschen
+    baseFontSize: Basis-Schriftgröße (px)
+    result: Ergebnis
+  text-line-tools:
+    title: Textzeilen-Tools
+    description: Sortiere, dedupliziere, kehre um, mische, nummeriere, trimme und filtere die Zeilen eines Textblocks.
+    sort:
+      none: Keine Sortierung
+      asc: Aufsteigend (A→Z)
+      desc: Absteigend (Z→A)
+      shuffle: Mischen
+      label: Sortieren
+    copied: Ergebnis in die Zwischenablage kopiert
+    input:
+      label: Dein Text
+      placeholder: Füge hier deine Textzeilen ein...
+    operations:
+      title: Operationen
+      trim: Jede Zeile trimmen
+      removeEmpty: Leere Zeilen entfernen
+      unique: Duplikate entfernen
+      reverse: Reihenfolge umkehren
+      number: Zeilen nummerieren
+    output:
+      label: Ergebnis
+      placeholder: Die umgewandelten Zeilen erscheinen hier...
+    button:
+      copy: Ergebnis kopieren
+  json-to-typescript:
+    title: JSON zu TypeScript
+    description: Erzeuge TypeScript-Interfaces aus einem JSON-Objekt oder -Array, verschachtelte Typen werden automatisch extrahiert.
+    inputLabel: Dein JSON
+    inputPlaceholder: Füge hier dein JSON ein...
+    outputLabel: TypeScript-Interfaces
+  csv-to-json:
+    title: CSV zu JSON
+    description: Konvertiere CSV (Komma, Semikolon oder beliebiges Trennzeichen) in JSON, mit korrekter Behandlung von Feldern in Anführungszeichen, maskierten Anführungszeichen und eingebetteten Zeilenumbrüchen.
+    inputLabel: Dein CSV
+    inputPlaceholder: Füge hier dein CSV ein...
+    outputLabel: JSON aus deinem CSV
+    delimiter: Trennzeichen
+    delimiterPlaceholder: ','
+    header: Erste Zeile ist eine Kopfzeile
+  duration-converter:
+    title: Dauer-Konverter
+    description: Rechne eine Dauer zwischen Nanosekunden, Mikrosekunden, Millisekunden, Sekunden, Minuten, Stunden, Tagen und Wochen um, mit einer gut lesbaren Aufschlüsselung.
+    durationLabel: Umzurechnende Dauer
+    fromLabel: Von
+    toLabel: Nach
+    resultLabel: Ergebnis
+    humanReadableLabel: Lesbar
+  html-to-markdown:
+    title: HTML zu Markdown
+    description: Konvertiere HTML in sauberes Markdown, mit Überschriften, Links, Listen, Hervorhebungen und umzäunten Codeblöcken.
+    inputLabel: Dein HTML
+    inputPlaceholder: Füge hier dein HTML ein...
+    outputLabel: Markdown aus deinem HTML
+  string-escape:
+    title: String maskieren / demaskieren
+    description: Maskiere oder demaskiere einen String mit Backslash-Sequenzen (\n, \t, \", \uXXXX…), wie sie in JSON, JavaScript und vielen Programmiersprachen verwendet werden.
+    escape: Maskieren
+    unescape: Demaskieren
+    stringToEscape: Zu maskierender String
+    stringToUnescape: Zu demaskierender String
+    escapePlaceholder: 'Rohen String eingeben, z. B. einen Zeilen
+
+      umbruch...'
+    unescapePlaceholder: Maskierten String eingeben, z. B. einen Zeilen\numbruch...
+    result: Ergebnis
+    resultPlaceholder: Das Ergebnis erscheint hier...
+    copyResult: Ergebnis kopieren
+    copied: Ergebnis in die Zwischenablage kopiert
+  number-to-words:
+    title: Zahl in Wörter
+    description: Schreibe eine Zahl in englischen Wörtern aus (z. B. wird 1234 zu "one thousand two hundred thirty-four"), mit Unterstützung für negative Zahlen und Dezimalzahlen.
+    copied: Wörter in die Zwischenablage kopiert
+    numberLabel: Zahl
+    numberPlaceholder: Zahl eingeben, z. B. 1234.56
+    inWords: In Worten
+    copyWords: Wörter kopieren
+  unicode-inspector:
+    title: Unicode-Inspektor
+    description: 'Untersuche einen String Zeichen für Zeichen: Unicode-Codepoint, Dezimalwert, HTML-Entity sowie UTF-8- / UTF-16-Bytefolgen.'
+    inputLabel: Zu untersuchender Text
+    inputPlaceholder: Text eingeben oder einfügen, um seine Zeichen zu untersuchen...
+    table:
+      char: Zeichen
+      unicode: Unicode
+      decimal: Dezimal
+      html: HTML
+      utf8: UTF-8
+      utf16: UTF-16
+      name: Name
+    characterCount: '{n} Zeichen | {n} Zeichen'
+  markdown-toc-generator:
+    title: Markdown-Inhaltsverzeichnis-Generator
+    description: Erzeuge aus den Überschriften eines Markdown-Dokuments ein verschachteltes Inhaltsverzeichnis mit Ankerlinks im GitHub-Stil.
+    bulletDash: Bindestrich (-)
+    bulletAsterisk: Sternchen (*)
+    bulletOrdered: Nummeriert (1.)
+    levelOption: H1–H{n}
+    copied: Inhaltsverzeichnis in die Zwischenablage kopiert
+    markdownLabel: Dein Markdown
+    markdownPlaceholder: Füge hier dein Markdown ein...
+    listStyleLabel: Listenstil
+    includeUpToLabel: Einschließen bis
+    tocLabel: Inhaltsverzeichnis
+    tocPlaceholder: Das erzeugte Inhaltsverzeichnis erscheint hier...
+    copyButton: Inhaltsverzeichnis kopieren
+  json-sort-keys:
+    title: JSON-Schlüssel sortieren
+    description: Sortiere die Schlüssel eines JSON-Objekts rekursiv, um eine kanonische, diff-freundliche Ausgabe zu erhalten (die Reihenfolge in Arrays bleibt erhalten).
+    inputLabel: Dein JSON
+    inputPlaceholder: Füge hier dein JSON ein...
+    outputLabel: JSON mit sortierten Schlüsseln
+    keyOrder: Schlüsselreihenfolge
+    ascending: Aufsteigend (A→Z)
+    descending: Absteigend (Z→A)
+  ascii-text-drawer:
+    title: ASCII-Art-Text-Generator
+    description: Erstelle ASCII-Art-Text mit vielen Schriftarten und Stilen.
+    textLabel: 'Dein Text:'
+    textPlaceholder: Dein zu zeichnender Text
+    fontLabel: 'Schriftart:'
+    fontPlaceholder: Schriftart auswählen
+    widthLabel: 'Breite:'
+    widthPlaceholder: Breite des Textes
+    loadingFont: Schriftart wird geladen...
+    errorMessage: Die aktuellen Einstellungen haben einen Fehler verursacht.
+    outputLabel: 'ASCII-Art-Text:'
+  email-normalizer:
+    title: E-Mail-Normalisierer
+    description: Normalisiere E-Mail-Adressen in ein Standardformat, um sie leichter vergleichen zu können. Nützlich für Deduplizierung und Datenbereinigung.
+    rawLabel: 'Zu normalisierende E-Mails:'
+    rawPlaceholder: Füge hier deine E-Mails ein (eine pro Zeile)...
+    normalizedLabel: 'Normalisierte E-Mails:'
+    normalizedPlaceholder: Normalisierte E-Mails erscheinen hier...
+    clear: E-Mails leeren
+    copyButton: Normalisierte E-Mails kopieren
+    copied: Normalisierte E-Mails in die Zwischenablage kopiert
+  json-to-xml:
+    title: JSON zu XML
+    description: JSON in XML konvertieren
+    inputLabel: Dein JSON-Inhalt
+    inputPlaceholder: Füge hier deinen JSON-Inhalt ein...
+    outputLabel: Konvertiertes XML
+  markdown-to-html:
+    title: Markdown zu HTML
+    description: Konvertiere Markdown in HTML und drucke es (als PDF)
+    input:
+      placeholder: Dein Markdown-Inhalt...
+      label: 'Dein zu konvertierendes Markdown:'
+    output:
+      label: 'Ausgabe-HTML:'
+    button:
+      print: Als PDF drucken
+  markdown-editor:
+    title: Markdown-Editor
+    description: Schreibe Markdown und sieh das gerenderte HTML-Ergebnis live nebeneinander.
+    input:
+      label: 'Markdown:'
+      placeholder: Gib hier dein Markdown ein...
+    output:
+      label: 'Vorschau:'
+  ocr-image-to-text:
+    title: Bild zu Text (OCR)
+    description: Extrahiere Text aus Bildern und PDFs (Fotos, Screenshots, Scans) mit Tesseract OCR, in über 30 Sprachen, auch stapelweise. Läuft komplett in deinem Browser - Dateien werden nie hochgeladen.
+    warning:
+      skipped: '{n} nicht unterstützte Datei(en) übersprungen: {files}'
+      noFiles: Bitte füge mindestens ein Bild oder PDF hinzu
+      noLanguage: Bitte wähle mindestens eine Sprache aus
+    status:
+      processing: Wird verarbeitet…
+      noText: Kein Text erkannt
+      characters: '{n} Zeichen'
+      error: 'Fehler: {error}'
+      pdfReady: PDF · bereit
+      ready: Bereit
+    copied: Extrahierter Text in die Zwischenablage kopiert
+    progress:
+      loadingEngine: OCR-Engine wird geladen…
+      position: Datei {current}/{total} · {name}
+      renderingPdf: '{position} · PDF wird gerendert…'
+      page: '{position} · Seite {current}/{total}'
+    info:
+      noTextDetected: Es wurde kein Text erkannt
+    error:
+      ocrFailed: 'OCR fehlgeschlagen: {error}'
+    section:
+      files: Dateien
+      options: Optionen
+      extractedText: Extrahierter Text
+    upload:
+      title: Ziehe Bilder oder PDFs hierher oder klicke zum Auswählen
+    button:
+      clearAll: Alle entfernen
+      extract: Text extrahieren
+      copy: Text kopieren
+    languages:
+      label: Sprachen
+      placeholder: Eine oder mehrere Sprachen auswählen
+    quality:
+      label: Qualität
+      best: Beste
+      fast: Schnell
+      hint: „Beste“ ist genauer, aber langsamer und lädt größere Sprachdaten herunter.
+    output:
+      placeholder: Der extrahierte Text erscheint hier
+  regex-memo:
+    title: Regex-Spickzettel
+    description: Spickzettel für reguläre Ausdrücke (Regex) in JavaScript
+  recipe-builder:
+    title: Rezept-Baukasten
+    description: Verkette Tools, sodass die Ausgabe des einen zur Eingabe des nächsten wird. Teile ein Rezept, indem du seinen Link kopierst.
+    input: Eingabe
+    recipe: Rezept
+    output: Ausgabe
+    addStep: Schritt hinzufügen
+    removeStep: Entfernen
+    muteStep: Deaktivieren
+    enableStep: Aktivieren
+    copyOutput: Ausgabe kopieren
+    copyLink: Rezept-Link kopieren
+    outputCopied: Ausgabe in die Zwischenablage kopiert
+    linkCopied: Rezept-Link in die Zwischenablage kopiert
+  regex-tester:
+    title: Regex-Tester
+    description: Teste deine regulären Ausdrücke mit Beispieltext.
+    invalidRegex: Ungültiger Regex
+    regexTitle: Regex
+    regexToTest: 'Zu testender Regex:'
+    regexPlaceholder: Gib den zu testenden Regex ein
+    cheatsheet: Spickzettel für reguläre Ausdrücke anzeigen
+    flags:
+      global: Globale Suche.
+      globalTitle: Globale Suche
+      ignoreCase: Suche ohne Beachtung der Groß-/Kleinschreibung.
+      ignoreCaseTitle: Suche ohne Beachtung der Groß-/Kleinschreibung
+      multiline: Mehrzeilig
+      multilineTitle: Erlaubt ^ und $, neben Zeilenumbrüchen zu matchen.
+      singleline: Einzeilig
+      singlelineTitle: Erlaubt ., Zeilenumbrüche zu matchen.
+      unicode: Unicode
+      unicodeTitle: Unicode; behandelt ein Muster als Folge von Unicode-Codepoints.
+      unicodeSets: Unicode-Sets
+      unicodeSetsTitle: Eine Erweiterung des u-Modus mit mehr Unicode-Funktionen.
+    textToMatch: 'Zu durchsuchender Text:'
+    textPlaceholder: Gib den zu durchsuchenden Text ein
+    matchesTitle: Treffer
+    table:
+      indexInText: Index im Text
+      value: Wert
+      captures: Captures
+      groups: Gruppen
+    noMatch: Kein Treffer
+    sampleTitle: Passender Beispieltext
+    diagramTitle: Regex-Diagramm
+  safelink-decoder:
+    title: Outlook-Safelink-Decoder
+    description: Outlook-SafeLink-Links dekodieren
+    input:
+      placeholder: Deine Outlook-SafeLink-URL...
+      label: 'Deine Outlook-SafeLink-URL:'
+    output:
+      label: 'Dekodierte URL:'
+  xml-to-json:
+    title: XML zu JSON
+    description: XML in JSON konvertieren
+    inputLabel: Dein XML-Inhalt
+    inputPlaceholder: Füge hier deinen XML-Inhalt ein...
+    outputLabel: Konvertiertes JSON

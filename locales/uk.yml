@@ -1,12 +1,19 @@
+pwa:
+  newContent: 'Доступна нова версія.'
+  reload: 'Перезавантажити'
+  dismiss: 'Закрити'
+  offlineReady: 'Застосунок готовий до роботи офлайн.'
 home:
   categories:
-    newestTools: Найновіші інструменти
+    newestTools: 'Найновіші інструменти'
     favoriteTools: 'Ваші улюблені інструменти'
     allTools: 'Усі інструменти'
     favoritesDndToolTip: 'Перетягніть і відпустіть, щоб змінити порядок улюблених'
   subtitle: 'Зручні інструменти для розробників'
   toggleMenu: 'Перемикання меню'
-  home: Головна
+  skipToContent: 'Перейти до вмісту'
+  toolsNavigation: 'Навігація інструментами'
+  home: 'Головна'
   uiLib: 'UI Бібліотека'
   support: 'Підтримка розробки IT Tools'
   buyMeACoffee: 'Купи мені каву'
@@ -28,6 +35,12 @@ home:
     lightMode: 'Світлий режим'
     mode: 'Перемикання темного/світлого режиму'
 about:
+  aiAgents:
+    title: 'ШІ-агенти'
+    toggle: 'Дозволити ШІ-агентам у цьому браузері використовувати ці інструменти'
+    description: 'Коли це ввімкнено, вбудований у ваш браузер ШІ-агент може знаходити й запускати інструменти на цій сторінці через WebMCP. Інструменти працюють у цій вкладці, тож нічого з того, що ви їм передаєте, не надсилається на сервер. За замовчуванням увімкнено; вимкніть тут, якщо бажаєте. Налаштування зберігається лише в цьому браузері.'
+    unsupported: 'Ваш браузер поки не підтримує WebMCP, тому це налаштування тут ні на що не впливає.'
+    local: 'Ви також можете запускати інструменти з ШІ-застосунку на власному комп''ютері за допомогою локального MCP-сервера. За замовчуванням він не встановлений і не ввімкнений; щоб зібрати його, дивіться docs/mcp.md у репозиторії з кодом.'
   content: >
     # Про IT-Tools
 
@@ -54,19 +67,1527 @@ favoriteButton:
   remove: 'Вилучити з обраних'
   add: 'Додати до обраних'
 toolCard:
-  new: Новий
+  new: 'Новий'
 search:
-  label: Пошук
+  label: 'Пошук'
+formatTransformer:
+  importFile: 'Імпортувати файл'
+  download: 'Завантажити'
 tools:
   categories:
     favorite-tools: 'Ваші улюблені інструменти'
-    crypto: Крипта
-    converter: Конвертер
-    web: Веб
+    crypto: 'Крипта'
+    converter: 'Конвертер'
+    web: 'Веб'
     images and videos: 'Зображення та відео'
-    development: Розробка
-    network: Мережа
-    math: Математика
-    measurement: Вимірювання
-    text: Текст
-    data: Дані
+    development: 'Розробка'
+    network: 'Мережа'
+    math: 'Математика'
+    measurement: 'Вимірювання'
+    text: 'Текст'
+    data: 'Дані'
+
+  password-strength-analyser:
+    title: 'Аналізатор надійності пароля'
+    description: 'Дізнайтеся, наскільки надійний ваш пароль, за допомогою цього аналізатора надійності та оцінювача часу зламу, що працює лише на боці клієнта.'
+    passwordPlaceholder: 'Введіть пароль...'
+    crackDuration: 'Час, потрібний для зламу цього пароля перебором'
+    passwordLength: 'Довжина пароля:'
+    entropy: 'Ентропія:'
+    charsetSize: 'Розмір набору символів:'
+    score: 'Оцінка:'
+    note: 'Примітка: '
+    noteText: 'Надійність обчислюється на основі часу, потрібного для зламу пароля методом перебору; можливість атаки за словником не враховується.'
+
+  chronometer:
+    title: 'Секундомір'
+    description: 'Відстежуйте тривалість чого-небудь. По суті, секундомір із простими функціями.'
+    button:
+      start: 'Старт'
+      stop: 'Стоп'
+      reset: 'Скинути'
+
+  token-generator:
+    title: 'Генератор токенів'
+    description: 'Генеруйте випадкові рядки з потрібними символами: великими чи малими літерами, цифрами та/або спецсимволами.'
+    uppercase: 'Великі літери (ABC...)'
+    lowercase: 'Малі літери (abc...)'
+    numbers: 'Цифри (123...)'
+    symbols: 'Символи (!-;...)'
+    length: 'Довжина'
+    tokenPlaceholder: 'Токен...'
+    copied: 'Токен скопійовано в буфер обміну'
+    button:
+      copy: 'Копіювати'
+      refresh: 'Оновити'
+
+  percentage-calculator:
+    title: 'Калькулятор відсотків'
+    description: 'Легко обчислюйте відсоток одного значення від іншого або значення за відсотком.'
+    whatIs: 'Скільки буде'
+    percentOf: '% від'
+    placeholderX: 'X'
+    placeholderY: 'Y'
+    placeholderResult: 'Результат'
+    xIsWhatPercentOfY: 'Скільки відсотків X становить від Y'
+    isWhatPercentOf: 'це скільки відсотків від'
+    increaseDecrease: 'Яке відсоткове збільшення/зменшення'
+    placeholderFrom: 'Від'
+    placeholderTo: 'До'
+
+  svg-placeholder-generator:
+    title: 'Генератор SVG-заповнювачів'
+    description: 'Генеруйте SVG-зображення для використання як заповнювачі у ваших застосунках.'
+    width: 'Ширина (у px)'
+    widthPlaceholder: 'Ширина SVG...'
+    background: 'Фон'
+    height: 'Висота (у px)'
+    heightPlaceholder: 'Висота SVG...'
+    textColor: 'Колір тексту'
+    fontSize: 'Розмір шрифту'
+    fontSizePlaceholder: 'Розмір шрифту...'
+    customText: 'Власний текст'
+    customTextPlaceholder: 'За замовчуванням {width}x{height}'
+    useExactSize: 'Використовувати точний розмір'
+    svgHtmlElement: 'HTML-елемент SVG'
+    svgInBase64: 'SVG у Base64'
+    copySvg: 'Копіювати SVG'
+    copyBase64: 'Копіювати Base64'
+    downloadSvg: 'Завантажити SVG'
+    imageAlt: 'Зображення'
+
+  json-to-csv:
+    title: 'JSON у CSV'
+    description: 'Перетворюйте JSON у CSV з автоматичним визначенням заголовків.'
+    inputLabel: 'Ваш необроблений JSON'
+    inputPlaceholder: 'Вставте сюди необроблений JSON...'
+    outputLabel: 'CSV-версія вашого JSON'
+
+  camera-recorder:
+    title: 'Запис з камери'
+    description: 'Зробіть фото або запишіть відео з вебкамери чи камери.'
+    notSupported: 'Ваш браузер не підтримує запис відео з камери'
+    needPermission: 'Потрібно надати дозвіл на використання камери та мікрофона'
+    permissionBlocked: 'Ваш браузер заблокував запит дозволу або не підтримує його. Надайте дозвіл вручну в налаштуваннях браузера (зазвичай через значок замка в адресному рядку).'
+    grantPermission: 'Надати дозвіл'
+    videoLabel: 'Відео:'
+    selectCamera: 'Виберіть камеру'
+    audioLabel: 'Аудіо:'
+    selectMicrophone: 'Виберіть мікрофон'
+    startWebcam: 'Увімкнути вебкамеру'
+    takeScreenshot: 'Зробити знімок'
+    startRecording: 'Почати запис'
+    pause: 'Пауза'
+    resume: 'Продовжити'
+    stop: 'Зупинити'
+    recordingNotSupported: 'Запис відео не підтримується у вашому браузері'
+    screenshot: 'Знімок'
+    video: 'Відео'
+
+  keycode-info:
+    title: 'Інформація про keycode'
+    description: 'Дізнайтеся JavaScript keycode, code, location і модифікатори будь-якої натиснутої клавіші.'
+    key: 'Клавіша:'
+    keyPlaceholder: 'Назва клавіші...'
+    keycode: 'Keycode:'
+    keycodePlaceholder: 'Keycode...'
+    code: 'Code:'
+    codePlaceholder: 'Code...'
+    location: 'Location:'
+    modifiers: 'Модифікатори:'
+    modifiersPlaceholder: 'Немає'
+    prompt: 'Натисніть на клавіатурі клавішу, про яку хочете отримати інформацію'
+
+  emoji-picker:
+    title: 'Вибір емодзі'
+    description: 'Легко копіюйте та вставляйте емодзі й отримуйте значення unicode та code points кожного емодзі.'
+    searchPlaceholder: 'Пошук емодзі (напр. ''smile'')...'
+    noResults: 'Немає результатів'
+    searchResult: 'Результати пошуку'
+    emojiCopied: 'Емодзі {emoji} скопійовано в буфер обміну'
+    codePointsCopied: 'Code points ''{codePoints}'' скопійовано в буфер обміну'
+    unicodeCopied: 'Unicode ''{unicode}'' скопійовано в буфер обміну'
+
+  color-converter:
+    title: 'Конвертер кольорів'
+    description: 'Перетворюйте кольори між різними форматами (hex, rgb, hsl та назва CSS)'
+    colorPicker: 'вибір кольору'
+    name: 'назва'
+    unknown: 'Невідомо'
+    hexPlaceholder: 'напр. #ff0000'
+    rgbPlaceholder: 'напр. rgb(255, 0, 0)'
+    hslPlaceholder: 'напр. hsl(0, 100%, 50%)'
+    hwbPlaceholder: 'напр. hwb(0, 0%, 0%)'
+    lchPlaceholder: 'напр. lch(53.24, 104.55, 40.85)'
+    cmykPlaceholder: 'напр. cmyk(0, 100%, 100%, 0)'
+    namePlaceholder: 'напр. red'
+
+  x509-certificate-parser:
+    title: 'Аналізатор сертифікатів X.509'
+    description: 'Розберіть і декодуйте сертифікат X.509 (PEM), щоб переглянути його суб''єкт, видавця, термін дії, розширення, відкритий ключ і відбитки.'
+    inputLabel: 'PEM-сертифікат'
+    inputPlaceholder: 'Вставте сюди свій PEM-сертифікат (-----BEGIN CERTIFICATE-----)...'
+    parseError: 'Не вдалося розібрати сертифікат. Переконайтеся, що це дійсний сертифікат X.509 у кодуванні PEM.'
+    subject: 'Суб''єкт'
+    issuer: 'Видавець'
+    validity: 'Термін дії'
+    subjectAltNames: 'Альтернативні імена суб''єкта'
+    details: 'Подробиці'
+    fingerprints: 'Відбитки'
+    commonName: 'Загальне ім''я (CN)'
+    organization: 'Організація (O)'
+    organizationalUnit: 'Підрозділ (OU)'
+    locality: 'Населений пункт (L)'
+    state: 'Область / регіон (ST)'
+    country: 'Країна (C)'
+    notBefore: 'Дійсний з'
+    notAfter: 'Дійсний до'
+    valid: 'Дійсний'
+    expired: 'Прострочений'
+    notYetValid: 'Ще не дійсний'
+    version: 'Версія'
+    serialNumber: 'Серійний номер'
+    signatureAlgorithm: 'Алгоритм підпису'
+    publicKey: 'Відкритий ключ'
+    isCa: 'Центр сертифікації'
+    selfSigned: 'Самопідписаний'
+    yes: 'Так'
+    no: 'Ні'
+
+  bcrypt:
+    title: 'Bcrypt'
+    description: 'Хешуйте та порівнюйте текстові рядки за допомогою bcrypt. Bcrypt — це функція хешування паролів на основі шифру Blowfish.'
+    hash:
+      title: 'Хеш'
+      stringLabel: 'Ваш рядок: '
+      stringPlaceholder: 'Ваш рядок для bcrypt...'
+      saltCount: 'Кількість раундів солі: '
+      saltCountPlaceholder: 'Раунди солі...'
+      copyHash: 'Копіювати хеш'
+    copied: 'Хешований рядок скопійовано в буфер обміну'
+    compare:
+      title: 'Порівняти рядок із хешем'
+      stringLabel: 'Ваш рядок: '
+      stringPlaceholder: 'Ваш рядок для порівняння...'
+      hashLabel: 'Ваш хеш: '
+      hashPlaceholder: 'Ваш хеш для порівняння...'
+      doTheyMatch: 'Чи збігаються? '
+      matchYes: 'Так'
+      matchNo: 'Ні'
+
+  crontab-generator:
+    title: 'Генератор crontab'
+    description: 'Перевіряйте та генеруйте crontab і отримуйте зрозумілий опис розкладу cron.'
+    validation:
+      invalid: 'Цей cron недійсний'
+    form:
+      verbose: 'Детально'
+      use24Hour: '24-годинний формат часу'
+      daysStartAtZero: 'Дні починаються з 0'
+    table:
+      symbol: 'Символ'
+      meaning: 'Значення'
+      example: 'Приклад'
+      equivalent: 'Еквівалент'
+    helpers:
+      anyValue: 'Будь-яке значення'
+      rangeOfValues: 'Діапазон значень'
+      listOfValues: 'Список значень'
+      stepValues: 'Значення з кроком'
+      yearly: 'Раз на рік опівночі 1 січня'
+      annually: 'Те саме, що {''@''}yearly'
+      monthly: 'Раз на місяць опівночі першого дня'
+      weekly: 'Раз на тиждень опівночі в неділю'
+      daily: 'Раз на день опівночі'
+      midnight: 'Те саме, що {''@''}daily'
+      hourly: 'Раз на годину на початку години'
+      reboot: 'Запуск під час старту системи'
+    equivalent:
+      everyMinute: 'Щохвилини'
+      minutes1Through10: 'Хвилини з 1 по 10'
+      atMinutes1And10: 'На 1-й і 10-й хвилинах'
+      every10Minutes: 'Кожні 10 хвилин'
+
+  http-status-codes:
+    title: 'Коди стану HTTP'
+    description: 'Список усіх кодів стану HTTP, їхні назви та значення.'
+    searchResults: 'Результати пошуку'
+    searchPlaceholder: 'Пошук статусу HTTP...'
+    forType: 'Для {type}.'
+
+  sql-prettify:
+    title: 'Форматування SQL'
+    description: 'Форматуйте та впорядковуйте SQL-запити онлайн (підтримуються різні діалекти SQL).'
+    dialectLabel: 'Діалект'
+    dialect:
+      bigquery: 'GCP BigQuery'
+      db2: 'IBM DB2'
+      hive: 'Apache Hive'
+      mariadb: 'MariaDB'
+      mysql: 'MySQL'
+      n1ql: 'Couchbase N1QL'
+      plsql: 'Oracle PL/SQL'
+      postgresql: 'PostgreSQL'
+      redshift: 'Amazon Redshift'
+      spark: 'Spark'
+      sql: 'Стандартний SQL'
+      sqlite: 'sqlite'
+      tsql: 'SQL Server Transact-SQL'
+    keywordCaseLabel: 'Регістр ключових слів'
+    keywordCase:
+      upper: 'ВЕЛИКІ ЛІТЕРИ'
+      lower: 'малі літери'
+      preserve: 'Зберегти'
+    indentStyleLabel: 'Стиль відступів'
+    indentStyle:
+      standard: 'Стандартний'
+      tabularLeft: 'Табличний ліворуч'
+      tabularRight: 'Табличний праворуч'
+    queryLabel: 'Ваш SQL-запит'
+    queryPlaceholder: 'Вставте сюди SQL-запит...'
+    outputLabel: 'Відформатована версія запиту'
+
+  benchmark-builder:
+    title: 'Конструктор бенчмарків'
+    description: 'Легко порівнюйте час виконання завдань за допомогою цього дуже простого онлайн-конструктора бенчмарків.'
+    header:
+      position: 'Позиція'
+      suite: 'Набір'
+      samples: 'Вибірки'
+      mean: 'Середнє'
+      variance: 'Дисперсія'
+    suiteName: 'Назва набору'
+    suiteNamePlaceholder: 'Назва набору...'
+    suiteValues: 'Значення набору'
+    deleteSuite: 'Видалити набір'
+    addSuite: 'Додати набір'
+    unit: 'Одиниця'
+    unitPlaceholder: 'Одиниця (напр.: ms)'
+    resetSuites: 'Скинути набори'
+    copyAsMarkdown: 'Копіювати як таблицю Markdown'
+    copyAsBulletList: 'Копіювати як маркований список'
+    measurePlaceholder: 'Введіть вимір...'
+    deleteValue: 'Видалити це значення'
+    addMeasure: 'Додати вимір'
+
+  git-memo:
+    title: 'Шпаргалка з Git'
+    description: 'Git — це децентралізована система керування версіями. З цією шпаргалкою ви матимете швидкий доступ до найпоширеніших команд git.'
+
+  slugify-string:
+    title: 'Slug із рядка'
+    description: 'Зробіть рядок безпечним для URL, імен файлів та ідентифікаторів.'
+    yourString: 'Рядок для перетворення на slug'
+    stringPlaceholder: 'Введіть рядок (напр.: My file path)'
+    yourSlug: 'Ваш slug'
+    slugPlaceholder: 'Тут з’явиться slug (напр.: my-file-path)'
+    separator: 'Роздільник:'
+    lowercase: 'Малі літери:'
+    copySlug: 'Копіювати slug'
+    copied: 'Slug скопійовано в буфер обміну'
+
+  encryption:
+    title: 'Шифрування / розшифрування тексту'
+    description: 'Шифруйте відкритий текст і розшифровуйте шифротекст автентифікованими шифрами (AES-GCM або ChaCha20-Poly1305) з ключем, отриманим із парольної фрази.'
+    secretKey: 'Ваш секретний ключ:'
+    algorithm: 'Алгоритм шифрування:'
+    outputPlaceholder: 'Хеш вашого рядка'
+    aeadNote: 'Ключ отримується з вашої парольної фрази за допомогою scrypt, а шифротекст автентифікований — з неправильним ключем або зміненим текстом розшифрування не вдасться, замість того щоб повернути сміття. Усе працює локально у вашому браузері. Зверніть увагу, що алгоритм визначається автоматично під час розшифрування, і цей формат несумісний із шифротекстом старих інструментів AES/TripleDES/RC4.'
+    encrypt:
+      title: 'Зашифрувати'
+      textLabel: 'Ваш текст:'
+      textPlaceholder: 'Рядок для шифрування'
+      outputLabel: 'Ваш зашифрований текст:'
+    decrypt:
+      title: 'Розшифрувати'
+      textLabel: 'Ваш зашифрований текст:'
+      outputLabel: 'Ваш розшифрований текст:'
+      errorTitle: 'Помилка розшифрування'
+    unableToDecrypt: 'Не вдалося розшифрувати текст'
+
+  random-port-generator:
+    title: 'Генератор випадкових портів'
+    description: 'Генеруйте випадкові номери портів поза діапазоном «відомих» портів (0-1023).'
+    copy: 'Копіювати'
+    refresh: 'Оновити'
+    copied: 'Порт скопійовано в буфер обміну'
+
+  yaml-prettify:
+    title: 'Форматування YAML'
+    description: 'Перетворіть рядок YAML на зручний для читання формат.'
+    validation:
+      invalid: 'Наданий YAML недійсний.'
+    sortKeys: 'Сортувати ключі:'
+    indentSize: 'Розмір відступу:'
+    rawYamlLabel: 'Ваш необроблений YAML'
+    rawYamlPlaceholder: 'Вставте сюди необроблений YAML...'
+    prettifiedLabel: 'Відформатована версія вашого YAML'
+
+  eta-calculator:
+    title: 'Калькулятор ETA'
+    description: 'Калькулятор ETA (Estimated Time of Arrival, орієнтовний час завершення) для визначення приблизного часу закінчення завдання, наприклад часу завершення й тривалості завантаження файлу.'
+    units:
+      milliseconds: 'мілісекунди'
+      seconds: 'секунди'
+      minutes: 'хвилини'
+      hours: 'години'
+      days: 'дні'
+    example: 'Конкретний приклад, якщо ви миєте 5 тарілок за 3 хвилини, а помити треба 500 тарілок, на все піде 5 годин.'
+    amountToConsume: 'Кількість елементів для обробки'
+    consumptionStartedAt: 'Обробку розпочато о'
+    amountConsumedByTimeSpan: 'Кількість, оброблена за проміжок часу'
+    in: 'за'
+    totalDuration: 'Загальна тривалість'
+    itWillEnd: 'Завершиться '
+
+  roman-numeral-converter:
+    title: 'Конвертер римських чисел'
+    description: 'Перетворюйте римські числа на звичайні та навпаки.'
+    arabicToRoman:
+      title: 'Арабські в римські'
+      rangeError: 'Можна перетворювати лише числа від {min} до {max}'
+    romanToArabic:
+      title: 'Римські в арабські'
+      invalidError: 'Введене значення не є дійсним римським числом'
+    button:
+      copy: 'Копіювати'
+    romanCopied: 'Римське число скопійовано в буфер обміну'
+    arabicCopied: 'Арабське число скопійовано в буфер обміну'
+
+  hmac-generator:
+    title: 'Генератор HMAC'
+    description: 'Обчислює код автентифікації повідомлення на основі хешу (HMAC) за допомогою секретного ключа та улюбленої хеш-функції.'
+    plainTextLabel: 'Відкритий текст для обчислення хешу'
+    plainTextPlaceholder: 'Відкритий текст для обчислення хешу...'
+    secretLabel: 'Секретний ключ'
+    secretPlaceholder: 'Введіть секретний ключ...'
+    hashingFunction: 'Хеш-функція'
+    hashingFunctionPlaceholder: 'Виберіть хеш-функцію...'
+    outputEncoding: 'Кодування результату'
+    outputEncodingPlaceholder: 'Виберіть кодування результату...'
+    encoding:
+      binary: 'Двійкове (base 2)'
+      hexadecimal: 'Шістнадцяткове (base 16)'
+      base64: 'Base64 (base 64)'
+      base64url: 'Base64-url (base 64 з безпечними для URL символами)'
+    hmacLabel: 'HMAC вашого тексту'
+    hmacPlaceholder: 'Результат HMAC...'
+    copyHmac: 'Копіювати HMAC'
+
+  bip39-generator:
+    title: 'Генератор парольних фраз BIP39'
+    description: 'Згенеруйте парольну фразу BIP39 з наявної або випадкової мнемоніки чи отримайте мнемоніку з парольної фрази.'
+    language: 'Мова:'
+    entropy: 'Ентропія (seed):'
+    entropyPlaceholder: 'Ваш рядок...'
+    passphrase: 'Парольна фраза (мнемоніка):'
+    passphrasePlaceholder: 'Ваша мнемоніка...'
+    entropyLengthError: 'Довжина ентропії має бути >= 16, <= 32 і кратною 4'
+    entropyHexError: 'Ентропія має бути шістнадцятковим рядком'
+    invalidMnemonic: 'Недійсна мнемоніка'
+    entropyCopied: 'Ентропію скопійовано в буфер обміну'
+    passphraseCopied: 'Парольну фразу скопійовано в буфер обміну'
+
+  base64-file-converter:
+    title: 'Конвертер файлів Base64'
+    description: 'Перетворіть рядок, файл або зображення на представлення base64.'
+    base64ToFile: 'Base64 у файл'
+    fileName: 'Ім''я файлу'
+    fileNamePlaceholder: 'Ім''я файлу для завантаження'
+    extension: 'Розширення'
+    extensionPlaceholder: 'Розширення'
+    base64InputPlaceholder: 'Вставте сюди рядок base64 вашого файлу...'
+    invalidBase64: 'Недійсний рядок base64'
+    previewImage: 'Попередній перегляд зображення'
+    downloadFile: 'Завантажити файл'
+    fileToBase64: 'Файл у base64'
+    fileUploadTitle: 'Перетягніть файл сюди або клацніть, щоб вибрати файл'
+    fileBase64Placeholder: 'Тут буде файл у base64'
+    copy: 'Копіювати'
+    base64Copied: 'Рядок base64 скопійовано в буфер обміну'
+
+  list-converter:
+    title: 'Конвертер списків'
+    description: 'Цей інструмент обробляє дані в стовпцях і застосовує до кожного рядка різні зміни (транспонування, додавання префікса й суфікса, розворот списку, сортування, переведення в нижній регістр, обрізання значень).'
+    inputLabel: 'Ваші вхідні дані'
+    inputPlaceholder: 'Вставте сюди вхідні дані...'
+    outputLabel: 'Ваші перетворені дані'
+
+  base64-string-converter:
+    title: 'Кодувальник/декодувальник рядків Base64'
+    description: 'Просто кодуйте й декодуйте рядки в представлення base64.'
+    sections:
+      stringToBase64: 'Рядок у base64'
+      base64ToString: 'Base64 у рядок'
+    encodeUrlSafe: 'Кодувати безпечно для URL'
+    decodeUrlSafe: 'Декодувати безпечно для URL'
+    input:
+      label: 'Рядок для кодування'
+      placeholder: 'Вставте сюди свій рядок...'
+    output:
+      label: 'Base64 рядка'
+      placeholder: 'Тут з''явиться base64-кодування вашого рядка'
+    b64input:
+      label: 'Рядок base64 для декодування'
+      placeholder: 'Ваш рядок base64...'
+    decoded:
+      label: 'Декодований рядок'
+      placeholder: 'Тут з''явиться декодований рядок'
+    button:
+      copyBase64: 'Копіювати base64'
+      copyDecoded: 'Копіювати декодований рядок'
+    copied:
+      base64: 'Рядок base64 скопійовано в буфер обміну'
+      string: 'Рядок скопійовано в буфер обміну'
+    validation:
+      invalid: 'Недійсний рядок base64'
+
+  toml-to-yaml:
+    title: 'TOML у YAML'
+    description: 'Розбирайте та перетворюйте TOML у YAML.'
+    inputLabel: 'Ваш TOML'
+    inputPlaceholder: 'Вставте сюди свій TOML...'
+    outputLabel: 'YAML з вашого TOML'
+
+  math-evaluator:
+    title: 'Обчислювач виразів'
+    description: 'Калькулятор для обчислення математичних виразів. Можна використовувати функції sqrt, cos, sin, abs тощо.'
+    expressionPlaceholder: 'Ваш математичний вираз (напр.: 2*sqrt(6) )...'
+    result: 'Результат '
+
+  json-to-yaml-converter:
+    title: 'Конвертер JSON у YAML'
+    description: 'Просто перетворюйте JSON у YAML за допомогою цього онлайн-конвертера в реальному часі.'
+    inputLabel: 'Ваш JSON'
+    inputPlaceholder: 'Вставте сюди свій JSON...'
+    outputLabel: 'YAML з вашого JSON'
+
+  url-parser:
+    title: 'Аналізатор URL'
+    description: 'Розберіть URL на окремі складові (протокол, origin, параметри, порт, ім''я користувача-пароль, ...)'
+    invalidUrl: 'Недійсний URL'
+    properties:
+      protocol: 'Протокол'
+      username: 'Ім''я користувача'
+      password: 'Пароль'
+      hostname: 'Ім''я хоста'
+      port: 'Порт'
+      path: 'Шлях'
+      params: 'Параметри'
+    input:
+      label: 'URL для розбору:'
+      placeholder: 'URL для розбору...'
+
+  iban-validator-and-parser:
+    title: 'Валідатор і аналізатор IBAN'
+    description: 'Перевіряйте та розбирайте номери IBAN. Дізнайтеся, чи дійсний IBAN, і отримайте країну, BBAN, ознаку QR-IBAN та зручний формат IBAN.'
+    inputPlaceholder: 'Введіть IBAN для перевірки...'
+    isValid: 'Чи дійсний IBAN?'
+    errors: 'Помилки IBAN'
+    isQrIban: 'Чи є IBAN QR-IBAN?'
+    countryCode: 'Код країни'
+    bban: 'BBAN'
+    friendlyFormat: 'Зручний формат IBAN'
+    examplesTitle: 'Приклади дійсних IBAN'
+
+  user-agent-parser:
+    title: 'Аналізатор user-agent'
+    description: 'Визначайте та розбирайте браузер, рушій, ОС, CPU та тип/модель пристрою з рядка user-agent.'
+    uaLabel: 'Рядок user agent'
+    uaPlaceholder: 'Вставте сюди свій user-agent...'
+    sections:
+      browser: 'Браузер'
+      engine: 'Рушій'
+      os: 'ОС'
+      device: 'Пристрій'
+      cpu: 'CPU'
+    labels:
+      name: 'Назва'
+      version: 'Версія'
+      model: 'Модель'
+      type: 'Тип'
+      vendor: 'Виробник'
+      architecture: 'Архітектура'
+    fallback:
+      browserName: 'Назва браузера недоступна'
+      browserVersion: 'Версія браузера недоступна'
+      engineName: 'Назва рушія недоступна'
+      engineVersion: 'Версія рушія недоступна'
+      osName: 'Назва ОС недоступна'
+      osVersion: 'Версія ОС недоступна'
+      deviceModel: 'Модель пристрою недоступна'
+      deviceType: 'Тип пристрою недоступний'
+      deviceVendor: 'Виробник пристрою недоступний'
+      cpuArchitecture: 'Архітектура CPU недоступна'
+
+  numeronym-generator:
+    title: 'Генератор нумеронімів'
+    description: 'Нумеронім — це слово, у якому для скорочення використовується число. Наприклад, "i18n" — це нумеронім слова "internationalization", де 18 означає кількість літер між першою i та останньою n у слові.'
+    wordPlaceholder: 'Введіть слово, напр. ''internationalization'''
+    numeronymPlaceholder: 'Тут з''явиться нумеронім, напр. ''i18n'''
+
+  case-converter:
+    title: 'Конвертер регістру'
+    description: 'Змінюйте регістр рядка, обираючи між різними форматами'
+    yourString: 'Ваш рядок:'
+    placeholder: 'Ваш рядок...'
+    lowercase: 'Нижній регістр:'
+    uppercase: 'Верхній регістр:'
+    camelcase: 'Camelcase:'
+    capitalcase: 'Capitalcase:'
+    constantcase: 'Constantcase:'
+    dotcase: 'Dotcase:'
+    traincase: 'Traincase:'
+    nocase: 'Nocase:'
+    kebabcase: 'Kebabcase:'
+    pascalcase: 'Pascalcase:'
+    pascalsnakecase: 'Pascal snake case:'
+    pathcase: 'Pathcase:'
+    sentencecase: 'Sentencecase:'
+    snakecase: 'Snakecase:'
+    mockingcase: 'Mockingcase:'
+
+  html-entities:
+    title: 'Екранування HTML-сутностей'
+    description: 'Екрануйте HTML-сутності або скасуйте їх екранування (заміна символів <,>, &, " та \'' на їхню HTML-версію)'
+    escape:
+      title: 'Екранувати HTML-сутності'
+      inputLabel: 'Ваш рядок:'
+      inputPlaceholder: 'Рядок для екранування'
+      outputLabel: 'Ваш екранований рядок:'
+      outputPlaceholder: 'Ваш екранований рядок'
+    unescape:
+      title: 'Скасувати екранування HTML-сутностей'
+      inputLabel: 'Ваш екранований рядок:'
+      inputPlaceholder: 'Рядок для скасування екранування'
+      outputLabel: 'Ваш рядок без екранування:'
+      outputPlaceholder: 'Ваш рядок без екранування'
+    button:
+      copy: 'Копіювати'
+
+  json-prettify:
+    title: 'Форматування JSON'
+    description: 'Перетворіть рядок JSON на зручний для читання формат.'
+    invalidJson: 'Наданий JSON недійсний.'
+    sortKeysLabel: 'Сортувати ключі:'
+    indentSizeLabel: 'Розмір відступу:'
+    rawJsonLabel: 'Ваш необроблений JSON'
+    rawJsonPlaceholder: 'Вставте сюди необроблений JSON...'
+    prettifiedLabel: 'Відформатована версія вашого JSON'
+
+  docker-run-to-docker-compose-converter:
+    title: 'Конвертер docker run у Docker compose'
+    description: 'Перетворює команди "docker run" на файли docker-compose!'
+    input:
+      label: 'Ваша команда docker run:'
+      placeholder: 'Команда docker run для перетворення...'
+    button:
+      download: 'Завантажити docker-compose.yml'
+    alert:
+      notComposable: 'Ці параметри неможливо перенести в docker-compose'
+      notImplemented: 'Ці параметри ще не реалізовані, тому їх не перенесено в docker-compose'
+      errors: 'Виникли такі помилки'
+
+  mac-address-lookup:
+    title: 'Пошук за MAC-адресою'
+    description: 'Дізнайтеся постачальника та виробника пристрою за його MAC-адресою.'
+    macAddress:
+      label: 'MAC-адреса:'
+      placeholder: 'Введіть MAC-адресу'
+    vendorInfo: 'Інформація про постачальника:'
+    loading: 'Завантаження бази постачальників…'
+    unknownVendor: 'Невідомий постачальник для цієї адреси'
+    button:
+      copy: 'Копіювати інформацію про постачальника'
+    copied: 'Інформацію про постачальника скопійовано в буфер обміну'
+
+  mime-types:
+    title: 'MIME-типи'
+    description: 'Перетворюйте MIME-типи на розширення файлів і навпаки.'
+    mimeToExtensionTitle: 'MIME-тип у розширення'
+    mimeToExtensionDescription: 'Дізнайтеся, які розширення файлів пов''язані з MIME-типом'
+    mimeTypePlaceholder: 'Виберіть MIME-тип... (напр.: application/pdf)'
+    extensionsOfFiles: 'Розширення файлів із'
+    mimeTypeSuffix: 'MIME-типом:'
+    extensionToMimeTitle: 'Розширення файлу в MIME-тип'
+    extensionToMimeDescription: 'Дізнайтеся, який MIME-тип пов''язаний із розширенням файлу'
+    mimeTypeAssociated: 'MIME-тип, пов''язаний із розширенням'
+    fileExtensionSuffix: 'розширення файлу:'
+    mimeTypesColumn: 'MIME-типи'
+    extensionsColumn: 'Розширення'
+
+  toml-to-json:
+    title: 'TOML у JSON'
+    description: 'Розбирайте та перетворюйте TOML у JSON.'
+    inputLabel: 'Ваш TOML'
+    inputPlaceholder: 'Вставте сюди свій TOML...'
+    outputLabel: 'JSON з вашого TOML'
+
+  lorem-ipsum-generator:
+    title: 'Генератор lorem ipsum'
+    description: 'Lorem ipsum — це текст-заповнювач, який зазвичай використовують, щоб показати візуальний вигляд документа чи шрифту без змістовного вмісту'
+    copied: 'Lorem ipsum скопійовано в буфер обміну'
+    paragraphs: 'Абзаци'
+    sentencesPerParagraph: 'Речень в абзаці'
+    wordsPerSentence: 'Слів у реченні'
+    startWithLoremIpsum: 'Починати з lorem ipsum?'
+    asHtml: 'Як HTML?'
+    outputPlaceholder: 'Ваш lorem ipsum...'
+    copy: 'Копіювати'
+    refresh: 'Оновити'
+
+  qrcode-generator:
+    title: 'Генератор QR-кодів'
+    description: 'Згенеруйте та завантажте QR-код для URL (або просто тексту) і налаштуйте кольори фону та переднього плану.'
+    text: 'Текст:'
+    textPlaceholder: 'Ваше посилання або текст...'
+    foregroundColor: 'Колір переднього плану:'
+    backgroundColor: 'Колір фону:'
+    errorResistance: 'Стійкість до помилок:'
+    download: 'Завантажити QR-код'
+
+  wifi-qrcode-generator:
+    title: 'Генератор QR-кодів для Wi-Fi'
+    description: 'Генеруйте та завантажуйте QR-коди для швидкого підключення до мереж Wi-Fi.'
+    encryptionMethod: 'Метод шифрування'
+    noPassword: 'Без пароля'
+    wpaWpa2: 'WPA/WPA2'
+    wep: 'WEP'
+    wpa2Eap: 'WPA2-EAP'
+    ssid: 'SSID:'
+    ssidPlaceholder: 'SSID вашої мережі Wi-Fi...'
+    hiddenSsid: 'Прихований SSID'
+    password: 'Пароль:'
+    passwordPlaceholder: 'Пароль вашої мережі Wi-Fi...'
+    eapMethod: 'Метод EAP'
+    identity: 'Ідентифікатор:'
+    identityPlaceholder: 'Ваш ідентифікатор EAP...'
+    anonymous: 'Анонімно?'
+    eapPhase2Method: 'Метод EAP фази 2'
+    foregroundColor: 'Колір переднього плану:'
+    backgroundColor: 'Колір фону:'
+    downloadQrCode: 'Завантажити QR-код'
+
+  xml-formatter:
+    title: 'Форматування XML'
+    description: 'Перетворіть рядок XML на зручний для читання формат.'
+    inputLabel: 'Ваш XML'
+    inputPlaceholder: 'Вставте сюди свій XML...'
+    outputLabel: 'Відформатований XML'
+
+  temperature-converter:
+    title: 'Конвертер температури'
+    description: 'Перетворення температури в градусах Кельвіна, Цельсія, Фаренгейта, Ранкіна, Деліля, Ньютона, Реомюра та Ремера.'
+    kelvin: 'Кельвін'
+    celsius: 'Цельсій'
+    fahrenheit: 'Фаренгейт'
+    rankine: 'Ранкін'
+    delisle: 'Деліль'
+    newton: 'Ньютон'
+    reaumur: 'Реомюр'
+    romer: 'Ремер'
+
+  chmod-calculator:
+    title: 'Калькулятор chmod'
+    description: 'Обчислюйте права доступу та команди chmod за допомогою цього онлайн-калькулятора chmod.'
+    scopes:
+      read: 'Читання (4)'
+      write: 'Запис (2)'
+      execute: 'Виконання (1)'
+    headers:
+      owner: 'Власник (u)'
+      group: 'Група (g)'
+      public: 'Інші (o)'
+
+  rsa-key-pair-generator:
+    title: 'Генератор пар ключів RSA'
+    description: 'Згенеруйте нову випадкову пару закритого й відкритого ключів RSA у форматі PEM.'
+    bits: 'Біти:'
+    bitsError: 'Кількість бітів має бути 256 <= bits <= 16384 і кратною 8'
+    refresh: 'Оновити пару ключів'
+    publicKey: 'Відкритий ключ'
+    privateKey: 'Закритий ключ'
+
+  html-wysiwyg-editor:
+    title: 'HTML-редактор WYSIWYG'
+    description: 'Онлайн-редактор HTML WYSIWYG із широкими можливостями, що одразу генерує вихідний код вмісту.'
+    bold: 'Жирний'
+    italic: 'Курсив'
+    strike: 'Закреслений'
+    inlineCode: 'Вбудований код'
+    heading1: 'Заголовок 1'
+    heading2: 'Заголовок 2'
+    heading3: 'Заголовок 3'
+    heading4: 'Заголовок 4'
+    bulletList: 'Маркований список'
+    orderedList: 'Нумерований список'
+    codeBlock: 'Блок коду'
+    blockquote: 'Цитата'
+    hardBreak: 'Розрив рядка'
+    clearFormat: 'Очистити форматування'
+    undo: 'Скасувати'
+    redo: 'Повторити'
+
+  yaml-to-toml:
+    title: 'YAML у TOML'
+    description: 'Розбирайте та перетворюйте YAML у TOML.'
+    inputLabel: 'Ваш YAML'
+    inputPlaceholder: 'Вставте сюди свій YAML...'
+    outputLabel: 'TOML з вашого YAML'
+
+  mac-address-generator:
+    title: 'Генератор MAC-адрес'
+    description: 'Введіть кількість і префікс. MAC-адреси буде згенеровано у вибраному регістрі (верхньому чи нижньому)'
+    quantity: 'Кількість:'
+    prefix: 'Префікс MAC-адреси:'
+    prefixPlaceholder: 'Задайте префікс, напр. 64:16:7F'
+    case: 'Регістр:'
+    uppercase: 'Верхній'
+    lowercase: 'Нижній'
+    separator: 'Роздільник:'
+    separatorNone: 'Немає'
+    refresh: 'Оновити'
+    copy: 'Копіювати'
+    copied: 'MAC-адреси скопійовано в буфер обміну'
+
+  json-diff:
+    title: 'Порівняння JSON'
+    description: 'Порівняйте два об''єкти JSON і отримайте відмінності між ними.'
+    invalidJson: 'Недійсний формат JSON'
+    firstJson:
+      label: 'Ваш перший JSON'
+      placeholder: 'Вставте сюди перший JSON...'
+    compareJson:
+      label: 'JSON для порівняння'
+      placeholder: 'Вставте сюди JSON для порівняння...'
+    onlyShowDifferences: 'Показувати лише відмінності'
+    jsonAreTheSame: 'Надані JSON однакові'
+
+  jwt-parser:
+    title: 'Аналізатор JWT'
+    description: 'Розберіть і декодуйте JSON Web Token (JWT) та перегляньте його вміст.'
+    sections:
+      header: 'Заголовок'
+      payload: 'Payload'
+    validation:
+      invalid: 'Недійсний JWT'
+    jwtLabel: 'JWT для декодування'
+    jwtPlaceholder: 'Вставте сюди свій токен...'
+
+  date-converter:
+    title: 'Конвертер дати й часу'
+    description: 'Перетворюйте дату й час у різні формати'
+    formats:
+      jsLocale: 'Локальний рядок дати JS'
+      iso8601: 'ISO 8601'
+      iso9075: 'ISO 9075'
+      rfc3339: 'RFC 3339'
+      rfc7231: 'RFC 7231'
+      unixTimestamp: 'Unix timestamp'
+      timestamp: 'Timestamp'
+      utc: 'Формат UTC'
+      mongoObjectId: 'Mongo ObjectID'
+      excel: 'Дата/час Excel'
+    invalidDate: 'Ця дата недійсна для цього формату'
+    inputPlaceholder: 'Вставте сюди рядок дати...'
+    invalidDatePlaceholder: 'Недійсна дата...'
+
+  phone-parser-and-formatter:
+    title: 'Аналізатор і форматувальник телефонних номерів'
+    description: 'Розбирайте, перевіряйте та форматуйте телефонні номери. Отримуйте інформацію про номер, як-от код країни, тип тощо.'
+    validation:
+      invalid: 'Недійсний номер телефону'
+    countryCodeLabel: 'Код країни за замовчуванням:'
+    phonePlaceholder: 'Введіть номер телефону'
+    phoneLabel: 'Номер телефону:'
+    unknown: 'Невідомо'
+
+  ipv4-subnet-calculator:
+    title: 'Калькулятор підмереж IPv4'
+    description: 'Розберіть свої CIDR-блоки IPv4 і отримайте всю потрібну інформацію про підмережу.'
+    cannotParse: 'Не вдається розібрати цю адресу, перевірте формат'
+    sections:
+      netmask: 'Маска мережі'
+      networkAddress: 'Адреса мережі'
+      networkMask: 'Маска мережі'
+      networkMaskBinary: 'Маска мережі у двійковому вигляді'
+      cidrNotation: 'Нотація CIDR'
+      wildcardMask: 'Wildcard-маска'
+      networkSize: 'Розмір мережі'
+      firstAddress: 'Перша адреса'
+      lastAddress: 'Остання адреса'
+      broadcastAddress: 'Широкомовна адреса'
+      ipClass: 'Клас IP'
+    noBroadcast: 'З цією маскою немає широкомовної адреси'
+    unknownClass: 'Невідомий тип класу'
+    inputLabel: 'Адреса IPv4 з маскою або без'
+    inputPlaceholder: 'Адреса IPv4...'
+    previousBlock: 'Попередній блок'
+    nextBlock: 'Наступний блок'
+
+  og-meta-generator:
+    title: 'Генератор метатегів Open Graph'
+    description: 'Генеруйте HTML-метатеги Open Graph і для соцмереж для свого вебсайту.'
+    metaTagsLabel: 'Ваші метатеги'
+
+  ipv6-ula-generator:
+    title: 'Генератор IPv6 ULA'
+    description: 'Генеруйте власні локальні немаршрутизовані IP-адреси для своєї мережі відповідно до RFC4193.'
+    alert:
+      title: 'Інформація'
+      text: 'Цей інструмент використовує перший метод, запропонований IETF, — поточну позначку часу плюс MAC-адресу, хешовані SHA1, і молодші 40 бітів для генерації випадкової ULA.'
+    result:
+      ula: 'IPv6 ULA:'
+      firstBlock: 'Перший маршрутизований блок:'
+      lastBlock: 'Останній маршрутизований блок:'
+    macAddress:
+      placeholder: 'Введіть MAC-адресу'
+      label: 'MAC-адреса:'
+
+  hash-text:
+    title: 'Хешування тексту'
+    description: 'Хешуйте текстовий рядок потрібною функцією: MD5, SHA1, SHA256, SHA224, SHA512, SHA384, SHA3 або RIPEMD160'
+    textLabel: 'Текст для хешування:'
+    textPlaceholder: 'Рядок для хешування...'
+    digestEncoding: 'Кодування дайджесту'
+    encoding:
+      binary: 'Двійкове (base 2)'
+      hexadecimal: 'Шістнадцяткове (base 16)'
+      base64: 'Base64 (base 64)'
+      base64url: 'Base64url (base 64 з безпечними для URL символами)'
+
+  file-hash:
+    title: 'Хеш / контрольна сума файлу'
+    description: 'Обчисліть контрольні суми MD5, SHA-1, SHA-256 і SHA-512 файлу повністю у браузері та звірте його з очікуваним хешем.'
+    dragAndDrop: 'Перетягніть файл сюди або клацніть, щоб вибрати файл'
+    localOnly: 'Ваш файл ніколи не залишає пристрій — він хешується локально у браузері, нічого не завантажується на жоден сервер.'
+    hashing: 'Хешування…'
+    compareTitle: 'Звірити з контрольною сумою'
+    compareHint: 'Вставте контрольну суму, опубліковану разом із завантаженням, щоб переконатися, що файл надійшов неушкодженим, — алгоритм вибирати не потрібно, інструмент сам визначить, який збігається.'
+    comparePlaceholder: 'Вставте очікуваний хеш, щоб звірити його з файлом…'
+    matches: '✓ Збігається з контрольною сумою {algo} файлу'
+    noMatch: '✗ Жоден алгоритм не відповідає цьому хешу'
+
+  json-to-toml:
+    title: 'JSON у TOML'
+    description: 'Розбирайте та перетворюйте JSON у TOML.'
+    inputLabel: 'Ваш JSON'
+    inputPlaceholder: 'Вставте сюди свій JSON...'
+    outputLabel: 'TOML з вашого JSON'
+
+  device-information:
+    title: 'Інформація про пристрій'
+    description: 'Отримайте інформацію про свій поточний пристрій (розмір екрана, pixel ratio, user agent, ...)'
+    sections:
+      screen: 'Екран'
+      device: 'Пристрій'
+    screen:
+      size: 'Розмір екрана'
+      orientation: 'Орієнтація'
+      orientationAngle: 'Кут орієнтації'
+      colorDepth: 'Глибина кольору'
+      pixelRatio: 'Pixel ratio'
+      windowSize: 'Розмір вікна'
+    device:
+      browserVendor: 'Виробник браузера'
+      languages: 'Мови'
+      platform: 'Платформа'
+      userAgent: 'User agent'
+    unknownValue: 'невідомо'
+
+  pdf-signature-checker:
+    title: 'Перевірка підписів PDF'
+    description: 'Перевірте підписи PDF-файлу. Підписаний PDF містить один або кілька підписів, за якими можна визначити, чи змінювався вміст файлу після підписання.'
+    dragDrop: 'Перетягніть PDF-файл сюди або клацніть, щоб вибрати файл'
+    noSignatures: 'У наданому файлі не знайдено підписів.'
+    signatureCertificates: 'Сертифікати підпису {number}:'
+    status:
+      verified: 'Підпис перевірено, файл не змінювався після підписання.'
+      integrity: 'Файл змінено після підписання, або підпис йому не відповідає.'
+      authenticity: 'Не вдалося простежити сертифікат підпису до довіреного центру.'
+      expired: 'Строк дії одного із сертифікатів цього підпису минув.'
+      unverified: 'Не вдалося перевірити підпис.'
+    details:
+      validityPeriod: 'Термін дії'
+      issuedBy: 'Ким виданий'
+      issuedTo: 'Кому виданий'
+      pemCertificate: 'PEM-сертифікат'
+      certificateName: 'Сертифікат {number}'
+      notBefore: 'Дійсний з'
+      notAfter: 'Дійсний до'
+      commonName: 'Загальне ім''я'
+      organizationName: 'Назва організації'
+      countryName: 'Назва країни'
+      localityName: 'Назва населеного пункту'
+      organizationalUnitName: 'Назва підрозділу'
+      stateOrProvinceName: 'Назва області чи регіону'
+      viewPemCert: 'Переглянути PEM-сертифікат'
+
+  json-minify:
+    title: 'Мініфікація JSON'
+    description: 'Мініфікуйте та стискайте JSON, видаляючи зайві пробіли.'
+    inputLabel: 'Ваш необроблений JSON'
+    inputPlaceholder: 'Вставте сюди необроблений JSON...'
+    outputLabel: 'Мініфікована версія вашого JSON'
+
+  jsonpath-query:
+    title: 'Запит JSONPath'
+    description: 'Робіть запити й витягуйте дані з JSON-документа за допомогою виразів JSONPath.'
+    inputLabel: 'Ваш JSON'
+    inputPlaceholder: 'Вставте сюди свій JSON...'
+    queryLabel: 'Вираз JSONPath'
+    queryPlaceholder: 'напр. $.store.books[*].title'
+    resultLabel: 'Результат'
+    invalidJson: 'Наданий JSON недійсний.'
+
+  ulid-generator:
+    title: 'Генератор ULID'
+    description: 'Генеруйте випадкові Universally Unique Lexicographically Sortable Identifier (ULID).'
+    quantity: 'Кількість:'
+    format: 'Формат: '
+    formats:
+      raw: 'Без обробки'
+      json: 'JSON'
+    refresh: 'Оновити'
+    copy: 'Копіювати'
+    copied: 'ULID скопійовано в буфер обміну'
+
+  string-obfuscator:
+    title: 'Обфускатор рядків'
+    description: 'Обфускуйте рядок (наприклад, секрет, IBAN чи токен), щоб ним можна було поділитися й ідентифікувати, не розкриваючи вмісту.'
+    inputPlaceholder: 'Введіть рядок для обфускації'
+    inputLabel: 'Рядок для обфускації:'
+    keepFirst: 'Залишити перші:'
+    keepLast: 'Залишити останні:'
+    keepSpaces: 'Зберігати пробіли:'
+
+  base-converter:
+    title: 'Конвертер систем числення'
+    description: 'Перетворюйте число між різними системами числення (десятковою, шістнадцятковою, двійковою, вісімковою, base64, ...)'
+    inputNumber: 'Вхідне число'
+    inputNumberPlaceholder: 'Введіть число (напр.: 42)'
+    inputBase: 'Вхідна основа'
+    inputBasePlaceholder: 'Введіть вхідну основу (напр.: 10)'
+    binary: 'Двійкова (2)'
+    binaryPlaceholder: 'Тут з''явиться двійкова версія...'
+    octal: 'Вісімкова (8)'
+    octalPlaceholder: 'Тут з''явиться вісімкова версія...'
+    decimal: 'Десяткова (10)'
+    decimalPlaceholder: 'Тут з''явиться десяткова версія...'
+    hexadecimal: 'Шістнадцяткова (16)'
+    hexadecimalPlaceholder: 'Тут з''явиться шістнадцяткова версія...'
+    base64: 'Base64 (64)'
+    base64Placeholder: 'Тут з''явиться версія Base64...'
+    custom: 'Власна:'
+    customPlaceholder: 'Тут з''явиться основа {base}...'
+
+  yaml-to-json-converter:
+    title: 'Конвертер YAML у JSON'
+    description: 'Просто перетворюйте YAML у JSON за допомогою цього онлайн-конвертера в реальному часі.'
+    inputLabel: 'Ваш YAML'
+    inputPlaceholder: 'Вставте сюди свій YAML...'
+    outputLabel: 'JSON з вашого YAML'
+
+  uuid-generator:
+    title: 'Генератор UUID'
+    description: 'Universally Unique Identifier (UUID) — це 128-бітне число для ідентифікації інформації в комп''ютерних системах. Кількість можливих UUID становить 16^32, тобто 2^128, або близько 3,4x10^38 (а це дуже багато!).'
+    version: 'Версія UUID'
+    quantity: 'Кількість'
+    quantityPlaceholder: 'Кількість UUID'
+    namespace: 'Простір імен'
+    namespacePlaceholder: 'Простір імен'
+    name: 'Ім''я'
+    namePlaceholder: 'Ім''я'
+    invalidUuid: 'Недійсний UUID'
+    resultPlaceholder: 'Ваші UUID'
+    copied: 'UUID скопійовано в буфер обміну'
+    button:
+      copy: 'Копіювати'
+      refresh: 'Оновити'
+
+  ipv4-address-converter:
+    title: 'Конвертер адрес IPv4'
+    description: 'Перетворіть IP-адресу в десяткове, двійкове, шістнадцяткове або навіть IPv6-представлення.'
+    labels:
+      decimal: 'Десяткова: '
+      hexadecimal: 'Шістнадцяткова: '
+      binary: 'Двійкова: '
+      ipv6: 'IPv6: '
+      ipv6Short: 'IPv6 (скорочена): '
+    validation:
+      invalid: 'Недійсна адреса IPv4'
+    addressLabel: 'Адреса IPv4:'
+    addressPlaceholder: 'Адреса IPv4...'
+    correctPlaceholder: 'Введіть правильну адресу IPv4'
+
+  text-statistics:
+    title: 'Статистика тексту'
+    description: 'Отримайте інформацію про текст — кількість символів, кількість слів, розмір у байтах, ...'
+    placeholder: 'Ваш текст...'
+    characterCount: 'Кількість символів'
+    wordCount: 'Кількість слів'
+    lineCount: 'Кількість рядків'
+    byteSize: 'Розмір у байтах'
+
+  text-to-nato-alphabet:
+    title: 'Текст в алфавіт НАТО'
+    description: 'Перетворюйте текст у фонетичний алфавіт НАТО для усної передачі.'
+    copied: 'Рядок в алфавіті НАТО скопійовано.'
+    inputLabel: 'Текст для перетворення у фонетичний алфавіт НАТО'
+    inputPlaceholder: 'Введіть свій текст...'
+    outputLabel: 'Ваш текст у фонетичному алфавіті НАТО'
+    copyButton: 'Копіювати рядок НАТО'
+
+  basic-auth-generator:
+    title: 'Генератор Basic auth'
+    description: 'Згенеруйте заголовок basic auth у base64 з імені користувача та пароля.'
+    username: 'Ім''я користувача'
+    usernamePlaceholder: 'Ваше ім''я користувача...'
+    password: 'Пароль'
+    passwordPlaceholder: 'Ваш пароль...'
+    header: 'Заголовок Authorization:'
+    copyHeader: 'Копіювати заголовок'
+    copied: 'Заголовок скопійовано в буфер обміну'
+
+  text-to-unicode:
+    title: 'Текст у Unicode'
+    description: 'Розбирайте та перетворюйте текст в unicode і навпаки'
+    textToUnicodeTitle: 'Текст у Unicode'
+    textInputPlaceholder: 'напр. ''Hello Avengers'''
+    textInputLabel: 'Введіть текст для перетворення в unicode'
+    unicodeOutputLabel: 'Unicode з вашого тексту'
+    unicodeOutputPlaceholder: 'Тут з''явиться unicode-представлення вашого тексту'
+    copyUnicode: 'Копіювати unicode в буфер обміну'
+    unicodeToTextTitle: 'Unicode у текст'
+    unicodeInputPlaceholder: 'Вхідний Unicode'
+    unicodeInputLabel: 'Введіть unicode для перетворення в текст'
+    textOutputLabel: 'Текст із вашого Unicode'
+    textOutputPlaceholder: 'Тут з''явиться текстове представлення вашого unicode'
+    copyText: 'Копіювати текст у буфер обміну'
+
+  ipv4-range-expander:
+    title: 'Розширювач діапазонів IPv4'
+    description: 'За початковою та кінцевою адресами IPv4 цей інструмент обчислює дійсну підмережу IPv4 разом із її нотацією CIDR.'
+    startAddress: 'Початкова адреса'
+    endAddress: 'Кінцева адреса'
+    addressesInRange: 'Адрес у діапазоні'
+    cidr: 'CIDR'
+    invalidIpv4: 'Недійсна адреса IPv4'
+    startAddressPlaceholder: 'Початкова адреса IPv4...'
+    endAddressPlaceholder: 'Кінцева адреса IPv4...'
+    oldValue: 'старе значення'
+    newValue: 'нове значення'
+    invalidCombinationTitle: 'Недійсна комбінація початкової та кінцевої адрес IPv4'
+    invalidCombinationText: 'Кінцева адреса IPv4 менша за початкову. Це недопустимо, і результат обчислити неможливо. У більшості випадків проблему можна розв''язати, помінявши початкову й кінцеву адреси місцями.'
+    switchStartEnd: 'Поміняти місцями початкову й кінцеву адреси IPv4'
+
+  text-diff:
+    title: 'Порівняння тексту'
+    description: 'Порівняйте два тексти або фрагменти коду й перегляньте відмінності між ними з підсвічуванням синтаксису для JSON, XML, YAML та інших.'
+    language: 'Мова'
+
+  otp-generator:
+    title: 'Генератор OTP-кодів'
+    description: 'Генеруйте та перевіряйте одноразові паролі на основі часу (OTP) для багатофакторної автентифікації.'
+    secretValidationBase32: 'Секрет має бути рядком base32'
+    secretValidationRequired: 'Укажіть секрет'
+    secretLabel: 'Секрет'
+    secretPlaceholder: 'Вставте свій секрет TOTP...'
+    generateTooltip: 'Згенерувати новий випадковий секрет'
+    nextIn: 'Наступний через {seconds} с'
+    openKeyUri: 'Відкрити Key URI в новій вкладці'
+    secretHexLabel: 'Секрет у шістнадцятковому вигляді'
+    secretHexPlaceholder: 'Тут буде показано секрет у hex'
+    epochLabel: 'Epoch'
+    epochPlaceholder: 'Тут буде показано epoch у секундах'
+    iteration: 'Ітерація'
+    countLabel: 'Лічильник:'
+    countPlaceholder: 'Тут буде показано лічильник ітерацій'
+    paddedHexLabel: 'Доповнений hex:'
+    paddedHexPlaceholder: 'Тут буде показано лічильник ітерацій у hex'
+    previous: 'Попередній'
+    currentOtp: 'Поточний OTP'
+    next: 'Наступний'
+    copied: 'Скопійовано!'
+    copyPrevious: 'Копіювати попередній OTP'
+    copyCurrent: 'Копіювати поточний OTP'
+    copyNext: 'Копіювати наступний OTP'
+
+  url-encoder:
+    title: 'Кодування/декодування рядків у форматі URL'
+    description: 'Кодуйте текст у формат URL-encoded (також відомий як "percent-encoded") або декодуйте з нього.'
+    encode:
+      title: 'Кодувати'
+      inputLabel: 'Ваш рядок:'
+      inputPlaceholder: 'Рядок для кодування'
+      outputLabel: 'Ваш закодований рядок:'
+      outputPlaceholder: 'Ваш закодований рядок'
+    decode:
+      title: 'Декодувати'
+      inputLabel: 'Ваш закодований рядок:'
+      inputPlaceholder: 'Рядок для декодування'
+      outputLabel: 'Ваш декодований рядок:'
+      outputPlaceholder: 'Ваш декодований рядок'
+    parseError: 'Неможливо розібрати цей рядок'
+    button:
+      copy: 'Копіювати'
+    encodedCopied: 'Закодований рядок скопійовано в буфер обміну'
+    decodedCopied: 'Декодований рядок скопійовано в буфер обміну'
+
+  text-to-binary:
+    title: 'Текст у двійковий ASCII'
+    description: 'Перетворюйте текст у двійкове представлення ASCII і навпаки.'
+    textToBinaryTitle: 'Текст у двійковий ASCII'
+    textInputLabel: 'Введіть текст для перетворення у двійковий код'
+    binaryOutputLabel: 'Двійковий код вашого тексту'
+    binaryOutputPlaceholder: 'Тут з''явиться двійкове представлення вашого тексту'
+    copyBinary: 'Копіювати двійковий код у буфер обміну'
+    binaryToTextTitle: 'Двійковий ASCII у текст'
+    binaryInputLabel: 'Введіть двійковий код для перетворення в текст'
+    validationMessage: 'Двійковий код має бути дійсним двійковим рядком ASCII, кратним 8 бітам'
+    textOutputLabel: 'Текст із вашого двійкового коду'
+    textOutputPlaceholder: 'Тут з''явиться текстове представлення вашого двійкового коду'
+    copyText: 'Копіювати текст у буфер обміну'
+
+  jwt-generator:
+    title: 'Генератор JWT'
+    description: 'Підпишіть і згенеруйте JSON Web Token (JWT) з payload і ключа — HS256/384/512, RS, PS, ES та EdDSA. Працює повністю у вашому браузері; ключ ніколи не залишає пристрій.'
+    options: 'Параметри'
+    algorithm: 'Алгоритм'
+    secret: 'Секрет'
+    secretPlaceholder: 'Ваш секрет HMAC'
+    privateKey: 'Закритий ключ (PKCS#8, PEM)'
+    payload: 'Payload'
+    payloadPlaceholder: 'Payload JWT як об''єкт JSON'
+    token: 'Токен'
+    tokenPlaceholder: 'Тут з''явиться підписаний JWT'
+    copyToken: 'Копіювати токен'
+    tokenCopied: 'Токен скопійовано в буфер обміну'
+
+  color-contrast-checker:
+    title: 'Перевірка контрастності кольорів'
+    description: 'Перевірте коефіцієнт контрастності WCAG між кольором тексту й фону та дізнайтеся, яким рівням доступності (AA / AAA) він відповідає.'
+    normalText: 'Звичайний текст'
+    largeText: 'Великий текст'
+    sections:
+      colors: 'Кольори'
+      preview: 'Попередній перегляд'
+      contrastRatio: 'Коефіцієнт контрастності'
+    textColorLabel: 'Колір тексту'
+    backgroundColorLabel: 'Колір фону'
+    invalidColors: 'Введіть два дійсні кольори CSS.'
+    previewLarge: 'Великий текст — швидка бура лисиця'
+    previewNormal: 'Звичайний текст — швидка бура лисиця стрибає через ледачого пса.'
+    ratioDescription: 'Коефіцієнт контрастності WCAG 2.1 (від 1:1 до 21:1)'
+    table:
+      content: 'Вміст'
+      aa: 'AA'
+      aaa: 'AAA'
+    pass: 'Пройдено'
+    fail: 'Не пройдено'
+    largeTextNote: 'Великий текст — це 18pt (24px) або 14pt (18.66px) жирним і більше.'
+
+  data-storage-converter:
+    title: 'Конвертер обсягу даних'
+    description: 'Перетворюйте розміри цифрових даних між бітами, байтами та їхніми десятковими (kB, MB, GB…) і двійковими (KiB, MiB, GiB…) кратними.'
+    valueToConvert: 'Значення для перетворення'
+    from: 'З'
+    to: 'У'
+    result: 'Результат'
+
+  css-unit-converter:
+    title: 'Конвертер одиниць CSS'
+    description: 'Перетворюйте між одиницями CSS: px, rem, em, %, pt, pc, in, cm і mm, з налаштовуваним базовим розміром шрифту для відносних одиниць.'
+    valueToConvert: 'Значення для перетворення'
+    from: 'З'
+    to: 'У'
+    swap: 'Поміняти одиниці'
+    baseFontSize: 'Базовий розмір шрифту (px)'
+    result: 'Результат'
+
+  text-line-tools:
+    title: 'Інструменти для рядків тексту'
+    description: 'Сортуйте, видаляйте дублікати, розвертайте, перемішуйте, нумеруйте, обрізайте та фільтруйте рядки блоку тексту.'
+    sort:
+      none: 'Без сортування'
+      asc: 'За зростанням (A→Z)'
+      desc: 'За спаданням (Z→A)'
+      shuffle: 'Перемішати'
+      label: 'Сортування'
+    copied: 'Результат скопійовано в буфер обміну'
+    input:
+      label: 'Ваш текст'
+      placeholder: 'Вставте сюди рядки тексту...'
+    operations:
+      title: 'Операції'
+      trim: 'Обрізати пробіли в кожному рядку'
+      removeEmpty: 'Видалити порожні рядки'
+      unique: 'Видалити дублікати'
+      reverse: 'Зворотний порядок'
+      number: 'Нумерувати рядки'
+    output:
+      label: 'Результат'
+      placeholder: 'Тут з''являться перетворені рядки...'
+    button:
+      copy: 'Копіювати результат'
+
+  json-to-typescript:
+    title: 'JSON у TypeScript'
+    description: 'Генеруйте інтерфейси TypeScript з об''єкта чи масиву JSON з автоматичним виділенням вкладених типів.'
+    inputLabel: 'Ваш JSON'
+    inputPlaceholder: 'Вставте сюди свій JSON...'
+    outputLabel: 'Інтерфейси TypeScript'
+
+  csv-to-json:
+    title: 'CSV у JSON'
+    description: 'Перетворюйте CSV (з комою, крапкою з комою чи будь-яким роздільником) у JSON з правильною обробкою полів у лапках, екранованих лапок і вбудованих переносів рядків.'
+    inputLabel: 'Ваш CSV'
+    inputPlaceholder: 'Вставте сюди свій CSV...'
+    outputLabel: 'JSON з вашого CSV'
+    delimiter: 'Роздільник'
+    delimiterPlaceholder: ','
+    header: 'Перший рядок — заголовок'
+
+  duration-converter:
+    title: 'Конвертер тривалості'
+    description: 'Перетворюйте тривалість між наносекундами, мікросекундами, мілісекундами, секундами, хвилинами, годинами, днями й тижнями з розбивкою у зрозумілому вигляді.'
+    durationLabel: 'Тривалість для перетворення'
+    fromLabel: 'З'
+    toLabel: 'У'
+    resultLabel: 'Результат'
+    humanReadableLabel: 'У зрозумілому вигляді'
+
+  html-to-markdown:
+    title: 'HTML у Markdown'
+    description: 'Перетворюйте HTML у чистий Markdown із заголовками, посиланнями, списками, виділенням і блоками коду.'
+    inputLabel: 'Ваш HTML'
+    inputPlaceholder: 'Вставте сюди свій HTML...'
+    outputLabel: 'Markdown з вашого HTML'
+
+  string-escape:
+    title: 'Екранування рядків'
+    description: 'Екрануйте рядок або скасуйте екранування за допомогою послідовностей зі зворотною скісною рискою (\n, \t, \", \uXXXX…), як у JSON, JavaScript і багатьох мовах програмування.'
+    escape: 'Екранувати'
+    unescape: 'Скасувати екранування'
+    stringToEscape: 'Рядок для екранування'
+    stringToUnescape: 'Рядок для скасування екранування'
+    escapePlaceholder: "Введіть необроблений рядок, напр. з переносом\nрядка..."
+    unescapePlaceholder: 'Введіть екранований рядок, напр. з переносом\nрядка...'
+    result: 'Результат'
+    resultPlaceholder: 'Тут з''явиться результат...'
+    copyResult: 'Копіювати результат'
+    copied: 'Результат скопійовано в буфер обміну'
+
+  number-to-words:
+    title: 'Число словами'
+    description: 'Запишіть число англійськими словами (напр. 1234 стає "one thousand two hundred thirty-four") з підтримкою від''ємних і дробових чисел.'
+    copied: 'Слова скопійовано в буфер обміну'
+    numberLabel: 'Число'
+    numberPlaceholder: 'Введіть число, напр. 1234.56'
+    inWords: 'Словами'
+    copyWords: 'Копіювати слова'
+
+  unicode-inspector:
+    title: 'Інспектор Unicode'
+    description: 'Перегляньте рядок посимвольно: кодова точка Unicode, десяткове значення, HTML-сутність і послідовності байтів UTF-8 / UTF-16.'
+    inputLabel: 'Текст для перегляду'
+    inputPlaceholder: 'Введіть або вставте текст, щоб переглянути його символи...'
+    table:
+      char: 'Символ'
+      unicode: 'Unicode'
+      decimal: 'Десяткове'
+      html: 'HTML'
+      utf8: 'UTF-8'
+      utf16: 'UTF-16'
+      name: 'Назва'
+    characterCount: '{n} символ | {n} символів'
+
+  markdown-toc-generator:
+    title: 'Генератор змісту Markdown'
+    description: 'Згенеруйте вкладений зміст із якірними посиланнями у стилі GitHub із заголовків документа Markdown.'
+    bulletDash: 'Дефіс (-)'
+    bulletAsterisk: 'Зірочка (*)'
+    bulletOrdered: 'Нумерований (1.)'
+    levelOption: 'H1–H{n}'
+    copied: 'Зміст скопійовано в буфер обміну'
+    markdownLabel: 'Ваш Markdown'
+    markdownPlaceholder: 'Вставте сюди свій Markdown...'
+    listStyleLabel: 'Стиль списку'
+    includeUpToLabel: 'Включати до'
+    tocLabel: 'Зміст'
+    tocPlaceholder: 'Тут з''явиться згенерований зміст...'
+    copyButton: 'Копіювати зміст'
+
+  json-sort-keys:
+    title: 'Сортування ключів JSON'
+    description: 'Рекурсивно сортуйте ключі об''єкта JSON, щоб отримати канонічний, зручний для порівняння результат (порядок у масивах зберігається).'
+    inputLabel: 'Ваш JSON'
+    inputPlaceholder: 'Вставте сюди свій JSON...'
+    outputLabel: 'JSON із відсортованими ключами'
+    keyOrder: 'Порядок ключів'
+    ascending: 'За зростанням (A→Z)'
+    descending: 'За спаданням (Z→A)'
+
+  ascii-text-drawer:
+    title: 'Генератор ASCII-арту з тексту'
+    description: 'Створюйте ASCII-арт із тексту з багатьма шрифтами та стилями.'
+    textLabel: 'Ваш текст:'
+    textPlaceholder: 'Текст для малювання'
+    fontLabel: 'Шрифт:'
+    fontPlaceholder: 'Виберіть шрифт'
+    widthLabel: 'Ширина:'
+    widthPlaceholder: 'Ширина тексту'
+    loadingFont: 'Завантаження шрифту...'
+    errorMessage: 'Поточні налаштування призвели до помилки.'
+    outputLabel: 'Текст ASCII-арт:'
+
+  email-normalizer:
+    title: 'Нормалізатор email'
+    description: 'Нормалізуйте адреси email до стандартного формату для зручнішого порівняння. Корисно для видалення дублікатів і очищення даних.'
+    rawLabel: 'Email для нормалізації:'
+    rawPlaceholder: 'Вставте сюди адреси email (по одній на рядок)...'
+    normalizedLabel: 'Нормалізовані email:'
+    normalizedPlaceholder: 'Тут з''являться нормалізовані адреси email...'
+    clear: 'Очистити email'
+    copyButton: 'Копіювати нормалізовані email'
+    copied: 'Нормалізовані email скопійовано в буфер обміну'
+
+  json-to-xml:
+    title: 'JSON у XML'
+    description: 'Перетворюйте JSON у XML'
+    inputLabel: 'Ваш вміст JSON'
+    inputPlaceholder: 'Вставте сюди вміст JSON...'
+    outputLabel: 'Перетворений XML'
+
+  markdown-to-html:
+    title: 'Markdown у HTML'
+    description: 'Перетворюйте Markdown у HTML і друкуйте (у PDF)'
+    input:
+      placeholder: 'Ваш вміст Markdown...'
+      label: 'Markdown для перетворення:'
+    output:
+      label: 'Вихідний HTML:'
+    button:
+      print: 'Друкувати в PDF'
+
+  markdown-editor:
+    title: 'Редактор Markdown'
+    description: 'Пишіть Markdown і бачте відрендерений HTML наживо, поруч.'
+    input:
+      label: 'Markdown:'
+      placeholder: 'Введіть свій Markdown...'
+    output:
+      label: 'Попередній перегляд:'
+
+  ocr-image-to-text:
+    title: 'Зображення в текст (OCR)'
+    description: 'Витягуйте текст із зображень і PDF (фото, знімків екрана, сканів) за допомогою Tesseract OCR понад 30 мовами, пакетно. Працює повністю у вашому браузері — файли ніколи не завантажуються на сервер.'
+    warning:
+      skipped: 'Пропущено непідтримуваних файлів ({n}): {files}'
+      noFiles: 'Додайте принаймні одне зображення або PDF'
+      noLanguage: 'Виберіть принаймні одну мову'
+    status:
+      processing: 'Обробка…'
+      noText: 'Текст не виявлено'
+      characters: 'Символів: {n}'
+      error: 'Помилка: {error}'
+      pdfReady: 'PDF · готово'
+      ready: 'Готово'
+    copied: 'Витягнутий текст скопійовано в буфер обміну'
+    progress:
+      loadingEngine: 'Завантаження рушія OCR…'
+      position: 'Файл {current}/{total} · {name}'
+      renderingPdf: '{position} · рендеринг PDF…'
+      page: '{position} · сторінка {current}/{total}'
+    info:
+      noTextDetected: 'Текст не виявлено'
+    error:
+      ocrFailed: 'Помилка OCR: {error}'
+    section:
+      files: 'Файли'
+      options: 'Параметри'
+      extractedText: 'Витягнутий текст'
+    upload:
+      title: 'Перетягніть сюди зображення або PDF чи клацніть, щоб вибрати'
+    button:
+      clearAll: 'Очистити все'
+      extract: 'Витягти текст'
+      copy: 'Копіювати текст'
+    languages:
+      label: 'Мови'
+      placeholder: 'Виберіть одну або кілька мов'
+    quality:
+      label: 'Якість'
+      best: 'Найкраща'
+      fast: 'Швидка'
+      hint: 'Найкраща якість точніша, але повільніша й завантажує більші мовні дані.'
+    output:
+      placeholder: 'Тут з''явиться витягнутий текст'
+
+  regex-memo:
+    title: 'Шпаргалка з regex'
+    description: 'Шпаргалка з регулярних виразів (Regex) у JavaScript'
+
+  recipe-builder:
+    title: 'Конструктор рецептів'
+    description: 'Об''єднуйте інструменти в ланцюжок, щоб результат одного ставав вхідними даними наступного. Діліться рецептом, копіюючи його посилання.'
+    input: 'Вхідні дані'
+    recipe: 'Рецепт'
+    output: 'Результат'
+    addStep: 'Додати крок'
+    removeStep: 'Видалити'
+    muteStep: 'Вимкнути'
+    enableStep: 'Увімкнути'
+    copyOutput: 'Копіювати результат'
+    copyLink: 'Копіювати посилання на рецепт'
+    outputCopied: 'Результат скопійовано в буфер обміну'
+    linkCopied: 'Посилання на рецепт скопійовано в буфер обміну'
+
+  regex-tester:
+    title: 'Тестувальник regex'
+    description: 'Тестуйте регулярні вирази на прикладі тексту.'
+    invalidRegex: 'Недійсний regex'
+    regexTitle: 'Regex'
+    regexToTest: 'Regex для тестування:'
+    regexPlaceholder: 'Введіть regex для тестування'
+    cheatsheet: 'Переглянути шпаргалку з регулярних виразів'
+    flags:
+      global: 'Глобальний пошук.'
+      globalTitle: 'Глобальний пошук'
+      ignoreCase: 'Пошук без урахування регістру.'
+      ignoreCaseTitle: 'Пошук без урахування регістру'
+      multiline: 'Багаторядковий'
+      multilineTitle: 'Дозволяє ^ і $ збігатися поруч із символами нового рядка.'
+      singleline: 'Однорядковий'
+      singlelineTitle: 'Дозволяє . збігатися із символами нового рядка.'
+      unicode: 'Unicode'
+      unicodeTitle: 'Unicode; шаблон обробляється як послідовність кодових точок Unicode.'
+      unicodeSets: 'Unicode Sets'
+      unicodeSetsTitle: 'Покращена версія режиму u з більшими можливостями Unicode.'
+    textToMatch: 'Текст для зіставлення:'
+    textPlaceholder: 'Введіть текст для зіставлення'
+    matchesTitle: 'Збіги'
+    table:
+      indexInText: 'Індекс у тексті'
+      value: 'Значення'
+      captures: 'Захоплення'
+      groups: 'Групи'
+    noMatch: 'Немає збігів'
+    sampleTitle: 'Приклад тексту, що збігається'
+    diagramTitle: 'Діаграма regex'
+
+  safelink-decoder:
+    title: 'Декодувальник Outlook Safelink'
+    description: 'Декодуйте посилання Outlook SafeLink'
+    input:
+      placeholder: 'Ваш URL Outlook SafeLink...'
+      label: 'Ваш URL Outlook SafeLink:'
+    output:
+      label: 'Декодований URL:'
+
+  xml-to-json:
+    title: 'XML у JSON'
+    description: 'Перетворюйте XML у JSON'
+    inputLabel: 'Ваш вміст XML'
+    inputPlaceholder: 'Вставте сюди вміст XML...'
+    outputLabel: 'Перетворений JSON'

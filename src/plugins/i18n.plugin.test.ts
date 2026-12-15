@@ -3,11 +3,17 @@ import { createApp } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { i18nPlugin, setLocale, supportedLocales, translate } from './i18n.plugin';
 
-function withI18n<T>(read: (i18n: { locale: { value: string }; t: (key: string) => string }) => T): T {
+interface I18n {
+  locale: { value: string };
+  t: (key: string) => string;
+  mergeLocaleMessage: (locale: string, messages: Record<string, unknown>) => void;
+}
+
+function withI18n<T>(read: (i18n: I18n) => T): T {
   let result!: T;
   const app = createApp({
     setup() {
-      result = read(useI18n());
+      result = read(useI18n({ useScope: 'global' }) as unknown as I18n);
       return () => null;
     },
   });
@@ -44,7 +50,9 @@ describe('i18n plugin', () => {
   });
 
   it('falls back to English for keys a locale lacks', async () => {
+    // Every shipped locale is complete, so add a key that only English has.
+    withI18n(({ mergeLocaleMessage }) => mergeLocaleMessage('en', { test: { onlyInEnglish: 'English only' } }));
     await setLocale('fr');
-    expect(withI18n(({ t }) => t('tools.base64-string-converter.title'))).toBe('Base64 string encoder/decoder');
+    expect(withI18n(({ t }) => t('test.onlyInEnglish'))).toBe('English only');
   });
 });
