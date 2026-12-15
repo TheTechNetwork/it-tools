@@ -3,7 +3,7 @@ import { createPinia } from 'pinia';
 import { createApp } from 'vue';
 
 import App from './App.vue';
-import { i18nPlugin } from './plugins/i18n.plugin';
+import { i18nPlugin, setLocale } from './plugins/i18n.plugin';
 
 import { naive } from './plugins/naive.plugin';
 
@@ -28,4 +28,6 @@ app.use(i18nPlugin);
 app.use(router);
 app.use(naive);
 
-app.mount('#app');
+// A language other than English is fetched on demand: load the saved one
+// before mounting, so the first render is already in that language.
+setLocale(localStorage.getItem('locale')).finally(() => app.mount('#app'));
