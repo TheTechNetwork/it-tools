@@ -300,8 +300,8 @@ importers:
         specifier: 1.4.4
         version: 1.4.4
       oui-data:
-        specifier: 2.1.76
-        version: 2.1.76
+        specifier: 2.1.77
+        version: 2.1.77
       pdf-signature-reader:
         specifier: npm:@unabandoned/pdf-signature-reader@1.4.5
         version: '@unabandoned/pdf-signature-reader@1.4.5'
@@ -4646,8 +4646,8 @@ packages:
   orderedmap@2.1.1:
     resolution: {integrity: sha512-TvAWxi0nDe1j/rtMcWcIj94+Ffe6n7zhow33h40SKxmsmozs6dz/e+EajymfoFcHd7sxNn8yHM8839uixMOV6g==}
 
-  oui-data@2.1.76:
-    resolution: {integrity: sha512-IDDhUfl7a0mj+pb8YUEwUyl/UImWrH1zmG2357GNPmzFS7mh9tiD1i5EpdGs6BCKUQUppwgAn/XNoqkMfplAUQ==}
+  oui-data@2.1.77:
+    resolution: {integrity: sha512-yjvmKilWB3yWMKQj86w5YtWDWhsn9t6TIDQSj3Oh0Csz74ga+YPdR3BJJuNctuEXQpxuDQL7NgJKp33+LYwahg==}
 
   own-keys@1.0.2:
     resolution: {integrity: sha512-19YVAg7T+WTrxggPukVq7DjTv6+PJ867TmhCvBsYwmbFCsZd344rq2Ld1p0wo8f8Qrrhgp82c6FJRqdXWtSEhg==}
@@ -10443,7 +10443,7 @@ snapshots:
 
   orderedmap@2.1.1: {}
 
-  oui-data@2.1.76: {}
+  oui-data@2.1.77: {}
 
   own-keys@1.0.2:
     dependencies:
