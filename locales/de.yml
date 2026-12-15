@@ -1287,12 +1287,15 @@ tools:
     copied: Ergebnis in die Zwischenablage kopiert
   number-to-words:
     title: Zahl in Wörter
-    description: Schreibe eine Zahl in englischen Wörtern aus (z. B. wird 1234 zu "one thousand two hundred thirty-four"), mit Unterstützung für negative Zahlen und Dezimalzahlen.
+    description: 'Schreibe eine Zahl in Wörtern in der Sprache der Oberfläche aus (z. B. wird 1234 zu "eintausendzweihundertvierunddreißig"), mit Unterstützung für negative Zahlen und Dezimalzahlen, deren Nachkommastellen einzeln gelesen werden.'
     copied: Wörter in die Zwischenablage kopiert
     numberLabel: Zahl
     numberPlaceholder: Zahl eingeben, z. B. 1234.56
     inWords: In Worten
     copyWords: Wörter kopieren
+    errors:
+      invalid: 'Bitte gib eine gültige Zahl ein.'
+      tooLarge: 'Die Zahl ist zu groß zum Umwandeln.'
   unicode-inspector:
     title: Unicode-Inspektor
     description: 'Untersuche einen String Zeichen für Zeichen: Unicode-Codepoint, Dezimalwert, HTML-Entity sowie UTF-8- / UTF-16-Bytefolgen.'

@@ -1378,12 +1378,15 @@ tools:
 
   number-to-words:
     title: Nombre en lettres
-    description: 'Écrivez un nombre en toutes lettres en anglais (ex. 1234 devient « one thousand two hundred thirty-four »), avec prise en charge des nombres négatifs et décimaux.'
+    description: 'Écrivez un nombre en toutes lettres dans la langue de l''interface (ex. 1234 devient « mille deux cent trente-quatre »), avec prise en charge des nombres négatifs et décimaux, dont les chiffres sont lus un par un.'
     copied: Texte copié dans le presse-papiers
     numberLabel: Nombre
     numberPlaceholder: 'Saisissez un nombre, ex. 1234.56'
     inWords: En lettres
     copyWords: Copier le texte
+    errors:
+      invalid: 'Saisissez un nombre valide.'
+      tooLarge: 'Le nombre est trop grand pour être converti.'
 
   unicode-inspector:
     title: Inspecteur Unicode

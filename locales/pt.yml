@@ -1378,12 +1378,15 @@ tools:
 
   number-to-words:
     title: 'Número por extenso'
-    description: 'Escreva um número por extenso em inglês (ex.: 1234 vira "one thousand two hundred thirty-four"), com suporte a negativos e decimais.'
+    description: 'Escreva um número por extenso no idioma da interface (ex.: 1234 vira "mil duzentos e trinta e quatro"), com suporte a negativos e decimais, cujos algarismos são lidos um a um.'
     copied: 'Palavras copiadas para a área de transferência'
     numberLabel: 'Número'
     numberPlaceholder: 'Digite um número, ex.: 1234.56'
     inWords: 'Por extenso'
     copyWords: 'Copiar palavras'
+    errors:
+      invalid: 'Digite um número válido.'
+      tooLarge: 'O número é grande demais para converter.'
 
   unicode-inspector:
     title: 'Inspetor de Unicode'

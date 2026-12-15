@@ -1287,12 +1287,15 @@ tools:
     copied: Resultat kopiert til utklippstavlen
   number-to-words:
     title: Tall til ord
-    description: Skriv ut et tall med engelske ord (f.eks. blir 1234 til "one thousand two hundred thirty-four"), med støtte for negative tall og desimaler.
+    description: 'Skriv ut et tall med ord på språket i grensesnittet (f.eks. blir 1234 til "ett tusen to hundre og trettifire"), med støtte for negative tall og desimaler, der sifrene etter kommaet leses ett og ett.'
     copied: Ord kopiert til utklippstavlen
     numberLabel: Tall
     numberPlaceholder: Skriv inn et tall, f.eks. 1234.56
     inWords: Med ord
     copyWords: Kopier ord
+    errors:
+      invalid: 'Skriv inn et gyldig tall.'
+      tooLarge: 'Tallet er for stort til å konverteres.'
   unicode-inspector:
     title: Unicode-inspektør
     description: 'Undersøk en streng tegn for tegn: Unicode-kodepunkt, desimalverdi, HTML-entitet og UTF-8- / UTF-16-bytesekvenser.'

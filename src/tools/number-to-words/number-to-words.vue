@@ -1,16 +1,22 @@
 <script setup lang="ts">
 import { useCopy } from '@/composable/copy';
-import { numberToWords } from './number-to-words.service';
+import { isNumberToWordsLanguage, numberToWords, NumberToWordsError } from './number-to-words.service';
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 
 const input = ref('1234');
 
+// The words follow the app's language; English for any locale without one.
+const language = computed(() => (isNumberToWordsLanguage(locale.value) ? locale.value : 'en'));
+
 const result = computed(() => {
   try {
-    return { words: numberToWords(input.value), error: '' };
+    return { words: numberToWords(input.value, language.value), error: '' };
   }
   catch (error: any) {
+    if (error instanceof NumberToWordsError) {
+      return { words: '', error: t(`tools.number-to-words.errors.${error.reason}`) };
+    }
     return { words: '', error: error.message ?? String(error) };
   }
 });
