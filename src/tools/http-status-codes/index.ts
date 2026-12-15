@@ -1,4 +1,4 @@
-import { HttpRound } from '@vicons/material';
+import HttpRound from '~icons/material/http-round';
 import { translate } from '@/plugins/i18n.plugin';
 
 import { defineTool } from '../tool';

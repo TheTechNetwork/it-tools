@@ -111,7 +111,6 @@
       "matchPackageNames": [
         "vue",
         "@vue/compiler-sfc",
-        "@vue/runtime-dom",
         "@vue/test-utils",
         "@vue/tsconfig"
       ],
@@ -164,7 +163,6 @@
     {
       "groupName": "Icons",
       "matchPackageNames": [
-        "@vicons/material",
         "@tabler/icons-vue"
       ],
       "matchUpdateTypes": [

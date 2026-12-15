@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Netmask } from 'netmask';
+import type { Ipv4Network } from './ipv4-subnet-calculator.service';
 import { IconArrowLeft as ArrowLeft, IconArrowRight as ArrowRight } from '@tabler/icons-vue';
 import { useStorage } from '@vueuse/core';
 import SpanCopyable from '@/components/SpanCopyable.vue';
@@ -23,7 +23,7 @@ const ipValidationRules = [
 
 const sections = computed<{
   label: string;
-  getValue: (blocks: Netmask) => string | undefined;
+  getValue: (blocks: Ipv4Network) => string | undefined;
   undefinedFallback?: string;
 }[]>(() => [
   {

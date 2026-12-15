@@ -32,6 +32,39 @@ describe('crontab-generator', () => {
       expect(isCronValid('* * * 13 *')).toBe(false);
       expect(isCronValid('* * * * * * *')).toBe(false);
     });
+
+    it('validates lists, ranges, steps and names in every field', () => {
+      expect(isCronValid('0,30 9-17/2 1-15 jan-MAR mon-fri')).toBe(true);
+      expect(isCronValid('*/15 0 1,15 * SUN,sat')).toBe(true);
+      expect(isCronValid('59 23 31 12 6')).toBe(true);
+      expect(isCronValid('00 05 01 01 00')).toBe(true);
+      expect(isCronValid('0 0 ? * mon')).toBe(true);
+      expect(isCronValid('0 0 1 * ?')).toBe(true);
+    });
+
+    it('rejects malformed fields', () => {
+      for (const cron of [
+        '*/0 * * * *', // zero step
+        '*/ * * * *', // empty step
+        '*/*/* * * * *',
+        '1/mon * * * *', // a name as a step
+        '5-1 * * * *', // reversed range
+        '1-2-3 * * * *',
+        '1, * * * *', // empty list item
+        '1* * * * *',
+        '-1 * * * *',
+        '* * 0 * *', // day of month starts at 1
+        '* * * 0 *', // month starts at 1
+        '* * * * 7', // Sunday is 0 only
+        '* * * janfeb *',
+        '* * * * monday',
+        '0 0 ? * ?', // both days blank
+        '? * * * *',
+        '60 * * * * *', // seconds above 59
+      ]) {
+        expect(isCronValid(cron), cron).toBe(false);
+      }
+    });
   });
 
   describe('getCronDescription', () => {

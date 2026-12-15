@@ -167,8 +167,11 @@ export default defineConfig({
       // but because the Material Design Icons set itself stopped changing. The
       // collection name stays `mdi`, so every `<icon-mdi:…>` in the templates is
       // untouched, and the files are the exact `body` Iconify had for them.
+      // The same goes for the ten Material icons some tools use: the files
+      // are the exact paths @vicons/material rendered (a 93 MB package).
       customCollections: {
         mdi: FileSystemIconLoader(resolve(__dirname, 'src/assets/icons/mdi')),
+        material: FileSystemIconLoader(resolve(__dirname, 'src/assets/icons/material')),
       },
     }),
     vue({
@@ -344,10 +347,10 @@ export default defineConfig({
       // get locked in as the new floor. Commit the bumped values.
       thresholds: {
         autoUpdate: true,
-        lines: 98.75,
-        statements: 98.77,
-        functions: 99.43,
-        branches: 98.01,
+        lines: 98.78,
+        statements: 98.79,
+        functions: 99.44,
+        branches: 98.02,
       },
     },
   },

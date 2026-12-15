@@ -1,4 +1,4 @@
-import { ShortTextRound } from '@vicons/material';
+import ShortTextRound from '~icons/material/short-text-round';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 

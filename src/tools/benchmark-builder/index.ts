@@ -1,4 +1,4 @@
-import { SpeedFilled } from '@vicons/material';
+import SpeedFilled from '~icons/material/speed-filled';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 

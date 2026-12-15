@@ -1,4 +1,4 @@
-import { TimerOutlined } from '@vicons/material';
+import TimerOutlined from '~icons/material/timer-outlined';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 

@@ -75,8 +75,8 @@ describe('ipv4-subnet-calculator', () => {
     it('provides adjacent blocks through next()', () => {
       const info = getNetworkInfo('192.168.1.0/24');
 
-      expect(info.next().toString()).toBe('192.168.2.0/24');
-      expect(info.next(-1).toString()).toBe('192.168.0.0/24');
+      expect(info.next()?.toString()).toBe('192.168.2.0/24');
+      expect(info.next(-1)?.toString()).toBe('192.168.0.0/24');
     });
 
     it('throws on invalid addresses', () => {
@@ -84,6 +84,35 @@ describe('ipv4-subnet-calculator', () => {
       expect(() => getNetworkInfo('192.168.1.256/24')).toThrow();
       expect(() => getNetworkInfo('192.168.1.0/33')).toThrow();
       expect(() => getNetworkInfo('')).toThrow();
+    });
+
+    it('accepts a dotted mask instead of a prefix length', () => {
+      expect(getNetworkInfo('10.1.2.3/255.255.0.0').toString()).toBe('10.1.0.0/16');
+      expect(getNetworkInfo('10.1.2.3/0.0.0.0').toString()).toBe('0.0.0.0/0');
+      expect(() => getNetworkInfo('10.1.2.3/255.0.255.0')).toThrow('Invalid network mask');
+    });
+
+    it('covers the whole address space with /0', () => {
+      const info = getNetworkInfo('1.2.3.4/0');
+
+      expect(info.base).toBe('0.0.0.0');
+      expect(info.mask).toBe('0.0.0.0');
+      expect(info.hostmask).toBe('255.255.255.255');
+      expect(info.size).toBe(4294967296);
+      expect(info.last).toBe('255.255.255.254');
+      expect(info.broadcast).toBe('255.255.255.255');
+    });
+
+    it('accepts only dotted-decimal addresses', () => {
+      for (const address of ['010.0.0.1', '0x0a.0.0.1', '10.1', '10', '1.2.3.4.5', '1.2.3.', '::1', '1.2.3.4/24/8', '1.2.3.4/-1', '1.2.3.4/24abc', '1.2.3.4/']) {
+        expect(() => getNetworkInfo(address), address).toThrow();
+      }
+    });
+
+    it('stops next() at the ends of the address space', () => {
+      expect(getNetworkInfo('255.255.255.0/24').next()).toBeUndefined();
+      expect(getNetworkInfo('0.0.0.0/24').next(-1)).toBeUndefined();
+      expect(getNetworkInfo('255.255.254.0/24').next()?.toString()).toBe('255.255.255.0/24');
     });
   });
 
