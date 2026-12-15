@@ -17,11 +17,23 @@ export const supportedLocales = [
 
 type LocaleMessages = Record<string, unknown>;
 
+// vue-i18n's default rule only knows "one | other". Ukrainian has three
+// forms (1 символ, 2 символи, 5 символів): pick them with the browser's
+// plural rules, in that order.
+const ukrainianPlurals = new Intl.PluralRules('uk');
+const ukrainianForms = ['one', 'few', 'many'];
+
+export function ukrainianPluralRule(choice: number, choicesLength: number) {
+  const form = ukrainianForms.indexOf(ukrainianPlurals.select(choice));
+  return Math.min(form === -1 ? 2 : form, choicesLength - 1);
+}
+
 const i18n = createI18n<[LocaleMessages], string, false>({
   legacy: false,
   locale: 'en',
   fallbackLocale: 'en',
   messages: { en },
+  pluralRules: { uk: ukrainianPluralRule },
 });
 
 const loadedLocales = new Set(['en']);
