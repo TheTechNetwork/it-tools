@@ -39,9 +39,13 @@ const mimeTypeFound = computed(() => (selectedExtension.value ? getMimeTypeFromE
     />
 
     <div v-if="extensionsFound.length > 0">
-      {{ t('tools.mime-types.extensionsOfFiles') }} <n-tag round :bordered="false">
-        {{ selectedMimeType }}
-      </n-tag> {{ t('tools.mime-types.mimeTypeSuffix') }}
+      <i18n-t keypath="tools.mime-types.extensionsOfMimeType" scope="global" tag="span">
+        <template #mimeType>
+          <n-tag round :bordered="false">
+            {{ selectedMimeType }}
+          </n-tag>
+        </template>
+      </i18n-t>
       <div style="margin-top: 10px">
         <n-tag
           v-for="extension of extensionsFound"
@@ -73,9 +77,13 @@ const mimeTypeFound = computed(() => (selectedExtension.value ? getMimeTypeFromE
     />
 
     <div v-if="selectedExtension">
-      {{ t('tools.mime-types.mimeTypeAssociated') }} <n-tag round :bordered="false">
-        {{ selectedExtension }}
-      </n-tag> {{ t('tools.mime-types.fileExtensionSuffix') }}
+      <i18n-t keypath="tools.mime-types.mimeTypeOfExtension" scope="global" tag="span">
+        <template #extension>
+          <n-tag round :bordered="false">
+            {{ selectedExtension }}
+          </n-tag>
+        </template>
+      </i18n-t>
       <div style="margin-top: 10px">
         <n-tag round :bordered="false" type="primary" style="margin-right: 10px">
           {{ mimeTypeFound }}

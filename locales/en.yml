@@ -706,12 +706,10 @@ tools:
     mimeToExtensionTitle: Mime type to extension
     mimeToExtensionDescription: Know which file extensions are associated to a mime-type
     mimeTypePlaceholder: 'Select your mimetype here... (ex: application/pdf)'
-    extensionsOfFiles: Extensions of files with the
-    mimeTypeSuffix: 'mime-type:'
+    extensionsOfMimeType: 'Extensions of files with the {mimeType} MIME type:'
+    mimeTypeOfExtension: 'MIME type of files with the {extension} extension:'
     extensionToMimeTitle: File extension to mime type
     extensionToMimeDescription: Know which mime type is associated to a file extension
-    mimeTypeAssociated: Mime type associated to the extension
-    fileExtensionSuffix: 'file extension:'
     mimeTypesColumn: Mime types
     extensionsColumn: Extensions
 
