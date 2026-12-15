@@ -1,4 +1,4 @@
-import { CompareArrowsRound } from '@vicons/material';
+import CompareArrowsRound from '~icons/material/compare-arrows-round';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 

@@ -156,7 +156,7 @@ the first two in CI):
   (YAML), and at the limit (100,000) about 0.8 seconds.
 - **Dependencies**: the bundle contains only what the exposed services import
   (parsers and formatters such as `yaml`, `smol-toml`, `json5`,
-  `xml-js`, `ua-parser-js`, plus `uuid`, `jose`, `netmask`, `cronstrue`,
+  `xml-js`, `ua-parser-js`, plus `uuid`, `jose`, `cronstrue`,
   `colord`, `fuse.js`, `mime`, `date-fns`, `ibantools`, `libphonenumber-js`, ...); `pnpm audit --prod` reports no known
   vulnerabilities. The only package added for the server is the MCP SDK.
 - **No side effects**: catalog tools are pure computations. The server opens no

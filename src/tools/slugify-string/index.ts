@@ -1,4 +1,4 @@
-import { AbcRound } from '@vicons/material';
+import AbcRound from '~icons/material/abc-round';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 

@@ -1,4 +1,4 @@
-import { UnfoldMoreOutlined } from '@vicons/material';
+import UnfoldMoreOutlined from '~icons/material/unfold-more-outlined';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 

@@ -1,4 +1,4 @@
-import { RouterOutlined } from '@vicons/material';
+import RouterOutlined from '~icons/material/router-outlined';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 

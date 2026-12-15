@@ -1,4 +1,4 @@
-import { ImageOutlined } from '@vicons/material';
+import ImageOutlined from '~icons/material/image-outlined';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 

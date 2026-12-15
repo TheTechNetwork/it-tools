@@ -1,4 +1,4 @@
-import { PasswordRound } from '@vicons/material';
+import PasswordRound from '~icons/material/password-round';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
