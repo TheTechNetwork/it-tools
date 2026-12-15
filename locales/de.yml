@@ -665,12 +665,10 @@ tools:
     mimeToExtensionTitle: MIME-Typ zu Dateierweiterung
     mimeToExtensionDescription: Finde heraus, welche Dateierweiterungen zu einem MIME-Typ gehören
     mimeTypePlaceholder: Wähle hier deinen MIME-Typ... (z. B. application/pdf)
-    extensionsOfFiles: Erweiterungen von Dateien mit dem
-    mimeTypeSuffix: 'MIME-Typ:'
+    extensionsOfMimeType: 'Dateierweiterungen für den MIME-Typ {mimeType}:'
+    mimeTypeOfExtension: 'MIME-Typ für Dateien mit der Erweiterung {extension}:'
     extensionToMimeTitle: Dateierweiterung zu MIME-Typ
     extensionToMimeDescription: Finde heraus, welcher MIME-Typ zu einer Dateierweiterung gehört
-    mimeTypeAssociated: MIME-Typ zur Erweiterung
-    fileExtensionSuffix: 'Dateierweiterung:'
     mimeTypesColumn: MIME-Typen
     extensionsColumn: Erweiterungen
   toml-to-json:

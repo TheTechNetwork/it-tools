@@ -707,12 +707,10 @@ tools:
     mimeToExtensionTitle: Tipo MIME a extensión
     mimeToExtensionDescription: Descubre qué extensiones de archivo están asociadas a un tipo MIME
     mimeTypePlaceholder: 'Selecciona aquí tu tipo MIME... (p. ej.: application/pdf)'
-    extensionsOfFiles: Extensiones de los archivos con el
-    mimeTypeSuffix: 'tipo MIME:'
+    extensionsOfMimeType: 'Extensiones de los archivos con el tipo MIME {mimeType}:'
+    mimeTypeOfExtension: 'Tipo MIME de los archivos con la extensión {extension}:'
     extensionToMimeTitle: Extensión de archivo a tipo MIME
     extensionToMimeDescription: Descubre qué tipo MIME está asociado a una extensión de archivo
-    mimeTypeAssociated: Tipo MIME asociado a la extensión
-    fileExtensionSuffix: 'extensión de archivo:'
     mimeTypesColumn: Tipos MIME
     extensionsColumn: Extensiones
 

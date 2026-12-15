@@ -665,12 +665,10 @@ tools:
     mimeToExtensionTitle: MIME-type til filtype
     mimeToExtensionDescription: Finn ut hvilke filtyper som hører til en MIME-type
     mimeTypePlaceholder: Velg MIME-typen din her... (f.eks. application/pdf)
-    extensionsOfFiles: Filtyper for filer med
-    mimeTypeSuffix: 'MIME-typen:'
+    extensionsOfMimeType: 'Filtyper for filer med MIME-typen {mimeType}:'
+    mimeTypeOfExtension: 'MIME-type for filer med filtypen {extension}:'
     extensionToMimeTitle: Filtype til MIME-type
     extensionToMimeDescription: Finn ut hvilken MIME-type som hører til en filtype
-    mimeTypeAssociated: MIME-type knyttet til filtypen
-    fileExtensionSuffix: 'filtype:'
     mimeTypesColumn: MIME-typer
     extensionsColumn: Filtyper
   toml-to-json:
