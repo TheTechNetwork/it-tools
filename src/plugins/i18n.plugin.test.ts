@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { createApp } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { i18nPlugin, setLocale, supportedLocales, translate } from './i18n.plugin';
+import { i18nPlugin, setLocale, supportedLocales, translate, ukrainianPluralRule } from './i18n.plugin';
 
 interface I18n {
   locale: { value: string };
-  t: (key: string) => string;
+  t: (key: string, named?: Record<string, unknown>, plural?: number) => string;
   mergeLocaleMessage: (locale: string, messages: Record<string, unknown>) => void;
 }
 
@@ -54,5 +54,17 @@ describe('i18n plugin', () => {
     withI18n(({ mergeLocaleMessage }) => mergeLocaleMessage('en', { test: { onlyInEnglish: 'English only' } }));
     await setLocale('fr');
     expect(withI18n(({ t }) => t('test.onlyInEnglish'))).toBe('English only');
+  });
+
+  it('picks the Ukrainian plural form', () => {
+    const forms = [1, 2, 4, 5, 11, 12, 14, 21, 22, 25, 101, 111].map(n => ukrainianPluralRule(n, 3));
+    expect(forms).toEqual([0, 1, 1, 2, 2, 2, 2, 0, 1, 2, 0, 2]);
+    expect(ukrainianPluralRule(5, 2)).toBe(1);
+  });
+
+  it('uses the Ukrainian rule for Ukrainian messages', async () => {
+    await setLocale('uk');
+    const count = (n: number) => withI18n(({ t }) => t('tools.unicode-inspector.characterCount', { n }, n));
+    expect([count(1), count(2), count(5), count(21)]).toEqual(['1 символ', '2 символи', '5 символів', '21 символ']);
   });
 });

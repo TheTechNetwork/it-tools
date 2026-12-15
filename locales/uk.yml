@@ -1400,7 +1400,7 @@ tools:
       utf8: 'UTF-8'
       utf16: 'UTF-16'
       name: 'Назва'
-    characterCount: '{n} символ | {n} символів'
+    characterCount: '{n} символ | {n} символи | {n} символів'
 
   markdown-toc-generator:
     title: 'Генератор змісту Markdown'
