@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { IconDragDrop, IconHeart } from '@tabler/icons-vue';
 import { useHead } from '@unhead/vue';
-import { defineAsyncComponent, ref, watch } from 'vue';
+import { computed, defineAsyncComponent, ref, watch } from 'vue';
 import ColoredCard from '../components/ColoredCard.vue';
 import ToolCard from '../components/ToolCard.vue';
+import { useProgressiveCount } from '@/composable/progressiveCount';
 import { useToolStore } from '@/tools/tools.store';
 import { toJsonLd, websiteStructuredData } from '@/ai/structured-data';
 import { config } from '@/config';
@@ -22,6 +23,11 @@ useHead({
   }],
 });
 const { t } = useI18n();
+
+// The "all tools" grid has a card for every tool: render the first screens
+// now and the rest in idle slices, so the page paints and responds sooner.
+const renderedToolCount = useProgressiveCount(() => toolStore.tools.length, { initial: 16, step: 16 });
+const renderedTools = computed(() => toolStore.tools.slice(0, renderedToolCount.value));
 
 // Local, reorderable copy backing the drag-and-drop v-model; kept in sync with
 // the store, with the new order persisted back on drag end.
@@ -92,7 +98,7 @@ function onUpdateFavoriteTools() {
         {{ $t('home.categories.allTools') }}
       </h3>
       <div class="grid grid-cols-1 gap-12px lg:grid-cols-3 md:grid-cols-3 sm:grid-cols-2 xl:grid-cols-4">
-        <ToolCard v-for="tool in toolStore.tools" :key="tool.name" :tool="tool" />
+        <ToolCard v-for="tool in renderedTools" :key="tool.name" :tool="tool" />
       </div>
     </div>
   </div>
