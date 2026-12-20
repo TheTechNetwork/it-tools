@@ -192,11 +192,11 @@ importers:
   .:
     dependencies:
       '@awasm/compiler':
-        specifier: 0.2.0
-        version: 0.2.0
+        specifier: 0.2.1
+        version: 0.2.1
       '@awasm/noble':
         specifier: 0.1.4
-        version: 0.1.4(@awasm/compiler@0.2.0)(@noble/ciphers@2.5.0)(@noble/hashes@2.5.0)
+        version: 0.1.4(@awasm/compiler@0.2.1)(@noble/ciphers@2.5.0)(@noble/hashes@2.5.0)
       '@noble/ciphers':
         specifier: 2.5.0
         version: 2.5.0
@@ -559,8 +559,8 @@ packages:
     peerDependencies:
       ajv: '>=8'
 
-  '@awasm/compiler@0.2.0':
-    resolution: {integrity: sha512-v3KSjx2VBtTsDDEm07ZyYaGUelMCTjLAGWm/XKHSrgtncsnt85d9zjHqNSbhn+AHNvVhXVrIQyNI1TbvBFE1ZQ==}
+  '@awasm/compiler@0.2.1':
+    resolution: {integrity: sha512-YD1nG57j6d/d5G8TJIXbbHd228AHDh7YREbgD7yAVED01YsPh1Mi39iUsJMau7IbtycmF07XLsrVb/TXTxu3oA==}
     engines: {node: '>= 22.22.0'}
 
   '@awasm/noble@0.1.4':
@@ -6002,14 +6002,14 @@ snapshots:
       jsonpointer: 5.0.1
       leven: 3.1.0
 
-  '@awasm/compiler@0.2.0':
+  '@awasm/compiler@0.2.1':
     dependencies:
       '@scure/base': 2.5.1
       micro-packed: 0.12.0
 
-  '@awasm/noble@0.1.4(@awasm/compiler@0.2.0)(@noble/ciphers@2.5.0)(@noble/hashes@2.5.0)':
+  '@awasm/noble@0.1.4(@awasm/compiler@0.2.1)(@noble/ciphers@2.5.0)(@noble/hashes@2.5.0)':
     optionalDependencies:
-      '@awasm/compiler': 0.2.0
+      '@awasm/compiler': 0.2.1
       '@noble/ciphers': 2.5.0
       '@noble/hashes': 2.5.0
 
