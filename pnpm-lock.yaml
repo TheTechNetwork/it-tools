@@ -318,8 +318,8 @@ importers:
         specifier: 1.9.1
         version: 1.9.1
       sql-formatter:
-        specifier: 15.10.0
-        version: 15.10.0
+        specifier: 15.10.1
+        version: 15.10.1
       tesseract.js:
         specifier: 7.0.0
         version: 7.0.0
@@ -5144,8 +5144,8 @@ packages:
   sprintf-js@1.0.3:
     resolution: {integrity: sha512-D9cPgkvLlV3t3IzL0D0YLvGA9Ahk4PcvVwUbN0dSGr1aP0Nrt4AEnTUbuGvquEC0mA64Gqt1fzirlRs5ibXx8g==}
 
-  sql-formatter@15.10.0:
-    resolution: {integrity: sha512-9cdsDFzPQukym8i9Eedc72L9y/2wEi2pQZVE/3eXthFjDOnvvmzCIk+N6miWbBixdWXU2qdV92V7PLnvlNgEfA==}
+  sql-formatter@15.10.1:
+    resolution: {integrity: sha512-27Jm3FNVyxE9eDBqCamhUv841pPUs9cZDOdhQ19hHQD+9DTrJH2TkYvN63BDnnhJBShQumKIzD5yKUeYdrjP0Q==}
     hasBin: true
 
   srvx@1.0.10:
@@ -11039,7 +11039,7 @@ snapshots:
 
   sprintf-js@1.0.3: {}
 
-  sql-formatter@15.10.0:
+  sql-formatter@15.10.1:
     dependencies:
       argparse: 2.0.1
       nearley: 2.20.1
