@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import type { UseValidationRule } from '@/composable/validation';
 import { useValidation } from '@/composable/validation';
+import { translate } from '@/plugins/i18n.plugin';
 import { generateRandomId } from '@/utils/random';
 import { useAppTheme } from '../theme/themes';
 import { useTheme } from './c-input-text.theme';
@@ -201,7 +202,7 @@ defineExpose({
           :spellcheck="spellcheck ?? (rawText ? false : undefined)"
         >
 
-        <c-button v-if="clearable && value" variant="text" circle size="small" aria-label="Clear" @click="value = ''">
+        <c-button v-if="clearable && value" variant="text" circle size="small" :aria-label="translate('ui.inputText.clear')" @click="value = ''">
           <icon-mdi-close />
         </c-button>
 

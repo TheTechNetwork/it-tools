@@ -71,8 +71,22 @@ toolCard:
 search:
   label: 'Pesquisar'
 formatTransformer:
+  input: 'Entrada'
+  inputPlaceholder: 'Entrada...'
+  output: 'Saída'
+  invalidInput: 'O {format} fornecido não é válido.'
   importFile: 'Importar arquivo'
   download: 'Baixar'
+copy:
+  copyToClipboard: 'Copiar para a área de transferência'
+  copied: 'Copiado!'
+  copiedToClipboard: 'Copiado para a área de transferência'
+ui:
+  select:
+    search: 'Pesquisar...'
+    placeholder: 'Selecione uma opção'
+  inputText:
+    clear: 'Limpar'
 tools:
   categories:
     favorite-tools: 'Suas ferramentas favoritas'
@@ -348,6 +362,7 @@ tools:
     outputLabel: 'Versão formatada da sua consulta'
 
   benchmark-builder:
+    defaultSuiteName: 'Suíte {n}'
     title: 'Construtor de benchmark'
     description: 'Compare facilmente o tempo de execução de tarefas com este construtor de benchmark online bem simples.'
     header:
@@ -507,6 +522,21 @@ tools:
     base64Copied: 'String base64 copiada para a área de transferência'
 
   list-converter:
+    trimItems: 'Remover espaços dos itens'
+    removeDuplicates: 'Remover duplicados'
+    lowerCase: 'Converter para minúsculas'
+    keepLineBreaks: 'Manter quebras de linha'
+    sortList: 'Ordenar lista'
+    sortPlaceholder: 'Ordem alfabética'
+    separator: 'Separador'
+    wrapItem: 'Envolver item'
+    itemPrefix: 'Prefixo do item'
+    itemSuffix: 'Sufixo do item'
+    wrapList: 'Envolver lista'
+    listPrefix: 'Prefixo da lista'
+    listSuffix: 'Sufixo da lista'
+    sortAscending: 'Ordem crescente'
+    sortDescending: 'Ordem decrescente'
     title: 'Conversor de listas'
     description: 'Esta ferramenta processa dados em colunas e aplica várias alterações (transpor, adicionar prefixo e sufixo, inverter a lista, ordenar a lista, converter valores para minúsculas, truncar valores) a cada linha.'
     inputLabel: 'Seus dados de entrada'
@@ -767,6 +797,8 @@ tools:
     downloadQrCode: 'Baixar QR code'
 
   xml-formatter:
+    collapseContent: 'Recolher conteúdo:'
+    indentSize: 'Tamanho da indentação:'
     title: 'Formatador de XML'
     description: 'Formate sua string XML em um formato amigável e legível.'
     inputLabel: 'Seu XML'
@@ -1530,6 +1562,7 @@ tools:
     description: 'Guia rápido de Regex/expressões regulares em JavaScript'
 
   recipe-builder:
+    inputPlaceholder: 'Texto ao qual aplicar a receita…'
     title: 'Construtor de receitas'
     description: 'Encadeie ferramentas para que a saída de uma vire a entrada da próxima. Compartilhe uma receita copiando o link dela.'
     input: 'Entrada'

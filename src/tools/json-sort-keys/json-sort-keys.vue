@@ -20,7 +20,7 @@ const transformer = computed(() => (value: string) =>
 const rules = computed<UseValidationRule<string>[]>(() => [
   {
     validator: (value: string) => value === '' || isNotThrowing(() => sortJsonKeys(value, { order: order.value })),
-    message: 'Provided JSON is not valid.',
+    message: t('formatTransformer.invalidInput', { format: 'JSON' }),
   },
 ]);
 </script>

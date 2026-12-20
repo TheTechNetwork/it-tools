@@ -17,7 +17,7 @@ const rules = computed<UseValidationRule<string>[]>(() => [
   {
     validator: (value: string) =>
       value === '' || isNotThrowing(() => convertCsvToJson(value, { delimiter: delimiter.value || ',', header: useHeader.value })),
-    message: 'Provided CSV is not valid.',
+    message: t('formatTransformer.invalidInput', { format: 'CSV' }),
   },
 ]);
 </script>

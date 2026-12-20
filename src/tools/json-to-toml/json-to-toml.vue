@@ -11,7 +11,7 @@ const transformer = (value: string) => value.trim() === '' ? '' : withDefaultOnE
 const rules: UseValidationRule<string>[] = [
   {
     validator: (v: string) => v === '' || JSON5.parse(v),
-    message: 'Provided JSON is not valid.',
+    message: t('formatTransformer.invalidInput', { format: 'JSON' }),
   },
 ];
 </script>

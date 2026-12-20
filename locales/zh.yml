@@ -70,8 +70,22 @@ toolCard:
 search:
   label: '搜索'
 formatTransformer:
+  input: '输入'
+  inputPlaceholder: '输入...'
+  output: '输出'
+  invalidInput: '提供的 {format} 无效。'
   importFile: '导入文件'
   download: '下载'
+copy:
+  copyToClipboard: '复制到剪贴板'
+  copied: '已复制！'
+  copiedToClipboard: '已复制到剪贴板'
+ui:
+  select:
+    search: '搜索...'
+    placeholder: '请选择'
+  inputText:
+    clear: '清除'
 tools:
   categories:
     favorite-tools: '我的收藏'
@@ -331,6 +345,7 @@ tools:
     queryPlaceholder: '在此输入 SQL 查询...'
     outputLabel: '美化后的查询'
   benchmark-builder:
+    defaultSuiteName: '测试组 {n}'
     title: '基准生成器'
     description: '简单的在线基准构建器可以轻松比较任务的执行时间。'
     header:
@@ -479,6 +494,21 @@ tools:
     copy: '复制'
     base64Copied: 'Base64 字符串已复制到剪贴板'
   list-converter:
+    trimItems: '去除列表项首尾空格'
+    removeDuplicates: '删除重复项'
+    lowerCase: '转换为小写'
+    keepLineBreaks: '保留换行'
+    sortList: '排序列表'
+    sortPlaceholder: '按字母排序'
+    separator: '分隔符'
+    wrapItem: '包裹列表项'
+    itemPrefix: '列表项前缀'
+    itemSuffix: '列表项后缀'
+    wrapList: '包裹列表'
+    listPrefix: '列表前缀'
+    listSuffix: '列表后缀'
+    sortAscending: '升序排序'
+    sortDescending: '降序排序'
     title: 'List 转换器'
     description: '该工具可以处理基于数组的数据，并将各种更改（转置、添加前缀和后缀、反向列表、排序列表、小写值、截断值）应用于每一行。'
     inputLabel: '输入数据'
@@ -720,6 +750,8 @@ tools:
     backgroundColor: '背景色：'
     downloadQrCode: '下载二维码'
   xml-formatter:
+    collapseContent: '折叠内容：'
+    indentSize: '缩进大小：'
     title: 'XML 格式化'
     description: '将XML字符串修饰为友好的可读格式。'
     inputLabel: 'XML'
@@ -1426,6 +1458,7 @@ tools:
     title: '正则表达式速查表'
     description: 'JavaScript 正则表达式速查表'
   recipe-builder:
+    inputPlaceholder: '要应用工具链的文本…'
     title: '工具链构建器'
     description: '将多个工具串联起来，使一个工具的输出成为下一个工具的输入。复制链接即可分享工具链。'
     input: '输入'

@@ -14,7 +14,7 @@ function transformer(value: string) {
 const rules: UseValidationRule<string>[] = [
   {
     validator: isValidXML,
-    message: 'Provided XML is not valid.',
+    message: t('formatTransformer.invalidInput', { format: 'XML' }),
   },
 ];
 </script>

@@ -18,10 +18,10 @@ const props = withDefaults(
   {
     transformer: (value: string) => value,
     inputValidationRules: () => [],
-    inputLabel: 'Input',
+    inputLabel: undefined,
     inputDefault: '',
-    inputPlaceholder: 'Input...',
-    outputLabel: 'Output',
+    inputPlaceholder: undefined,
+    outputLabel: undefined,
     outputLanguage: '',
     showImport: true,
     showDownload: true,
@@ -88,8 +88,8 @@ function downloadOutput() {
     <CInputText
       ref="inputElement"
       v-model:value="input"
-      :placeholder="inputPlaceholder"
-      :label="inputLabel"
+      :placeholder="inputPlaceholder ?? t('formatTransformer.inputPlaceholder')"
+      :label="inputLabel ?? t('formatTransformer.input')"
       rows="20"
       autosize
       raw-text
@@ -102,7 +102,7 @@ function downloadOutput() {
 
   <div overflow-auto>
     <div mb-5px flex items-center justify-between gap-2>
-      <span>{{ outputLabel }}</span>
+      <span>{{ outputLabel ?? t('formatTransformer.output') }}</span>
       <c-button v-if="showDownload" size="small" :disabled="output === ''" @click="downloadOutput">
         {{ t('formatTransformer.download') }}
       </c-button>

@@ -14,4 +14,11 @@ test.describe('Tool - Git cheatsheet', () => {
     await expect(page.getByText('git', { exact: false }).first()).toBeVisible();
     await expect(page.locator('pre').first()).toBeVisible();
   });
+
+  test('Follows the app language', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('locale', 'fr'));
+    await page.goto('/git-memo');
+    await expect(page.getByRole('heading', { name: 'Premiers pas' })).toBeVisible();
+    await expect(page.getByText('git clone [url]')).toBeVisible();
+  });
 });

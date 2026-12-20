@@ -14,4 +14,11 @@ test.describe('Tool - Regex cheatsheet', () => {
     await expect(page.getByRole('heading', { name: 'Normal characters' })).toBeVisible();
     await expect(page.locator('table').first()).toBeVisible();
   });
+
+  test('Follows the app language', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('locale', 'fr'));
+    await page.goto('/regex-memo');
+    await expect(page.getByRole('heading', { name: 'Caractères normaux' })).toBeVisible();
+    await expect(page.getByRole('cell', { name: '[A-Za-z]', exact: true })).toBeVisible();
+  });
 });

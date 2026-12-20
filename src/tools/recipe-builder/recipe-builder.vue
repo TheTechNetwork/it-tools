@@ -65,7 +65,7 @@ function argsFor(opId: string) {
 <template>
   <div>
     <c-card :title="t('tools.recipe-builder.input')">
-      <c-input-text v-model:value="input" multiline rows="4" raw-text monospace placeholder="Text to run the recipe over…" />
+      <c-input-text v-model:value="input" multiline rows="4" raw-text monospace :placeholder="t('tools.recipe-builder.inputPlaceholder')" />
     </c-card>
 
     <c-card :title="t('tools.recipe-builder.recipe')" mt-4>
