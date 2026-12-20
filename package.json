@@ -85,7 +85,7 @@
     "oui-data": "2.1.80",
     "pdf-signature-reader": "npm:@unabandoned/pdf-signature-reader@1.4.5",
     "pdfjs-dist": "6.5.438",
-    "pinia": "4.1.0",
+    "pinia": "4.1.1",
     "qrcode": "npm:@unabandoned/qrcode@1.6.2",
     "smol-toml": "1.9.1",
     "sql-formatter": "15.10.0",
