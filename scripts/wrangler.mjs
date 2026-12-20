@@ -9,7 +9,7 @@ import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 
 // renovate: datasource=npm depName=wrangler
-export const WRANGLER_VERSION = '4.173.1';
+export const WRANGLER_VERSION = '4.175.0';
 
 export const wranglerCommand = ['dlx', `wrangler@${WRANGLER_VERSION}`];
 
