@@ -80,7 +80,7 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
 # http://<host>:8080/ instead. Serving behaviour matches the nginx variants via
 # docker/sws.toml.
 # ---------------------------------------------------------------------------
-FROM docker.io/joseluisq/static-web-server:2@sha256:ccf2d666ffe5f8ef2ec96bc40f07757605998c04b78f7d8fdb98a584dd4f5717 AS distroless
+FROM docker.io/joseluisq/static-web-server:2@sha256:9816c7236b4ff2b591f0866870943efd56887803bf6fd4e7d7195790933b58d9 AS distroless
 COPY --from=build-stage /app/dist /public
 COPY docker/sws.toml /etc/sws.toml
 USER 65534:65534
