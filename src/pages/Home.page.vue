@@ -2,12 +2,12 @@
 import { IconDragDrop, IconHeart } from '@tabler/icons-vue';
 import { useHead } from '@unhead/vue';
 import { computed, defineAsyncComponent, ref, watch } from 'vue';
+import { toJsonLd, websiteStructuredData } from '@/ai/structured-data';
+import { useProgressiveCount } from '@/composable/progressiveCount';
+import { config } from '@/config';
+import { useToolStore } from '@/tools/tools.store';
 import ColoredCard from '../components/ColoredCard.vue';
 import ToolCard from '../components/ToolCard.vue';
-import { useProgressiveCount } from '@/composable/progressiveCount';
-import { useToolStore } from '@/tools/tools.store';
-import { toJsonLd, websiteStructuredData } from '@/ai/structured-data';
-import { config } from '@/config';
 
 // Drag-and-drop is only for reordering favorites: load it when that section
 // first appears, not for every visit to the home page.
