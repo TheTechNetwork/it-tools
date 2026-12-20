@@ -70,8 +70,22 @@ toolCard:
 search:
   label: 'Tìm kiếm'
 formatTransformer:
+  input: 'Đầu vào'
+  inputPlaceholder: 'Đầu vào...'
+  output: 'Đầu ra'
+  invalidInput: '{format} đã nhập không hợp lệ.'
   importFile: 'Nhập tệp'
   download: 'Tải xuống'
+copy:
+  copyToClipboard: 'Sao chép vào clipboard'
+  copied: 'Đã sao chép!'
+  copiedToClipboard: 'Đã sao chép vào clipboard'
+ui:
+  select:
+    search: 'Tìm kiếm...'
+    placeholder: 'Chọn một tùy chọn'
+  inputText:
+    clear: 'Xóa'
 tools:
   categories:
     favorite-tools: 'Công cụ yêu thích của bạn'
@@ -331,6 +345,7 @@ tools:
     queryPlaceholder: 'Nhập truy vấn SQL vào đây...'
     outputLabel: 'Truy vấn đã được làm đẹp'
   benchmark-builder:
+    defaultSuiteName: 'Bộ {n}'
     title: 'Trình tạo bảng đánh giá'
     description: 'Dễ dàng so sánh thời gian thực thi của các nhiệm vụ với trình tạo bảng đánh giá trực tuyến đơn giản này.'
     header:
@@ -479,6 +494,21 @@ tools:
     copy: 'Sao chép'
     base64Copied: 'Đã sao chép chuỗi Base64 vào clipboard'
   list-converter:
+    trimItems: 'Cắt khoảng trắng các mục'
+    removeDuplicates: 'Xóa mục trùng lặp'
+    lowerCase: 'Chuyển thành chữ thường'
+    keepLineBreaks: 'Giữ ngắt dòng'
+    sortList: 'Sắp xếp danh sách'
+    sortPlaceholder: 'Sắp xếp theo bảng chữ cái'
+    separator: 'Dấu phân cách'
+    wrapItem: 'Bao quanh mục'
+    itemPrefix: 'Tiền tố mục'
+    itemSuffix: 'Hậu tố mục'
+    wrapList: 'Bao quanh danh sách'
+    listPrefix: 'Tiền tố danh sách'
+    listSuffix: 'Hậu tố danh sách'
+    sortAscending: 'Sắp xếp tăng dần'
+    sortDescending: 'Sắp xếp giảm dần'
     title: 'Trình chuyển đổi danh sách'
     description: 'Công cụ này có thể xử lý dữ liệu dựa trên cột và áp dụng các thay đổi khác nhau (đảo ngược, thêm tiền tố và hậu tố, đảo danh sách, sắp xếp danh sách, giảm giá trị thành chữ thường, cắt giá trị) cho mỗi hàng.'
     inputLabel: 'Dữ liệu đầu vào'
@@ -720,6 +750,8 @@ tools:
     backgroundColor: 'Màu nền:'
     downloadQrCode: 'Tải xuống mã QR'
   xml-formatter:
+    collapseContent: 'Thu gọn nội dung:'
+    indentSize: 'Kích thước thụt lề:'
     title: 'Định dạng XML'
     description: 'Định dạng chuỗi XML của bạn thành một định dạng dễ đọc và thân thiện với con người.'
     inputLabel: 'XML của bạn'
@@ -1426,6 +1458,7 @@ tools:
     title: 'Bảng tra cứu Regex'
     description: 'Bảng tra cứu Regex/biểu thức chính quy JavaScript'
   recipe-builder:
+    inputPlaceholder: 'Văn bản để áp dụng công thức…'
     title: 'Trình tạo công thức'
     description: 'Nối các công cụ lại với nhau, để đầu ra của công cụ này trở thành đầu vào của công cụ tiếp theo. Chia sẻ công thức bằng cách sao chép liên kết.'
     input: 'Đầu vào'

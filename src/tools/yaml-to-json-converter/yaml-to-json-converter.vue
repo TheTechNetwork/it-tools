@@ -14,7 +14,7 @@ function transformer(value: string) {
 const rules: UseValidationRule<string>[] = [
   {
     validator: (value: string) => isNotThrowing(() => parseYaml(value)),
-    message: 'Provided YAML is not valid.',
+    message: t('formatTransformer.invalidInput', { format: 'YAML' }),
   },
 ];
 </script>

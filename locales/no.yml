@@ -70,8 +70,22 @@ toolCard:
 search:
   label: Søk
 formatTransformer:
+  input: 'Inndata'
+  inputPlaceholder: 'Inndata...'
+  output: 'Utdata'
+  invalidInput: 'Oppgitt {format} er ikke gyldig.'
   importFile: Importer fil
   download: Last ned
+copy:
+  copyToClipboard: 'Kopier til utklippstavlen'
+  copied: 'Kopiert!'
+  copiedToClipboard: 'Kopiert til utklippstavlen'
+ui:
+  select:
+    search: 'Søk...'
+    placeholder: 'Velg et alternativ'
+  inputText:
+    clear: 'Tøm'
 tools:
   categories:
     favorite-tools: Dine favoritt verktøy
@@ -331,6 +345,7 @@ tools:
     queryPlaceholder: Lim inn SQL-spørringen din her...
     outputLabel: Formatert versjon av spørringen din
   benchmark-builder:
+    defaultSuiteName: 'Suite {n}'
     title: Bygg en referansemåler
     description: Sammenlign enkelt kjøretiden av oppgaver med denne enkle referansemåls byggeren.
     header:
@@ -479,6 +494,21 @@ tools:
     copy: Kopier
     base64Copied: Base64-streng kopiert til utklippstavlen
   list-converter:
+    trimItems: 'Trim listeelementer'
+    removeDuplicates: 'Fjern duplikater'
+    lowerCase: 'Konverter til små bokstaver'
+    keepLineBreaks: 'Behold linjeskift'
+    sortList: 'Sorter liste'
+    sortPlaceholder: 'Sorter alfabetisk'
+    separator: 'Skilletegn'
+    wrapItem: 'Omslutt element'
+    itemPrefix: 'Elementprefiks'
+    itemSuffix: 'Elementsuffiks'
+    wrapList: 'Omslutt liste'
+    listPrefix: 'Listeprefiks'
+    listSuffix: 'Listesuffiks'
+    sortAscending: 'Sorter stigende'
+    sortDescending: 'Sorter synkende'
     title: Liste konverterer
     description: Dette verktøyet kan prosessere kolonnebasert data og foreta forskjellige endringer (transposering, legge til prefix og suffix, reversere lister, sortere lister, gjøre om til små bokstaver, trunkere verdier) på hver rad.
     inputLabel: Dine inndata
@@ -720,6 +750,8 @@ tools:
     backgroundColor: 'Bakgrunnsfarge:'
     downloadQrCode: Last ned QR-kode
   xml-formatter:
+    collapseContent: 'Skjul innhold:'
+    indentSize: 'Innrykkstørrelse:'
     title: XML formaterer
     description: Forskjønn en XML streng til et lettlest format.
     inputLabel: Din XML
@@ -1428,6 +1460,7 @@ tools:
     title: Regex-jukselapp
     description: Jukselapp for regulære uttrykk (regex) i JavaScript
   recipe-builder:
+    inputPlaceholder: 'Tekst oppskriften skal kjøres på…'
     title: Oppskriftsbygger
     description: Koble verktøy sammen, slik at utdataene fra ett blir inndataene til det neste. Del en oppskrift ved å kopiere lenken.
     input: Inndata

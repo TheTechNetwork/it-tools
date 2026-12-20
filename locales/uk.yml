@@ -71,8 +71,22 @@ toolCard:
 search:
   label: 'Пошук'
 formatTransformer:
+  input: 'Вхідні дані'
+  inputPlaceholder: 'Вхідні дані...'
+  output: 'Результат'
+  invalidInput: 'Наданий {format} недійсний.'
   importFile: 'Імпортувати файл'
   download: 'Завантажити'
+copy:
+  copyToClipboard: 'Копіювати в буфер обміну'
+  copied: 'Скопійовано!'
+  copiedToClipboard: 'Скопійовано в буфер обміну'
+ui:
+  select:
+    search: 'Пошук...'
+    placeholder: 'Виберіть варіант'
+  inputText:
+    clear: 'Очистити'
 tools:
   categories:
     favorite-tools: 'Ваші улюблені інструменти'
@@ -348,6 +362,7 @@ tools:
     outputLabel: 'Відформатована версія запиту'
 
   benchmark-builder:
+    defaultSuiteName: 'Набір {n}'
     title: 'Конструктор бенчмарків'
     description: 'Легко порівнюйте час виконання завдань за допомогою цього дуже простого онлайн-конструктора бенчмарків.'
     header:
@@ -507,6 +522,21 @@ tools:
     base64Copied: 'Рядок base64 скопійовано в буфер обміну'
 
   list-converter:
+    trimItems: 'Обрізати пробіли в елементах'
+    removeDuplicates: 'Видалити дублікати'
+    lowerCase: 'Перетворити на малі літери'
+    keepLineBreaks: 'Зберегти розриви рядків'
+    sortList: 'Сортувати список'
+    sortPlaceholder: 'За алфавітом'
+    separator: 'Роздільник'
+    wrapItem: 'Обгорнути елемент'
+    itemPrefix: 'Префікс елемента'
+    itemSuffix: 'Суфікс елемента'
+    wrapList: 'Обгорнути список'
+    listPrefix: 'Префікс списку'
+    listSuffix: 'Суфікс списку'
+    sortAscending: 'За зростанням'
+    sortDescending: 'За спаданням'
     title: 'Конвертер списків'
     description: 'Цей інструмент обробляє дані в стовпцях і застосовує до кожного рядка різні зміни (транспонування, додавання префікса й суфікса, розворот списку, сортування, переведення в нижній регістр, обрізання значень).'
     inputLabel: 'Ваші вхідні дані'
@@ -767,6 +797,8 @@ tools:
     downloadQrCode: 'Завантажити QR-код'
 
   xml-formatter:
+    collapseContent: 'Згорнути вміст:'
+    indentSize: 'Розмір відступу:'
     title: 'Форматування XML'
     description: 'Перетворіть рядок XML на зручний для читання формат.'
     inputLabel: 'Ваш XML'
@@ -1530,6 +1562,7 @@ tools:
     description: 'Шпаргалка з регулярних виразів (Regex) у JavaScript'
 
   recipe-builder:
+    inputPlaceholder: 'Текст, до якого застосувати рецепт…'
     title: 'Конструктор рецептів'
     description: 'Об''єднуйте інструменти в ланцюжок, щоб результат одного ставав вхідними даними наступного. Діліться рецептом, копіюючи його посилання.'
     input: 'Вхідні дані'

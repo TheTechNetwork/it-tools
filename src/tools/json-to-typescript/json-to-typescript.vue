@@ -11,7 +11,7 @@ const transformer = (value: string) => withDefaultOnError(() => convertJsonToTyp
 const rules: UseValidationRule<string>[] = [
   {
     validator: (value: string) => value === '' || isNotThrowing(() => convertJsonToTypescript(value)),
-    message: 'Provided JSON is not valid.',
+    message: t('formatTransformer.invalidInput', { format: 'JSON' }),
   },
 ];
 </script>

@@ -10,7 +10,7 @@ const transformer = (value: string) => value === '' ? '' : withDefaultOnError(()
 const rules: UseValidationRule<string>[] = [
   {
     validator: isValidToml,
-    message: 'Provided TOML is not valid.',
+    message: t('formatTransformer.invalidInput', { format: 'TOML' }),
   },
 ];
 </script>

@@ -12,7 +12,7 @@ const transformer = (value: string) => withDefaultOnError(() => minifyJson(value
 const rules: UseValidationRule<string>[] = [
   {
     validator: (v: string) => v === '' || JSON5.parse(v),
-    message: 'Provided JSON is not valid.',
+    message: t('formatTransformer.invalidInput', { format: 'JSON' }),
   },
 ];
 </script>

@@ -9,8 +9,8 @@ import DynamicValues from './dynamic-values.vue';
 const { t } = useI18n();
 
 const suites = useStorage('benchmark-builder:suites', [
-  { title: 'Suite 1', data: [5, 10] },
-  { title: 'Suite 2', data: [8, 12] },
+  { title: t('tools.benchmark-builder.defaultSuiteName', { n: 1 }), data: [5, 10] },
+  { title: t('tools.benchmark-builder.defaultSuiteName', { n: 2 }), data: [8, 12] },
 ]);
 
 const unit = useStorage('benchmark-builder:unit', '');
@@ -105,7 +105,7 @@ function copyAsBulletList() {
           </c-button>
           <c-button
             variant="text"
-            @click="suites.splice(index + 1, 0, { data: [0], title: `Suite ${suites.length + 1}` })"
+            @click="suites.splice(index + 1, 0, { data: [0], title: t('tools.benchmark-builder.defaultSuiteName', { n: suites.length + 1 }) })"
           >
             <n-icon :component="Plus" depth="3" mr-2 size="18" />
             {{ t('tools.benchmark-builder.addSuite') }}
@@ -123,8 +123,8 @@ function copyAsBulletList() {
         <c-button
           @click="
             suites = [
-              { title: 'Suite 1', data: [] },
-              { title: 'Suite 2', data: [] },
+              { title: t('tools.benchmark-builder.defaultSuiteName', { n: 1 }), data: [] },
+              { title: t('tools.benchmark-builder.defaultSuiteName', { n: 2 }), data: [] },
             ]
           "
         >

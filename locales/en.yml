@@ -71,8 +71,22 @@ toolCard:
 search:
   label: Search
 formatTransformer:
+  input: 'Input'
+  inputPlaceholder: 'Input...'
+  output: 'Output'
+  invalidInput: 'Provided {format} is not valid.'
   importFile: Import file
   download: Download
+copy:
+  copyToClipboard: 'Copy to clipboard'
+  copied: 'Copied!'
+  copiedToClipboard: 'Copied to the clipboard'
+ui:
+  select:
+    search: 'Search...'
+    placeholder: 'Select an option'
+  inputText:
+    clear: 'Clear'
 tools:
   categories:
     favorite-tools: Your favorite tools
@@ -347,6 +361,7 @@ tools:
     outputLabel: Prettify version of your query
 
   benchmark-builder:
+    defaultSuiteName: 'Suite {n}'
     title: Benchmark builder
     description: Easily compare execution time of tasks with this very simple online benchmark builder.
     header:
@@ -506,6 +521,21 @@ tools:
     base64Copied: Base64 string copied to the clipboard
 
   list-converter:
+    trimItems: 'Trim list items'
+    removeDuplicates: 'Remove duplicates'
+    lowerCase: 'Convert to lowercase'
+    keepLineBreaks: 'Keep line breaks'
+    sortList: 'Sort list'
+    sortPlaceholder: 'Sort alphabetically'
+    separator: 'Separator'
+    wrapItem: 'Wrap item'
+    itemPrefix: 'Item prefix'
+    itemSuffix: 'Item suffix'
+    wrapList: 'Wrap list'
+    listPrefix: 'List prefix'
+    listSuffix: 'List suffix'
+    sortAscending: 'Sort ascending'
+    sortDescending: 'Sort descending'
     title: List converter
     description: This tool can process column-based data and apply various changes (transpose, add prefix and suffix, reverse list, sort list, lowercase values, truncate values) to each row.
     inputLabel: Your input data
@@ -766,6 +796,8 @@ tools:
     downloadQrCode: Download qr-code
 
   xml-formatter:
+    collapseContent: 'Collapse content:'
+    indentSize: 'Indent size:'
     title: XML formatter
     description: Prettify your XML string into a friendly, human-readable format.
     inputLabel: Your XML
@@ -1531,6 +1563,7 @@ tools:
     description: Javascript Regex/Regular Expression cheatsheet
 
   recipe-builder:
+    inputPlaceholder: 'Text to run the recipe over…'
     title: Recipe builder
     description: Chain tools together, so the output of one becomes the input of the next. Share a recipe by copying its link.
     input: Input

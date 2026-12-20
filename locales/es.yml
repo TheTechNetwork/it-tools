@@ -71,8 +71,22 @@ toolCard:
 search:
   label: Buscar
 formatTransformer:
+  input: 'Entrada'
+  inputPlaceholder: 'Entrada...'
+  output: 'Salida'
+  invalidInput: 'El {format} proporcionado no es válido.'
   importFile: Importar archivo
   download: Descargar
+copy:
+  copyToClipboard: 'Copiar al portapapeles'
+  copied: '¡Copiado!'
+  copiedToClipboard: 'Copiado al portapapeles'
+ui:
+  select:
+    search: 'Buscar...'
+    placeholder: 'Selecciona una opción'
+  inputText:
+    clear: 'Borrar'
 tools:
   categories:
     favorite-tools: Tus herramientas favoritas
@@ -348,6 +362,7 @@ tools:
     outputLabel: Versión formateada de tu consulta
 
   benchmark-builder:
+    defaultSuiteName: 'Suite {n}'
     title: Creador de benchmarks
     description: Compara fácilmente el tiempo de ejecución de tareas con este sencillo creador de benchmarks en línea.
     header:
@@ -507,6 +522,21 @@ tools:
     base64Copied: Cadena base64 copiada al portapapeles
 
   list-converter:
+    trimItems: 'Recortar elementos'
+    removeDuplicates: 'Eliminar duplicados'
+    lowerCase: 'Convertir a minúsculas'
+    keepLineBreaks: 'Conservar saltos de línea'
+    sortList: 'Ordenar lista'
+    sortPlaceholder: 'Orden alfabético'
+    separator: 'Separador'
+    wrapItem: 'Envolver elemento'
+    itemPrefix: 'Prefijo de elemento'
+    itemSuffix: 'Sufijo de elemento'
+    wrapList: 'Envolver lista'
+    listPrefix: 'Prefijo de lista'
+    listSuffix: 'Sufijo de lista'
+    sortAscending: 'Orden ascendente'
+    sortDescending: 'Orden descendente'
     title: Conversor de listas
     description: 'Esta herramienta procesa datos en columnas y aplica diversos cambios (transponer, añadir prefijo y sufijo, invertir la lista, ordenar la lista, pasar a minúsculas, truncar valores) a cada fila.'
     inputLabel: Tus datos de entrada
@@ -767,6 +797,8 @@ tools:
     downloadQrCode: Descargar código QR
 
   xml-formatter:
+    collapseContent: 'Contraer contenido:'
+    indentSize: 'Tamaño de sangría:'
     title: Formateador de XML
     description: Formatea tu cadena XML en un formato legible y amigable.
     inputLabel: Tu XML
@@ -1530,6 +1562,7 @@ tools:
     description: Chuleta de Regex/expresiones regulares de JavaScript
 
   recipe-builder:
+    inputPlaceholder: 'Texto al que aplicar la receta…'
     title: Creador de recetas
     description: Encadena herramientas para que la salida de una sea la entrada de la siguiente. Comparte una receta copiando su enlace.
     input: Entrada

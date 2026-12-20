@@ -70,8 +70,22 @@ toolCard:
 search:
   label: Suche
 formatTransformer:
+  input: 'Eingabe'
+  inputPlaceholder: 'Eingabe...'
+  output: 'Ausgabe'
+  invalidInput: 'Das angegebene {format} ist ungültig.'
   importFile: Datei importieren
   download: Herunterladen
+copy:
+  copyToClipboard: 'In die Zwischenablage kopieren'
+  copied: 'Kopiert!'
+  copiedToClipboard: 'In die Zwischenablage kopiert'
+ui:
+  select:
+    search: 'Suchen...'
+    placeholder: 'Option auswählen'
+  inputText:
+    clear: 'Leeren'
 tools:
   categories:
     favorite-tools: Deine Lieblingstools
@@ -331,6 +345,7 @@ tools:
     queryPlaceholder: Füge hier deine SQL-Abfrage ein...
     outputLabel: Formatierte Version deiner Abfrage
   benchmark-builder:
+    defaultSuiteName: 'Suite {n}'
     title: Benchmark-Builder
     description: Vergleiche ganz einfach die Ausführungszeit von Aufgaben mit diesem sehr einfachen Online-Benchmark-Builder.
     header:
@@ -479,6 +494,21 @@ tools:
     copy: Kopieren
     base64Copied: Base64-String in die Zwischenablage kopiert
   list-converter:
+    trimItems: 'Listeneinträge trimmen'
+    removeDuplicates: 'Duplikate entfernen'
+    lowerCase: 'In Kleinbuchstaben umwandeln'
+    keepLineBreaks: 'Zeilenumbrüche beibehalten'
+    sortList: 'Liste sortieren'
+    sortPlaceholder: 'Alphabetisch sortieren'
+    separator: 'Trennzeichen'
+    wrapItem: 'Eintrag umschließen'
+    itemPrefix: 'Eintrags-Präfix'
+    itemSuffix: 'Eintrags-Suffix'
+    wrapList: 'Liste umschließen'
+    listPrefix: 'Listen-Präfix'
+    listSuffix: 'Listen-Suffix'
+    sortAscending: 'Aufsteigend sortieren'
+    sortDescending: 'Absteigend sortieren'
     title: Listenkonverter
     description: Dieses Tool kann spaltenbasierte Daten verarbeiten und verschiedene Änderungen (transponieren, Präfix und Suffix hinzufügen, Liste umkehren, Liste sortieren, Werte in Kleinbuchstaben umwandeln, Werte abschneiden) auf jede Zeile anwenden.
     inputLabel: Deine Eingabedaten
@@ -720,6 +750,8 @@ tools:
     backgroundColor: 'Hintergrundfarbe:'
     downloadQrCode: QR-Code herunterladen
   xml-formatter:
+    collapseContent: 'Inhalt einklappen:'
+    indentSize: 'Einrückung:'
     title: XML-Formatter
     description: Verschönere deinen XML-String in ein menschenlesbares Format.
     inputLabel: Dein XML
@@ -1428,6 +1460,7 @@ tools:
     title: Regex-Spickzettel
     description: Spickzettel für reguläre Ausdrücke (Regex) in JavaScript
   recipe-builder:
+    inputPlaceholder: 'Text, auf den das Rezept angewendet wird…'
     title: Rezept-Baukasten
     description: Verkette Tools, sodass die Ausgabe des einen zur Eingabe des nächsten wird. Teile ein Rezept, indem du seinen Link kopierst.
     input: Eingabe

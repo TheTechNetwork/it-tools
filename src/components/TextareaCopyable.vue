@@ -23,7 +23,7 @@ const props = withDefaults(
     followHeightOf: null,
     language: 'txt',
     copyPlacement: 'top-right',
-    copyMessage: 'Copy to clipboard',
+    copyMessage: undefined,
   },
 );
 hljs.registerLanguage('sql', sqlHljs);
@@ -38,8 +38,9 @@ hljs.registerLanguage('typescript', typescriptHljs);
 const { value, language, followHeightOf, copyPlacement, copyMessage } = toRefs(props);
 const { height } = followHeightOf.value ? useElementSize(followHeightOf) : { height: ref(null) };
 
+const { t } = useI18n();
 const { copy, isJustCopied } = useCopy({ source: value, createToast: false });
-const tooltipText = computed(() => isJustCopied.value ? 'Copied!' : copyMessage.value);
+const tooltipText = computed(() => isJustCopied.value ? t('copy.copied') : copyMessage.value ?? t('copy.copyToClipboard'));
 </script>
 
 <template>

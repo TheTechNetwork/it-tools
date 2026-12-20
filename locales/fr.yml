@@ -71,8 +71,22 @@ toolCard:
 search:
   label: Rechercher
 formatTransformer:
+  input: 'Entrée'
+  inputPlaceholder: 'Entrée...'
+  output: 'Sortie'
+  invalidInput: 'Le {format} fourni n''est pas valide.'
   importFile: Importer un fichier
   download: Télécharger
+copy:
+  copyToClipboard: 'Copier dans le presse-papiers'
+  copied: 'Copié !'
+  copiedToClipboard: 'Copié dans le presse-papiers'
+ui:
+  select:
+    search: 'Rechercher...'
+    placeholder: 'Sélectionnez une option'
+  inputText:
+    clear: 'Effacer'
 tools:
   categories:
     favorite-tools: Vos outils favoris
@@ -348,6 +362,7 @@ tools:
     outputLabel: Version formatée de votre requête
 
   benchmark-builder:
+    defaultSuiteName: 'Suite {n}'
     title: Constructeur de benchmark
     description: "Comparez facilement le temps d'exécution de tâches avec ce constructeur de benchmark en ligne très simple."
     header:
@@ -507,6 +522,21 @@ tools:
     base64Copied: Chaîne base64 copiée dans le presse-papiers
 
   list-converter:
+    trimItems: 'Rogner les éléments'
+    removeDuplicates: 'Supprimer les doublons'
+    lowerCase: 'Convertir en minuscules'
+    keepLineBreaks: 'Conserver les sauts de ligne'
+    sortList: 'Trier la liste'
+    sortPlaceholder: 'Tri alphabétique'
+    separator: 'Séparateur'
+    wrapItem: 'Encadrer chaque élément'
+    itemPrefix: 'Préfixe d''élément'
+    itemSuffix: 'Suffixe d''élément'
+    wrapList: 'Encadrer la liste'
+    listPrefix: 'Préfixe de liste'
+    listSuffix: 'Suffixe de liste'
+    sortAscending: 'Tri croissant'
+    sortDescending: 'Tri décroissant'
     title: Convertisseur de listes
     description: 'Cet outil traite des données en colonnes et applique diverses transformations (transposer, ajouter un préfixe et un suffixe, inverser la liste, trier la liste, mettre en minuscules, tronquer les valeurs) à chaque ligne.'
     inputLabel: "Vos données d'entrée"
@@ -767,6 +797,8 @@ tools:
     downloadQrCode: Télécharger le QR code
 
   xml-formatter:
+    collapseContent: 'Réduire le contenu :'
+    indentSize: 'Taille d''indentation :'
     title: Formateur XML
     description: Formatez votre chaîne XML dans un format lisible et convivial.
     inputLabel: Votre XML
@@ -1530,6 +1562,7 @@ tools:
     description: Aide-mémoire des Regex/expressions régulières JavaScript
 
   recipe-builder:
+    inputPlaceholder: 'Texte sur lequel appliquer la recette…'
     title: Constructeur de recettes
     description: "Enchaînez des outils : la sortie de l'un devient l'entrée du suivant. Partagez une recette en copiant son lien."
     input: Entrée
