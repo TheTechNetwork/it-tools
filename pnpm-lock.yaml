@@ -249,8 +249,8 @@ importers:
         specifier: 2.14.1
         version: 2.14.1
       cronstrue:
-        specifier: 3.67.0
-        version: 3.67.0
+        specifier: 3.70.0
+        version: 3.70.0
       date-fns:
         specifier: 4.4.0
         version: 4.4.0
@@ -3065,8 +3065,8 @@ packages:
     resolution: {integrity: sha512-tJtZBBHA6vjIAaF6EnIaq6laBBP9aq/Y3ouVJjEfoHbRBcHBAHYcMh/w8LDrk2PvIMMq8gmopa5D4V8RmbrxGw==}
     engines: {node: '>= 0.10'}
 
-  cronstrue@3.67.0:
-    resolution: {integrity: sha512-CiIfTGC0/MZTw8HRg7sKcsCcm8ao06Q3sAWJv+gPDygS2QTFpU5GQytm+mEzLNENuq686yOhi1IP1uaH275LpQ==}
+  cronstrue@3.70.0:
+    resolution: {integrity: sha512-CiV9/3LTXco7UBsKzB3aRuNRlrVUUwesmx1oNejPdYkFkqWbiRc3oElOKGlXMFk1qNwp0hWdudV31tb+BE/mbA==}
     hasBin: true
 
   cross-spawn@7.1.2:
@@ -8530,7 +8530,7 @@ snapshots:
       object-assign: 4.1.1
       vary: 1.1.2
 
-  cronstrue@3.67.0: {}
+  cronstrue@3.70.0: {}
 
   cross-spawn@7.1.2:
     dependencies:
