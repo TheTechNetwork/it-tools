@@ -195,8 +195,8 @@ importers:
         specifier: 0.2.1
         version: 0.2.1
       '@awasm/noble':
-        specifier: 0.1.4
-        version: 0.1.4(@awasm/compiler@0.2.1)(@noble/ciphers@2.5.0)(@noble/hashes@2.5.0)
+        specifier: 0.2.0
+        version: 0.2.0
       '@noble/ciphers':
         specifier: 2.5.0
         version: 2.5.0
@@ -563,20 +563,9 @@ packages:
     resolution: {integrity: sha512-YD1nG57j6d/d5G8TJIXbbHd228AHDh7YREbgD7yAVED01YsPh1Mi39iUsJMau7IbtycmF07XLsrVb/TXTxu3oA==}
     engines: {node: '>= 22.22.0'}
 
-  '@awasm/noble@0.1.4':
-    resolution: {integrity: sha512-LFkAq7VnGc8Hum4x12yxBsyoQYq9mWDf02j1lltzXaeZ14qcXwEYnOl5ByJ49xiBk1L7h6m3vkKkInvtDUIvOg==}
+  '@awasm/noble@0.2.0':
+    resolution: {integrity: sha512-hp9P90QMwVBybjo9VfBH6Wp9opT5XnYaj5Z1Cm4HxkxdyIHkFsxf9k7Q6PSUmwL3CQsjbf7ZYg/m6YELHL3R1A==}
     engines: {node: '>= 22.22.0'}
-    peerDependencies:
-      '@awasm/compiler': 0.1.3
-      '@noble/ciphers': ~2.2.0
-      '@noble/hashes': ~2.2.0
-    peerDependenciesMeta:
-      '@awasm/compiler':
-        optional: true
-      '@noble/ciphers':
-        optional: true
-      '@noble/hashes':
-        optional: true
 
   '@babel/code-frame@7.29.20':
     resolution: {integrity: sha512-ftjFDL2cqMzvvK/x59SijatQjZM4E3T3bPdE7SyLerjEKvoVwQ6KZHGNqadPM75GWCIWNf6oH5HhF+0zP1bVIA==}
@@ -6025,11 +6014,7 @@ snapshots:
       '@scure/base': 2.5.1
       micro-packed: 0.12.0
 
-  '@awasm/noble@0.1.4(@awasm/compiler@0.2.1)(@noble/ciphers@2.5.0)(@noble/hashes@2.5.0)':
-    optionalDependencies:
-      '@awasm/compiler': 0.2.1
-      '@noble/ciphers': 2.5.0
-      '@noble/hashes': 2.5.0
+  '@awasm/noble@0.2.0': {}
 
   '@babel/code-frame@7.29.20':
     dependencies:
