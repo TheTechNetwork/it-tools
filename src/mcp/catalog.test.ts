@@ -319,7 +319,9 @@ describe('mcp catalog', () => {
     else {
       await expected(text);
     }
-  });
+  // encrypt_text runs scrypt twice (encrypt, then decrypt to check): over the
+  // 5 s default on slower CI runners.
+  }, 30_000);
 
   it.each([
     ['base64_decode', { base64: 'not base64!' }],
