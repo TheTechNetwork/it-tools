@@ -35,7 +35,7 @@ concurrency:
 jobs:
   label:
     if: github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-latest
+    runs-on: thetechnetwork-runners
     steps:
       # Base branch is trusted (a dependency bump doesn't change the import
       # graph), so grep it to map packages -> tools. Never checks out the PR

@@ -1,8 +1,6 @@
 # actionlint configuration (read automatically by actionlint.yml).
 self-hosted-runner:
-  # Despite the key name, these are GitHub-hosted runner labels that are newer
-  # than the built-in label list of the latest actionlint release, so it
-  # rejects them as "unknown". The runners exist and the jobs run on them; drop
-  # an entry once actionlint knows the label natively.
+  # Runner labels actionlint doesn't know natively, so it would reject them as
+  # "unknown". Every workflow job runs on the organization's self-hosted runners.
   labels:
-    - ubuntu-26.04
+    - thetechnetwork-runners

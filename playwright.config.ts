@@ -29,9 +29,8 @@ export default defineConfig({
      retry reflects the test itself rather than contention with the parallel
      suite (Playwright >= 1.62). Inert when retries is 0. */
   retryStrategy: 'isolated',
-  /* On CI use most of the runner's cores per shard (GitHub ubuntu runners have
-   * 4); locally let Playwright pick. Expressed as a percentage so it scales if
-   * the runner size changes. */
+  /* On CI use most of the runner's cores per shard; locally let Playwright
+   * pick. Expressed as a percentage so it scales with the runner's size. */
   workers: isCI ? '75%' : undefined,
   /* On CI emit a blob report per shard (merged into one HTML report by the
      e2e-report job); locally generate the HTML report directly. */

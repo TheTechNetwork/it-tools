@@ -30,7 +30,7 @@ permissions:
 jobs:
   # Single production build, shared with every browser's regeneration job.
   build:
-    runs-on: ubuntu-26.04
+    runs-on: thetechnetwork-runners
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -60,7 +60,7 @@ jobs:
   # Regenerate + commit one browser's goldens per matrix leg, in parallel.
   regenerate:
     needs: build
-    runs-on: ubuntu-26.04
+    runs-on: thetechnetwork-runners
     timeout-minutes: 20
     permissions:
       contents: write

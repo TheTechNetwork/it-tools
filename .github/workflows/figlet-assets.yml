@@ -42,7 +42,7 @@ permissions:
 
 jobs:
   sync:
-    runs-on: ubuntu-26.04
+    runs-on: thetechnetwork-runners
     timeout-minutes: 15
     env:
       R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}

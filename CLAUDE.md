@@ -692,6 +692,13 @@ pnpm preview
 
 Located in `.github/workflows/`:
 
+Every job runs on the organization's self-hosted runners
+(`runs-on: thetechnetwork-runners`), not GitHub-hosted ones. The label is
+declared in `.github/actionlint.yaml` so actionlint accepts it. The runners need
+what the jobs use: Docker with buildx/QEMU (docker-image, releases, nightly),
+Podman (podman-image), the `aws` CLI (ocr-assets, figlet-assets) and sudo/apt
+for `playwright install --with-deps`.
+
 #### 1. **ci.yml** - Continuous Integration
 
 Runs on: PR and push to main (except markdown files), plus manual dispatch
