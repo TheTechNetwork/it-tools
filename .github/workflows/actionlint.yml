@@ -33,6 +33,9 @@ jobs:
         uses: raven-actions/actionlint@b2c081142d48083ced1b35912160cab58b91b816 # v2.3.0
         with:
           fail-on-error: true
+          # pyflakes lints `shell: python` steps, and no workflow has one. The
+          # action installs it with pipx, which the self-hosted runners lack.
+          pyflakes: false
           # actionlint's static permission-scope list predates GitHub's
           # `code-quality` scope (used by ci.yml to upload coverage to Code
           # Quality). Ignore that one false positive until actionlint adds it.
