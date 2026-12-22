@@ -697,7 +697,11 @@ Every job runs on the organization's self-hosted runners
 declared in `.github/actionlint.yaml` so actionlint accepts it. The runners need
 what the jobs use: Docker with buildx/QEMU (docker-image, releases, nightly),
 Podman (podman-image), the `aws` CLI (ocr-assets, figlet-assets) and sudo/apt
-for `playwright install --with-deps`.
+for `playwright install --with-deps`. The runners are roughly half as fast as GitHub's,
+so job timeouts are set about twice what the work takes on GitHub-hosted
+runners, and the visual-regression goldens are rendered on these runners (their
+fonts differ from GitHub's Ubuntu image, so goldens from one don't match the
+other).
 
 #### 1. **ci.yml** - Continuous Integration
 

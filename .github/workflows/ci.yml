@@ -53,7 +53,7 @@ jobs:
       always() &&
       (github.event_name != 'pull_request' || needs.changes.outputs.app == 'true')
     runs-on: thetechnetwork-runners
-    timeout-minutes: 15
+    timeout-minutes: 30
     permissions:
       contents: read
       code-quality: write # let the coverage upload post to GitHub Code Quality
@@ -167,7 +167,7 @@ jobs:
       always() &&
       (github.event_name != 'pull_request' || needs.changes.outputs.app == 'true')
     runs-on: thetechnetwork-runners
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -212,7 +212,7 @@ jobs:
   e2e:
     needs: build
     runs-on: thetechnetwork-runners
-    timeout-minutes: 15
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -266,7 +266,7 @@ jobs:
       - name: Install Playwright browser and system dependencies
         if: steps.playwright-cache.outputs.cache-hit != 'true'
         run: pnpm exec playwright install --with-deps ${{ matrix.project }}
-        timeout-minutes: 12
+        timeout-minutes: 24
 
       # `install-deps` is an apt install of the browser's system libraries; it
       # occasionally crawls on a slow Ubuntu mirror. Generous timeout so a
@@ -274,7 +274,7 @@ jobs:
       - name: Install Playwright system dependencies only
         if: steps.playwright-cache.outputs.cache-hit == 'true'
         run: pnpm exec playwright install-deps ${{ matrix.project }}
-        timeout-minutes: 20
+        timeout-minutes: 40
 
       # Functional e2e only — the visual-regression spec is excluded here and
       # owned by visual-regression-goldens.yml. The matrix already restricts the
@@ -312,7 +312,7 @@ jobs:
     # (non-app PR) so there are no absent blob reports to merge.
     if: ${{ !cancelled() && needs.e2e.result != 'skipped' }}
     runs-on: thetechnetwork-runners
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -425,7 +425,7 @@ jobs:
       always() &&
       (github.event_name != 'pull_request' || needs.changes.outputs.toolchain == 'true')
     runs-on: thetechnetwork-runners
-    timeout-minutes: 15
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -473,7 +473,7 @@ jobs:
       always() &&
       (github.event_name != 'pull_request' || needs.changes.outputs.docker == 'true')
     runs-on: thetechnetwork-runners
-    timeout-minutes: 15
+    timeout-minutes: 30
     # security-events: write lets the Trivy SARIF upload reach code scanning.
     permissions:
       contents: read
@@ -645,7 +645,7 @@ jobs:
       always() &&
       (github.event_name != 'pull_request' || needs.changes.outputs.docker == 'true')
     runs-on: thetechnetwork-runners
-    timeout-minutes: 20
+    timeout-minutes: 40
     permissions:
       contents: read
     steps:

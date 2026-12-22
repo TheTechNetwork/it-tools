@@ -41,7 +41,7 @@ permissions:
 jobs:
   sync:
     runs-on: thetechnetwork-runners
-    timeout-minutes: 20
+    timeout-minutes: 40
     env:
       OCR_ALL_LANGS: '1'
       OCR_BEST: '1'

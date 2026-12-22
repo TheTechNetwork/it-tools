@@ -35,7 +35,7 @@ jobs:
 
   ci:
     runs-on: thetechnetwork-runners
-    timeout-minutes: 15
+    timeout-minutes: 30
     needs: check_date
     if: ${{ needs.check_date.outputs.should_run != 'false' }}
 
@@ -70,7 +70,7 @@ jobs:
 
   build:
     runs-on: thetechnetwork-runners
-    timeout-minutes: 30
+    timeout-minutes: 60
     needs:
       - ci
     # id-token: write lets cosign fetch an OIDC token for keyless signing.
