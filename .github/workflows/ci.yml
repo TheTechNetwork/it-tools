@@ -653,6 +653,14 @@ jobs:
         with:
           persist-credentials: false
 
+      # The self-hosted runners don't ship Podman (GitHub's Ubuntu images do).
+      - name: Install Podman
+        run: |
+          if ! command -v podman >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq podman uidmap slirp4netns
+          fi
+
       - name: Podman version
         run: podman version
 
