@@ -5,6 +5,11 @@ packages:
 # advisories that their (unmaintained or slow-moving) parents still pull in.
 # Renovate manages these entries; drop one once the parent ships the fix.
 overrides:
+  'path-browserify': npm:@unabandoned/path-browserify@^1.0.5
+  'randexp': npm:@unabandoned/randexp@^0.5.12
+  'ret': npm:@unabandoned/ret@^0.5.7
+  'send': npm:@unabandoned/send@^2.0.0
+  'serve-static': npm:@unabandoned/serve-static@^4.0.0
   # monaco-editor pins its own dompurify (3.4.15 in 0.57, 3.4.17 in 0.58), and
   # every dompurify below 3.5.0 has a HIGH advisory (GHSA-hrxw-jjj6-2g2j). Lift
   # all of them to the patched version we depend on directly. Matching the
@@ -43,3 +48,8 @@ minimumReleaseAgeExclude:
   - '@unabandoned/regexper-parser@1.0.1'
   - '@unabandoned/regexper-render@1.0.1'
   - '@unabandoned/qrcode@1.6.0'
+  - '@unabandoned/path-browserify@1.0.5'
+  - '@unabandoned/randexp@0.5.12'
+  - '@unabandoned/ret@0.5.7'
+  - '@unabandoned/send@2.0.0'
+  - '@unabandoned/serve-static@4.0.0'
