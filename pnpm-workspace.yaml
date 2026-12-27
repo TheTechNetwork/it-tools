@@ -5,6 +5,9 @@ packages:
 # advisories that their (unmaintained or slow-moving) parents still pull in.
 # Renovate manages these entries; drop one once the parent ships the fix.
 overrides:
+  'debug': npm:@unabandoned/debug@^5.0.0
+  'http-errors': npm:@unabandoned/http-errors@^3.0.0
+  'mime-types': npm:@unabandoned/mime-types@^4.0.0
   'path-browserify': npm:@unabandoned/path-browserify@^1.0.5
   'randexp': npm:@unabandoned/randexp@^0.5.12
   'ret': npm:@unabandoned/ret@^0.5.7
@@ -53,3 +56,6 @@ minimumReleaseAgeExclude:
   - '@unabandoned/ret@0.5.7'
   - '@unabandoned/send@2.0.0'
   - '@unabandoned/serve-static@4.0.0'
+  - '@unabandoned/debug@5.0.0'
+  - '@unabandoned/http-errors@3.0.0'
+  - '@unabandoned/mime-types@4.0.0'
