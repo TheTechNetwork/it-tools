@@ -1,5 +1,6 @@
 import { keccak_512, md5, ripemd160, sha1, sha224, sha256, sha384, sha512 } from '@awasm/noble';
-import { bytesToHex, utf8ToBytes } from '@awasm/noble/utils.js';
+import { utf8ToBytes } from '@awasm/noble/utils.js';
+import { bytesToHex } from '@noble/hashes/utils.js';
 
 export type Encoding = 'Bin' | 'Hex' | 'Base64' | 'Base64url';
 

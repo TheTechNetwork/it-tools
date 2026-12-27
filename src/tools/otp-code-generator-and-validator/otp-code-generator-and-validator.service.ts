@@ -1,6 +1,6 @@
 import { sha1 } from '@awasm/noble';
 import { hmac } from '@awasm/noble/hmac.js';
-import { bytesToHex } from '@awasm/noble/utils.js';
+import { bytesToHex } from '@noble/hashes/utils.js';
 import { createToken } from '../token-generator/token-generator.service';
 
 export function hexToBytes(hex: string) {

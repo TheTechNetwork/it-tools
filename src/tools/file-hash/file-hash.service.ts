@@ -1,5 +1,5 @@
 import { md5, sha1, sha256, sha512 } from '@awasm/noble';
-import { bytesToHex } from '@awasm/noble/utils.js';
+import { bytesToHex } from '@noble/hashes/utils.js';
 
 export type FileHashAlgorithm = 'MD5' | 'SHA-1' | 'SHA-256' | 'SHA-512';
 
