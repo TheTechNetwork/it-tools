@@ -1,5 +1,6 @@
 import { sha1 } from '@awasm/noble';
-import { bytesToHex, utf8ToBytes } from '@awasm/noble/utils.js';
+import { utf8ToBytes } from '@awasm/noble/utils.js';
+import { bytesToHex } from '@noble/hashes/utils.js';
 
 export function generateUla({ macAddress, timestamp = Date.now() }: { macAddress: string; timestamp?: number }) {
   // RFC 4193 section 3.2.2 mandates SHA-1 for deriving the ULA Global ID;
