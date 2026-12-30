@@ -1085,8 +1085,8 @@ const value = useVModel(props, 'value', emit);
   variants (nginx config in `docker/nginx.conf.template`, static-web-server
   config in `docker/sws.toml`) set `X-Content-Type-Options`, `X-Frame-Options`,
   `Referrer-Policy`, a `Permissions-Policy` and a **Content-Security-Policy**.
-  The app ships **no tracking or ads**, so the CSP allows **no third-party
-  origins**. The single allowance beyond `'self'` is the **first-party** asset
+  The app ships **no ads**, and counts visits only where a build turns that on
+  (see **Visit counts**), so the CSP allows **no third-party origins**. The single allowance beyond `'self'` is the **first-party** asset
   host `https://assets.thetech.network` (an R2 bucket): it serves the Tesseract
   engine + language data for the Image-to-text tool - on `script-src` (the
   tesseract.js worker/core load via `importScripts`) and `connect-src` (the wasm
@@ -1102,6 +1102,16 @@ const value = useVModel(props, 'value', emit);
   OCR asset path were validated in a real browser (mathjs, Monaco, canvas,
   tiptap, OCR, …) with zero violations. The remaining `'unsafe-eval'`/style
   `'unsafe-inline'` are inherent to mathjs and naive-ui.
+- **Visit counts** (`src/visits/visits.ts`): off by default. Only a build with
+  both `VITE_EYEBALLED_KEY` and `VITE_EYEBALLED_SITE` counts which pages are
+  opened, and only when it is served from that site. Such a build also gets the
+  one extra `connect-src` origin in `dist/_headers` (never add it to the six
+  committed sources), a card on the About page and other wording in `llms.txt`.
+  Never set the variables in this repo: a copy must not report to us. What is
+  sent comes from the route table, never from the address bar or the page,
+  because `useQueryParamOrStorage` puts input in the query. Do not add
+  Eyeballed's own script or click recording: they send both.
+  `visits.e2e.spec.ts` checks this in a browser.
 - **Supply chain**: published images (release + nightly, all variants, both
   registries) ship a build SBOM and SLSA provenance attestation, are signed
   with **cosign keyless** (Sigstore/OIDC; identity = the GitHub Actions workflow,

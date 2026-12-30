@@ -20,6 +20,16 @@ describe('llms.txt', () => {
     expect(text).toContain('A visitor can turn this off on the About page');
   });
 
+  it('says that visits are counted only where they are', () => {
+    for (const render of [renderLlmsTxt, renderLlmsFullTxt]) {
+      expect(render(tools)).toContain('the site has no tracking or ads');
+      const text = render(tools, { countsVisits: true });
+      expect(text).toContain('Input is never sent to a server');
+      expect(text).toContain('counts which pages are opened');
+      expect(text).not.toContain('no tracking');
+    }
+  });
+
   it('makes links absolute when given a site URL', () => {
     const text = renderLlmsTxt(tools, { siteUrl: 'https://tools.example/' });
     expect(text).toContain('(https://tools.example/token-generator)');

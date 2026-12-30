@@ -33,6 +33,10 @@ interface ImportMetaEnv {
   // Optional override for the figlet font asset host (defaults to the
   // first-party R2 host in prod, same-origin in dev).
   VITE_FIGLET_ASSETS_BASE_URL?: string;
+  // Both set: count visits with this Eyeballed project, on this site only
+  // (src/visits/visits.ts). Unset by default: nothing is counted.
+  VITE_EYEBALLED_KEY?: string;
+  VITE_EYEBALLED_SITE?: string;
 }
 
 interface ImportMeta {

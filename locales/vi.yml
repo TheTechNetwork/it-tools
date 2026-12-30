@@ -41,6 +41,10 @@ about:
     description: 'Khi bật, tác tử AI tích hợp trong trình duyệt có thể tìm và chạy các công cụ trên trang này thông qua WebMCP. Các công cụ chạy ngay trong tab này, nên mọi dữ liệu bạn cung cấp đều không được gửi đến máy chủ. Tùy chọn này được bật mặc định; bạn có thể tắt tại đây. Cài đặt chỉ được lưu trong trình duyệt này.'
     unsupported: 'Trình duyệt của bạn chưa hỗ trợ WebMCP, nên cài đặt này không có tác dụng ở đây.'
     local: 'Bạn cũng có thể chạy các công cụ từ một ứng dụng AI trên máy tính của mình bằng máy chủ MCP cục bộ. Máy chủ này không được cài đặt hay bật sẵn; xem docs/mcp.md trong kho mã nguồn để build.'
+  visits:
+    title: "Đếm lượt truy cập"
+    description: "Trang này đếm những trang được mở để biết công cụ nào được sử dụng. Với mỗi trang, trang này gửi địa chỉ trang, trang web bạn đến từ đó và ngôn ngữ trình duyệt của bạn tới Eyeballed, một dịch vụ phân tích. Từ yêu cầu đó, Eyeballed cũng xác định trình duyệt, loại thiết bị và quốc gia. Dịch vụ phân biệt người truy cập bằng một mã đã xáo trộn thay đổi mỗi ngày và không lưu địa chỉ IP của bạn."
+    never: "Những gì bạn nhập, dán hoặc tạo ra không bao giờ được gửi đi, vị trí bạn nhấp chuột cũng vậy. Không có gì được lưu trong trình duyệt của bạn cho việc này."
   content: >
     # Về IT-Tools
 

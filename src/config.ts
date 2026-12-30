@@ -1,3 +1,5 @@
+import { readVisitCounting } from './visits/visits';
+
 export type AppEnv = 'production' | 'development' | 'preview' | 'test';
 
 const appEnvs: readonly AppEnv[] = ['production', 'development', 'preview', 'test'];
@@ -58,6 +60,7 @@ export function buildConfig(env: EnvSource) {
     },
     showBanner: readBoolean(env, 'VITE_SHOW_BANNER', false),
     showSponsorBanner: readBoolean(env, 'VITE_SHOW_SPONSOR_BANNER', false),
+    visits: readVisitCounting(env),
   };
 }
 
