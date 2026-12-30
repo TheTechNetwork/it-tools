@@ -41,6 +41,10 @@ about:
     description: Når dette er på, kan en KI-agent innebygd i nettleseren din finne og kjøre verktøyene på denne siden via WebMCP. Verktøyene kjører i denne fanen, så ingenting du gir dem sendes til en server. Det er på som standard; slå det av her hvis du foretrekker det. Innstillingen lagres kun i denne nettleseren.
     unsupported: Nettleseren din støtter ikke WebMCP ennå, så denne innstillingen har ingen effekt her.
     local: Du kan også kjøre verktøyene fra en KI-app på din egen datamaskin med den lokale MCP-serveren. Den er ikke installert eller aktivert som standard; se docs/mcp.md i kildekoderepositoriet for hvordan du bygger den.
+  visits:
+    title: "Besøkstelling"
+    description: "Dette nettstedet teller hvilke sider som åpnes, for å se hvilke verktøy som brukes. For hver side sendes sidens adresse, nettstedet du kom fra og språket i nettleseren din til Eyeballed, en analysetjeneste. Ut fra forespørselen finner Eyeballed også nettleser, enhetstype og land. Besøkende skilles fra hverandre med en omkodet kode som endres hver dag, og IP-adressen din lagres ikke."
+    never: "Det du skriver, limer inn eller genererer, sendes aldri, og heller ikke hvor du klikker. Ingenting lagres i nettleseren din for dette."
   content: >
     # Om IT-Tools
 

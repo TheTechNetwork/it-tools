@@ -41,6 +41,10 @@ about:
     description: 'Cuando esta opción está activada, un agente de IA integrado en tu navegador puede encontrar y ejecutar las herramientas de esta página mediante WebMCP. Las herramientas se ejecutan en esta pestaña, así que nada de lo que les proporciones se envía a un servidor. Está activada por defecto; desactívala aquí si lo prefieres. El ajuste se guarda solo en este navegador.'
     unsupported: 'Tu navegador aún no es compatible con WebMCP, por lo que este ajuste no tiene efecto aquí.'
     local: También puedes ejecutar las herramientas desde una aplicación de IA en tu propio ordenador con el servidor MCP local. No está instalado ni activado por defecto; consulta docs/mcp.md en el repositorio del código fuente para compilarlo.
+  visits:
+    title: "Recuento de visitas"
+    description: "Este sitio cuenta qué páginas se abren, para saber qué herramientas se usan. Por cada página envía a Eyeballed, un servicio de analítica, la dirección de la página, el sitio desde el que llegó y el idioma de su navegador. A partir de la solicitud, Eyeballed también deduce el navegador, el tipo de dispositivo y el país. Distingue a los visitantes con un código cifrado que cambia cada día y no guarda su dirección IP."
+    never: "Lo que escribe, pega o genera nunca se envía, ni tampoco dónde hace clic. No se guarda nada en su navegador para esto."
   content: >
     # Sobre IT-Tools
 

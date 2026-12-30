@@ -41,6 +41,10 @@ about:
     description: Wenn diese Option aktiv ist, kann ein in deinen Browser integrierter KI-Agent die Tools auf dieser Seite über WebMCP finden und ausführen. Die Tools laufen in diesem Tab, daher wird nichts, was du ihnen übergibst, an einen Server gesendet. Die Option ist standardmäßig aktiv; schalte sie hier aus, wenn du möchtest. Die Einstellung wird nur in diesem Browser gespeichert.
     unsupported: Dein Browser unterstützt WebMCP noch nicht, daher hat diese Einstellung hier keine Wirkung.
     local: Du kannst die Tools auch mit dem lokalen MCP-Server aus einer KI-App auf deinem eigenen Computer ausführen. Er ist standardmäßig weder installiert noch aktiviert; wie du ihn baust, steht in docs/mcp.md im Quell-Repository.
+  visits:
+    title: "Besuchszählung"
+    description: "Diese Seite zählt, welche Seiten geöffnet werden, um zu sehen, welche Tools genutzt werden. Für jede Seite sendet sie deren Adresse, die Website, von der Sie kommen, und die Sprache Ihres Browsers an Eyeballed, einen Analysedienst. Aus der Anfrage ermittelt Eyeballed außerdem Browser, Gerätetyp und Land. Besucher werden durch einen verschlüsselten Code unterschieden, der sich täglich ändert; Ihre IP-Adresse wird nicht gespeichert."
+    never: "Was Sie eingeben, einfügen oder erzeugen, wird nie gesendet, und auch nicht, wohin Sie klicken. In Ihrem Browser wird dafür nichts gespeichert."
   content: >
     # Über IT-Tools
 

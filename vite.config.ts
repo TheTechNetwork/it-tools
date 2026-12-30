@@ -1,5 +1,5 @@
 import type { Plugin } from 'vite';
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
 import process from 'node:process';
@@ -22,6 +22,7 @@ import { compileTemplate } from 'vue/compiler-sfc';
 import { getAssetsVersion } from './scripts/ocr-assets.config.mjs';
 import { renderLlmsFullTxt, renderLlmsTxt } from './src/ai/llms';
 import { buildDirectory } from './src/ai/tool-directory';
+import { allowVisitCounting, readVisitCounting } from './src/visits/visits';
 
 const baseUrl = process.env.BASE_URL ?? '/';
 
@@ -59,6 +60,7 @@ const figletVersion = (() => {
 function llmsTxt(): Plugin {
   const root = fileURLToPath(new URL('.', import.meta.url));
   const read = (file: string) => readFileSync(resolve(root, file), 'utf8');
+  let countsVisits = false;
 
   function render() {
     const folders = readdirSync(resolve(root, 'src/tools'), { withFileTypes: true }).filter(entry => entry.isDirectory()).map(entry => entry.name);
@@ -82,11 +84,14 @@ function llmsTxt(): Plugin {
       mcpSources: sourcesOf(folder => `${folder}.mcp.ts`),
     });
     const siteUrl = process.env.VITE_SITE_URL ?? baseUrl;
-    return { 'llms.txt': renderLlmsTxt(tools, { siteUrl }), 'llms-full.txt': renderLlmsFullTxt(tools, { siteUrl }) };
+    return { 'llms.txt': renderLlmsTxt(tools, { siteUrl, countsVisits }), 'llms-full.txt': renderLlmsFullTxt(tools, { siteUrl, countsVisits }) };
   }
 
   return {
     name: 'it-tools:llms-txt',
+    configResolved(config) {
+      countsVisits = readVisitCounting(config.env) !== null;
+    },
     configureServer(server) {
       server.middlewares.use((request, response, next) => {
         const file = request.url?.split('?')[0].replace(/^\//, '');
@@ -100,6 +105,27 @@ function llmsTxt(): Plugin {
     generateBundle() {
       for (const [fileName, source] of Object.entries(render())) {
         this.emitFile({ type: 'asset', fileName, source });
+      }
+    },
+  };
+}
+
+// Where visits are counted (src/visits/visits.ts), the built _headers file must
+// allow the request. A build without the two variables keeps it as it is.
+function visitCounting(): Plugin {
+  let headersFile: string | undefined;
+
+  return {
+    name: 'it-tools:visit-counting',
+    apply: 'build',
+    configResolved(config) {
+      if (readVisitCounting(config.env)) {
+        headersFile = resolve(config.root, config.build.outDir, '_headers');
+      }
+    },
+    writeBundle() {
+      if (headersFile) {
+        writeFileSync(headersFile, allowVisitCounting(readFileSync(headersFile, 'utf8')));
       }
     },
   };
@@ -133,6 +159,7 @@ function svgComponent(): Plugin {
 export default defineConfig({
   plugins: [
     llmsTxt(),
+    visitCounting(),
     VueI18n({
       runtimeOnly: true,
       jitCompilation: true,
@@ -347,10 +374,10 @@ export default defineConfig({
       // get locked in as the new floor. Commit the bumped values.
       thresholds: {
         autoUpdate: true,
-        lines: 98.93,
-        statements: 98.91,
-        functions: 99.46,
-        branches: 98.26,
+        lines: 98.94,
+        statements: 98.92,
+        functions: 99.47,
+        branches: 98.29,
       },
     },
   },

@@ -8,6 +8,7 @@ describe('config', () => {
         app: { version: '0.0.0', lastCommitSha: '', baseUrl: '/', env: 'development' },
         showBanner: false,
         showSponsorBanner: false,
+        visits: null,
       });
     });
 

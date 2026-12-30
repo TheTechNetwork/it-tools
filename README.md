@@ -180,6 +180,23 @@ cosign verify-attestation --type cyclonedx \
   thetechnetwork/it-tools:2026.12.12
 ```
 
+### Visit counts
+
+Your copy counts and reports nothing. To count which pages are opened with an
+[Eyeballed](https://app.eyeballed.dev) project of your own, set both variables
+when you build:
+
+```sh
+VITE_EYEBALLED_KEY=pub_... VITE_EYEBALLED_SITE=https://tools.example.com pnpm build
+```
+
+It then sends the address of each opened page without its query, the site the
+visitor came from and the browser's language, and only from that site. What
+people type, paste or generate is never sent, and clicks are not recorded. The
+About page tells visitors. The build adds `https://app.eyeballed.dev` to the
+policy in `dist/_headers`, which Cloudflare reads. On another host (Netlify,
+Vercel, the Docker images), add it to `connect-src` in that host's own file.
+
 ### OCR (Image to text) assets
 
 The **Image to text (OCR)** tool runs Tesseract entirely in the browser. It reads

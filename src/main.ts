@@ -3,6 +3,7 @@ import { createPinia } from 'pinia';
 import { createApp } from 'vue';
 
 import App from './App.vue';
+import { config } from './config';
 import { loadDarkTheme } from './plugins/dark-theme';
 import { i18nPlugin, setLocale } from './plugins/i18n.plugin';
 
@@ -10,6 +11,7 @@ import { naive } from './plugins/naive.plugin';
 
 import router from './router';
 import { useStyleStore } from './stores/style.store';
+import { countVisits } from './visits/visits';
 
 // Installs `global`/`process` shims that browserified deps (e.g.
 // crypto-browserify via bcryptjs) reference at chunk-eval time. This runs
@@ -28,6 +30,8 @@ const pinia = createPinia();
 app.use(pinia);
 app.use(createHead());
 app.use(i18nPlugin);
+// Before the router starts, or the first page is missed.
+countVisits(router, config.visits, config.app.baseUrl);
 app.use(router);
 app.use(naive);
 

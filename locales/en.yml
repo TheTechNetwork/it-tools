@@ -41,6 +41,10 @@ about:
     description: When this is on, an AI agent built into your browser can find and run the tools on this page, through WebMCP. The tools run in this tab, so nothing you give them is sent to a server. It is on by default; turn it off here if you prefer. The setting is kept in this browser only.
     unsupported: Your browser does not support WebMCP yet, so this setting has no effect here.
     local: You can also run the tools from an AI app on your own computer with the local MCP server. It is not installed or enabled by default; see the source repository's docs/mcp.md to build it.
+  visits:
+    title: "Visit counts"
+    description: "This site counts which pages are opened, to see which tools people use. For each page it sends the page's address, the site you came from and your browser's language to Eyeballed, an analytics service. From the request, Eyeballed also works out your browser, device type and country. It tells visitors apart with a scrambled code that changes every day, and does not keep your IP address."
+    never: "What you type, paste or generate is never sent, and neither is where you click. Nothing is stored in your browser for this."
   content: >
     # About IT-Tools
 

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useHead } from '@unhead/vue';
 import { isWebMcpSupported, webMcpEnabled } from '@/ai/use-webmcp';
+import { config } from '@/config';
 
 useHead({ title: 'About - IT Tools' });
 
@@ -19,5 +20,10 @@ const webMcpSupported = isWebMcpSupported();
       {{ $t('about.aiAgents.unsupported') }}
     </p>
     <p>{{ $t('about.aiAgents.local') }}</p>
+  </c-card>
+
+  <c-card v-if="config.visits" :title="$t('about.visits.title')" mx-auto mt-5 max-w-600px data-test-id="visit-counts">
+    <p>{{ $t('about.visits.description') }}</p>
+    <p>{{ $t('about.visits.never') }}</p>
   </c-card>
 </template>

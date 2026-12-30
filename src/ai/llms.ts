@@ -8,11 +8,14 @@ import type { SiteTool } from './tool-directory';
 const SITE_NAME = 'IT Tools';
 const SUMMARY = 'Free online tools for developers: encoders, converters, generators, formatters, crypto, network and text utilities.';
 const PRIVACY = 'Every tool runs in the visitor\'s browser. Input is never sent to a server, and the site has no tracking or ads.';
+const PRIVACY_WITH_VISITS = 'Every tool runs in the visitor\'s browser. Input is never sent to a server. The site counts which pages are opened, never what is done on them, and has no ads.';
 const AGENTS = [
   'AI agents can use the tools without sending data anywhere:',
   '- In the browser: where the browser supports WebMCP, every page offers its tools to the browser\'s built-in agent, and they run in that tab. A visitor can turn this off on the About page ("Let AI agents in this browser use these tools").',
   '- On your own machine: a local MCP server (stdio) runs a subset of the tools. Build it from the source repository; it is not installed or enabled by default.',
 ].join('\n');
+
+interface RenderOptions { siteUrl?: string; countsVisits?: boolean }
 
 // `siteUrl` is prepended to every path; empty keeps the links relative, which is
 // right for any host the site is deployed to.
@@ -32,7 +35,7 @@ function byCategory(tools: readonly SiteTool[]): Map<string, SiteTool[]> {
   return groups;
 }
 
-export function renderLlmsTxt(tools: readonly SiteTool[], { siteUrl = '' }: { siteUrl?: string } = {}): string {
+export function renderLlmsTxt(tools: readonly SiteTool[], { siteUrl = '', countsVisits = false }: RenderOptions = {}): string {
   const sections = [...byCategory(tools)].map(([category, items]) => [
     `## ${category}`,
     '',
@@ -42,7 +45,7 @@ export function renderLlmsTxt(tools: readonly SiteTool[], { siteUrl = '' }: { si
   return [
     `# ${SITE_NAME}`,
     '',
-    `> ${SUMMARY} ${PRIVACY}`,
+    `> ${SUMMARY} ${countsVisits ? PRIVACY_WITH_VISITS : PRIVACY}`,
     '',
     AGENTS,
     '',
@@ -55,7 +58,7 @@ export function renderLlmsTxt(tools: readonly SiteTool[], { siteUrl = '' }: { si
   ].join('\n');
 }
 
-export function renderLlmsFullTxt(tools: readonly SiteTool[], { siteUrl = '' }: { siteUrl?: string } = {}): string {
+export function renderLlmsFullTxt(tools: readonly SiteTool[], { siteUrl = '', countsVisits = false }: RenderOptions = {}): string {
   const sections = [...byCategory(tools)].map(([category, items]) => [
     `## ${category}`,
     '',
@@ -74,7 +77,7 @@ export function renderLlmsFullTxt(tools: readonly SiteTool[], { siteUrl = '' }: 
   return [
     `# ${SITE_NAME}: all tools`,
     '',
-    `> ${SUMMARY} ${PRIVACY}`,
+    `> ${SUMMARY} ${countsVisits ? PRIVACY_WITH_VISITS : PRIVACY}`,
     '',
     AGENTS,
     '',
