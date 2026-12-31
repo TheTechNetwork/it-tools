@@ -278,8 +278,8 @@ importers:
         specifier: 11.13.0
         version: 11.13.0
       ibantools:
-        specifier: 4.5.4
-        version: 4.5.4
+        specifier: 4.5.7
+        version: 4.5.7
       jose:
         specifier: 6.3.1
         version: 6.3.1
@@ -3816,8 +3816,8 @@ packages:
   html-entities@2.6.0:
     resolution: {integrity: sha512-kig+rMn/QOVRvr7c86gQ8lWXq+Hkv6CbAH1hLu+RG338StTpE8Z0b44SDVaqVu7HGKf27frdmUYEs9hTUX/cLQ==}
 
-  ibantools@4.5.4:
-    resolution: {integrity: sha512-6jX1gh4aH6XH+o0ey+wtkMTzkcvsEta7DakIOZSng9voZYpMw3U+gK1+tZChk3aRcPcloEt0NOzksjaRZiqXbw==}
+  ibantools@4.5.7:
+    resolution: {integrity: sha512-1izXLfXg3hlMb64YvD/ET53nRnZZGCz1QrQ3aeZQXRQOM5YuG5cZ3OZ/i7zFi8vpA6sBfFj14YCRA7Z1NDmPvg==}
 
   iconv-lite@0.4.24:
     resolution: {integrity: sha512-v3MXnZAcvnywkTUEZomIActle7RXXeedOR31wwl7VlyoXO4Qi9arvSenNQWne1TcRwhCL1HwLI21bEqdpj8/rA==}
@@ -9397,7 +9397,7 @@ snapshots:
 
   html-entities@2.6.0: {}
 
-  ibantools@4.5.4: {}
+  ibantools@4.5.7: {}
 
   iconv-lite@0.4.24:
     dependencies:
